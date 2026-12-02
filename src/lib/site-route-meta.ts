@@ -44,10 +44,10 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
 
   // ─── Work / Case Studies ─────────────────────────────────────────────────────
   '/work': {
-    // Title 55 chars, description 161 chars (proposed Dec 2026). Primary keyword: "seo case studies" (140/mo US, SD 27, Ubersuggest).
-    title: 'SEO Case Studies: Google, AI Search and Website Results',
+    // Title 58 chars (Shivam: must start "AI SEO Case Studies:"). Description 165 chars, does not repeat the title's keyword.
+    title: 'AI SEO Case Studies: 26x Organic Leads, 42.1K AI Citations',
     description:
-      'A US freight carrier went from 5 to 130 organic leads a month. A logistics SaaS grew clicks 16x in 30 days. SEO and AI search case studies, each with its source.',
+      'A freight carrier went from 5 to 130 organic leads a month. An auto exporter went from zero to 20.8K Google AI impressions. What I changed on each site to get there.',
   },
 
   // ─── Insights / Blog ─────────────────────────────────────────────────────────
