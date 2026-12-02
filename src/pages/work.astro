@@ -3,735 +3,569 @@ import Layout from '../layouts/Layout.astro';
 import { SITE_ROUTE_META } from '../lib/site-route-meta';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
-import AnalyticsDeck from '../components/AnalyticsDeck.astro';
-import ContactCta from '../components/ContactCta.astro';
-import FaqBlock from '../components/FaqBlock.astro';
+import ContactBrief from '../components/ContactBrief.astro';
+import FaqIndex from '../components/FaqIndex.astro';
+import '../styles/sx-base.css';
 
-const workFaqs = [
-  { q: 'Why are all the case studies anonymized?', a: 'Every engagement is covered by an NDA. Industries, regions, time windows, methodology, and the actual GSC and GA4 numbers are shared. Brand names are not. Screenshots from Search Console and Google Analytics are available on request once a mutual NDA is in place.' },
-  { q: 'Are the dashboard numbers on this page real?', a: 'Yes. Every figure on this page is pulled from a real Google Search Console or Google Analytics 4 property. The interactive widgets render the actual click, impression, CTR, position, active-user, and session numbers from the engagements. Only the brand identity has been redacted.' },
-  { q: 'How long do these results typically take to arrive?', a: 'Initial AI engine citations usually appear within 30 to 60 days of implementing schema and answer-first content. Compounding organic growth typically opens between days 60 and 120 as topical authority accumulates. The 16x logistics SaaS result happened in 30 days because the foundation work was done before launch, not retrofitted.' },
-  { q: 'Can I get a deeper breakdown of any specific case?', a: 'Yes. After a short call to confirm context and exchange NDAs, full reports including ranking trajectory, query-level data, schema audit findings, and citation tracking across ChatGPT, Perplexity, Claude, and Google AI Overviews are shared. Reach out via the contact page.' },
-  { q: 'Do you only work with B2B SaaS?', a: 'No. The work spans logistics, health tech, hospitality, e-commerce, FinTech, EdTech, legal tech, and B2B services across the US, UK, EU, Australia, Canada, and India. The architecture is industry-agnostic. The buyer journey research is industry-specific.' },
+/*
+ * /work: SEO, AEO, GEO and website case studies (rebuilt Dec 2026).
+ * Every number on this page comes from one of three places, and says which:
+ *   1. a dashboard screenshot in /public/proof (Search Console, Bing Webmaster Tools),
+ *   2. Shivam's documented client results (memory: project_client_stats, CLAUDE.md section 5),
+ *   3. the client's own lead count, always marked "client-reported".
+ * Client names, domains and logos never appear (NDA). Industry and country only.
+ */
+const meta = SITE_ROUTE_META['/work'];
+const url = 'https://seoshivam.pro/work';
+
+type Tag = 'google' | 'ai' | 'leads' | 'site';
+const TAG_LABEL: Record<Tag, string> = { google: 'Google', ai: 'AI answers', leads: 'Leads', site: 'New website' };
+
+// The results table. One row per engagement; each links to its case below.
+const rows: { id: string; biz: string; market: string; tags: Tag[]; result: string; window: string; source: string }[] = [
+  { id: 'nvocc', biz: 'Ocean freight carrier (NVOCC)', market: 'USA', tags: ['google', 'ai', 'leads', 'site'], result: '5 to 130 organic leads a month', window: 'Apr to Nov 2026', source: 'Search Console, Bing Webmaster Tools, client-reported leads' },
+  { id: 'medical', biz: 'Medical center', market: 'USA', tags: ['google'], result: '243K to 881K Google impressions', window: 'Aug 2025 to Aug 2026', source: 'Search Console' },
+  { id: 'auto', biz: 'Auto auction and vehicle export', market: 'USA', tags: ['google', 'ai'], result: '0 to 20.8K Google AI impressions', window: '3 months, 2026', source: 'Search Console, Bing Webmaster Tools' },
+  { id: 'scaffolding', biz: 'Scaffolding company', market: 'UK', tags: ['google', 'ai', 'leads'], result: '2 to 40+ organic leads a month', window: 'AI data May to Aug 2026', source: 'Search Console, Bing Webmaster Tools, client-reported leads' },
+  { id: 'logistics-india', biz: 'Logistics SaaS', market: 'India', tags: ['google', 'site'], result: '63 to 1,010 organic clicks a month', window: '30 days', source: 'Search Console' },
+  { id: 'logistics-usa', biz: 'Logistics tech SaaS', market: 'USA', tags: ['google', 'leads'], result: '1,019 to 8,500 organic visitors a month', window: '7 months', source: 'Search Console, client-reported leads' },
+  { id: 'platform-au', biz: 'SaaS platform', market: 'Australia', tags: ['google', 'ai', 'leads', 'site'], result: '240 to 2,200 organic clicks a month', window: '6 months', source: 'Search Console, Analytics, client-reported leads' },
+  { id: 'local', biz: 'Local service business', market: 'Australia and Germany', tags: ['leads'], result: '0 to 30+ leads a month', window: 'Not dated', source: 'Client-reported' },
 ];
 
-// Additional engagements: only results backed by Shivam's own GSC, Bing or client reports (see memory: project_client_stats)
-const moreWins = [
-  { tag: 'Scaffolding · UK', metric: '2 → 40+', label: 'organic leads a month', note: '9.3K Microsoft Copilot citations and 21.1K Google AI impressions in 3 months', src: 'GSC + Bing', link: { href: '/industries/seo-for-contractors', text: 'How this works for contractors' } },
-  { tag: 'Auto Auction + Vehicle Export · USA', metric: '3.1K', label: 'Copilot citations in 3 months', note: '20.8K Google AI impressions, up from 0. Clicks up 61%. Internal linking rebuild at the core', src: 'GSC + Bing' },
-  { tag: 'Local Business · Australia + Germany', metric: '0 → 30+', label: 'leads a month', note: 'Lead count reported by the client, no dashboard screenshot', src: 'Client-reported' },
+const IMG = (f: string) => `/proof/${f}`;
+
+// The four cases with dashboard screenshots on the page.
+const cases = [
+  {
+    id: 'nvocc', k: 'Ocean freight carrier (NVOCC) · USA', h: '5 to 130 organic leads a month.', when: 'April to November 2026',
+    lead: 'A US ocean freight carrier getting about 5 organic leads a month. Eight months of end-to-end SEO, AEO and GEO, plus a rebuild into an AI-visible website.',
+    metrics: [
+      ['Organic leads a month', '5', '130', 'client-reported'],
+      ['Google clicks a day', '4.0', '12.5', ''],
+      ['Average Google position', '13.5', '9.8', ''],
+      ['Google AI features clicks', '17', '665', '6 months vs the 6 before'],
+      ['Microsoft Copilot citations', '1.3K', '42.1K', ''],
+      ['Average cited pages', '1', '12', ''],
+    ],
+    src: 'Search Console: Aug 1, 2025 to Feb 28, 2026 vs Apr 1 to Nov 30, 2026. The windows differ in length, so clicks are compared per day. Bing Webmaster Tools: Nov 1, 2025 to Apr 30, 2026 vs May 1 to Nov 29, 2026.',
+    shots: [
+      { f: 'nvocc-usa-search-performance.jpg', w: 1400, h: 745, alt: 'Google Search Console performance report for a US ocean freight carrier: 851 clicks and 52.8K impressions from Aug 2025 to Feb 2026, 3.06K clicks and 332K impressions from Apr to Nov 2026', cap: 'Search Console · organic performance' },
+      { f: 'nvocc-usa-copilot.jpg', w: 1400, h: 682, alt: 'Bing Webmaster Tools AI Performance report for a US ocean freight carrier: Microsoft Copilot citations up from 1.3K to 42.1K, average cited pages from 1 to 12', cap: 'Bing Webmaster Tools · Copilot citations' },
+      { f: 'nvocc-usa-google-ai.jpg', w: 1400, h: 709, alt: 'Google Search Console generative AI features report for a US ocean freight carrier: 665 clicks and 58.5K impressions in the last 6 months, up from 17 clicks and 1.43K impressions', cap: 'Search Console · generative AI features' },
+    ],
+    note: { b: '26x organic leads', s: 'In 8 months' },
+  },
+  {
+    id: 'medical', k: 'Medical center · USA', h: '2.4x more Google impressions a day.', when: 'August 2025 to August 2026',
+    lead: 'Organic search for a US medical center, compared across two windows: August to December 2025, then January 1 to August 18, 2026. Daily impressions grew 2.4x and average position moved from 14.5 to 11.5.',
+    metrics: [
+      ['Google impressions', '243K', '881K', ''],
+      ['Impressions a day', '1,588', '3,830', ''],
+      ['Google clicks', '16.9K', '32K', ''],
+      ['Average position', '14.5', '11.5', ''],
+      ['Click-through rate', '7%', '3.6%', 'fell as reach grew'],
+    ],
+    src: 'Search Console: Aug 1 to Dec 31, 2025 (153 days) vs Jan 1 to Aug 18, 2026 (230 days).',
+    shots: [
+      { f: 'medical-center-usa-gsc-panel.jpg', w: 944, h: 495, alt: 'Google Search Console performance report for a US medical center: 16.9K clicks and 243K impressions in late 2025, 32K clicks and 881K impressions in 2026', cap: 'Search Console · organic performance' },
+    ],
+    note: { b: '881K impressions', s: 'From 243K' },
+  },
+  {
+    id: 'auto', k: 'Auto auction and vehicle export · USA', h: '0 to 20.8K Google AI impressions in 3 months.', when: '3 months, 2026',
+    lead: 'A US auto auction and vehicle export business. The core of the work was rebuilding its internal links, alongside other fixes.',
+    metrics: [
+      ['Google AI features impressions', '0', '20.8K', 'last 3 months vs the 3 before'],
+      ['Microsoft Copilot citations', '', '3.1K', 'average 5 cited pages'],
+      ['Google clicks', '', 'about 1,070', 'up 61%'],
+      ['Google impressions', '', '141K', 'up 38%'],
+    ],
+    src: 'Search Console and Bing Webmaster Tools, last 3 months against the 3 before, read in August 2026.',
+    shots: [
+      { f: 'auto-usa-google-ai-panel.jpg', w: 975, h: 600, alt: 'Google Search Console generative AI features report for a US auto auction business: 20.8K impressions in the last 3 months, 0 in the previous 3 months', cap: 'Search Console · generative AI features' },
+      { f: 'auto-usa-copilot-panel.jpg', w: 1042, h: 480, alt: 'Bing Webmaster Tools AI Performance report for a US auto auction business: 3.1K Microsoft Copilot citations and 5 average cited pages', cap: 'Bing Webmaster Tools · Copilot citations' },
+    ],
+    note: { b: '20.8K AI impressions', s: 'From 0' },
+    link: { pre: 'How that works: ', href: '/insights/internal-linking-for-ai-search', text: 'internal linking for AI search' },
+  },
+  {
+    id: 'scaffolding', k: 'Scaffolding company · UK', h: '2 to 40+ organic leads a month.', when: 'AI data May to August 2026',
+    lead: 'A UK scaffolding company that Microsoft Copilot now cites thousands of times a month.',
+    metrics: [
+      ['Organic leads a month', '2', '40+', 'client-reported'],
+      ['Microsoft Copilot citations', '', '9.3K', '3 months, average 8 cited pages'],
+      ['Google AI features impressions', '', '21.1K', 'May to August 2026'],
+    ],
+    src: 'Bing Webmaster Tools and Search Console, 3-month reports. Lead count from the client.',
+    shots: [
+      { f: 'scaffolding-uk-copilot-panel.jpg', w: 975, h: 547, alt: 'Bing Webmaster Tools AI Performance report for a UK scaffolding business: 9.3K Microsoft Copilot citations and 8 average cited pages over 3 months', cap: 'Bing Webmaster Tools · Copilot citations' },
+      { f: 'scaffolding-uk-google-ai-panel.jpg', w: 1006, h: 652, alt: 'Google Search Console generative AI features report for a UK scaffolding business: 21.1K impressions over 3 months', cap: 'Search Console · generative AI features' },
+    ],
+    note: { b: '9.3K Copilot citations', s: 'In 3 months' },
+    link: { pre: 'The playbook: ', href: '/industries/seo-for-contractors', text: 'SEO for contractors' },
+  },
+];
+
+// Documented results without a screenshot on this page.
+const more = [
+  { id: 'logistics-india', k: 'Logistics SaaS · India', h: '16x organic clicks in 30 days.', metrics: [['Organic clicks a month', '63', '1,010']], changed: 'Entity-first content, a website rebuild and a mobile-first design.', src: 'Search Console' },
+  { id: 'logistics-usa', k: 'Logistics tech SaaS · USA', h: '8,500 organic visitors a month.', metrics: [['Organic visitors a month', '1,019', '8,500'], ['Organic leads a month', '20', '160+']], changed: 'Entity-first content, a schema rebuild, a full content revamp, topic clusters, content repurposing and basic backlinks. 7 months.', src: 'Search Console. Leads client-reported' },
+  { id: 'platform-au', k: 'SaaS platform · Australia', h: '9x organic clicks in 6 months.', metrics: [['Organic clicks a month', '240', '2,200'], ['Google impressions a month', '4K', '142K'], ['Organic leads a month', '15', '70+']], changed: 'A full website revamp, entity-first and knowledge-base content, topic clusters, content repurposing and some PR. 20+ pages now cited in Google AI Overviews across 50+ queries.', src: 'Search Console and Analytics. Leads client-reported' },
+  { id: 'local', k: 'Local service business · Australia and Germany', h: '0 to 30+ leads a month.', metrics: [['Leads a month', '0', '30+']], changed: '', src: 'Client-reported' },
+];
+
+const platforms = [
+  ['WordPress', '100+'],
+  ['Custom builds, Astro and code', '20+'],
+  ['Framer', '20+'],
+  ['Webflow', '15+'],
+  ['Landing pages', '50+'],
+];
+
+const method = [
+  'Google numbers come from Search Console: clicks, impressions, click-through rate and position, with the dates the report shows.',
+  'AI numbers come from Bing Webmaster Tools’ AI Performance report (Microsoft Copilot) and Search Console’s generative AI features report.',
+  'When two windows have different lengths, the page says so and compares per day.',
+  'Lead counts come from the client and are marked client-reported.',
+  'Client names, domains and logos stay off the page. Industry and country only.',
+];
+
+const faqs = [
+  { q: 'Are these SEO case studies real?', a: 'Yes. Google numbers come from Search Console, AI citation numbers from Bing Webmaster Tools and Search Console’s generative AI features report, and the dashboards for four of the cases are on this page. Lead counts come from the clients and are marked that way. Client names stay private under NDA.' },
+  { q: 'How long do SEO results take?', a: 'On this page: 30 days for the logistics SaaS in India (63 to 1,010 clicks a month), 3 months for the UK scaffolding AI numbers, 6 to 8 months for the bigger lead gains. No one can promise a timeline, and Google’s own advice is that no one can guarantee a #1 ranking.' },
+  { q: 'What is the difference between SEO and AEO results?', a: 'SEO results are Google clicks, impressions and positions. AEO results are mentions and citations inside AI answers, such as Microsoft Copilot citations and Google’s generative AI features. Several businesses on this page moved on both.' },
+  { q: 'Do the case studies include website redesigns?', a: 'Three of them included a rebuilt website: the US ocean freight carrier, the logistics SaaS in India and the Australian SaaS platform. Across all work, that is 150+ websites shipped on WordPress, Framer, Webflow and custom code.' },
+  { q: 'Why are client names hidden?', a: 'Every engagement is under NDA. The page shows industry, country, the numbers and their source. Names, domains and logos stay off it.' },
+  { q: 'Can you get my business cited by ChatGPT?', a: 'I can make your site, and what other sites say about you, easier for AI to read and quote, then track whether it shows up. No one controls what an AI engine says, so anyone promising a guaranteed citation is guessing.' },
 ];
 
 const schema = {
-  "@context": "https://schema.org",
-  "@graph": [
-    { "@type": "CollectionPage", "@id": "https://seoshivam.pro/work/#collection", "name": "Client Work: AEO and SEO Results", "url": "https://seoshivam.pro/work", "author": { "@type": "Person", "@id": "https://seoshivam.pro/#shivam" } },
-    { "@type": "BreadcrumbList", "itemListElement": [{"@type":"ListItem","position":1,"name":"Home","item":"https://seoshivam.pro"},{"@type":"ListItem","position":2,"name":"Work","item":"https://seoshivam.pro/work"}] }
-  ]
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      '@id': `${url}#collection`,
+      name: 'SEO case studies',
+      description: meta.description,
+      url,
+      author: { '@type': 'Person', '@id': 'https://seoshivam.pro/#shivam' },
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `${r.biz}, ${r.market}: ${r.result}`, url: `${url}#${r.id}` })),
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://seoshivam.pro' },
+        { '@type': 'ListItem', position: 2, name: 'Work', item: url },
+      ],
+    },
+  ],
 };
 ---
 
-<Layout
-  title={SITE_ROUTE_META['/work'].title}
-  description={SITE_ROUTE_META['/work'].description}
-  canonical="https://seoshivam.pro/work"
-  schema={schema}
->
+<Layout title={meta.title} description={meta.description} canonical={url} schema={schema}>
   <Nav />
-  <div class="grid-bg"></div>
-  <div class="rays-wrap">{[0,1,2,3,4,5,6,7,8,9,10,11].map(i=><div class="ray" style={`--i:${i}`}></div>)}</div>
   <div class="scroll-prog" id="scrollProg"></div>
 
-  <main>
+  <main class="sx wk">
 
-    <!-- Hero -->
-    <section class="wk-hero">
-      <div class="container">
-        <nav class="pg-bc rv" aria-label="Breadcrumb">
-          <a href="/">Home</a><span>›</span><span>Work</span>
-        </nav>
-        <div class="rv"><span class="label">Client results</span></div>
-        <h1 class="wk-h1 rv d1">Numbers from<br><em>real work.</em></h1>
-        <p class="wk-sub rv d2">No fabricated metrics. No theoretical projections. Every number here comes from Google Search Console data for real clients. Names withheld under NDA. Results built using <a href="/services/aeo" class="ilink">AEO</a> and <a href="/services/seo" class="ilink">SEO strategy</a> applied together.</p>
-
-        <!-- Summary stats -->
-        <div class="wk-summary rv d3">
-          <div class="wk-sum-item">
-            <span class="wk-sum-n">16×</span>
-            <span class="wk-sum-l">Highest click growth<br>in a single month</span>
-          </div>
-          <div class="wk-sum-div"></div>
-          <div class="wk-sum-item">
-            <span class="wk-sum-n">8,500</span>
-            <span class="wk-sum-l">Organic visitors/mo<br>from 1,019 in 7 months</span>
-          </div>
-          <div class="wk-sum-div"></div>
-          <div class="wk-sum-item">
-            <span class="wk-sum-n">160+</span>
-            <span class="wk-sum-l">Organic leads/mo<br>Logistics Tech SaaS · USA</span>
-          </div>
-          <div class="wk-sum-div hide-mob"></div>
-          <div class="wk-sum-item hide-mob">
-            <span class="wk-sum-n">20+</span>
-            <span class="wk-sum-l">AI engine citations<br>across 4 engines</span>
+    <!-- HERO: three real dashboards fan out on load -->
+    <section class="wk-hero sx-gridbg">
+      <div class="sx-wrap wk-hero-grid">
+        <div>
+          <nav class="sx-bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">Work</span></nav>
+          <h1 class="sx-h1">SEO case studies. <span>Every number with its source.</span></h1>
+          <p class="sx-deck">Eight engagements across freight, logistics software, health care, SaaS, auto export, trades and local services, in the US, UK, India, Australia and Germany. Search Console and Bing Webmaster Tools numbers, with lead counts marked when they come from the client. Names stay private under NDA.</p>
+          <div class="sx-actions">
+            <a class="btn-p" href="#cta" data-cursor="Free AI visibility check">Get a free AI visibility check</a>
+            <a class="sx-textlink" href="#results">See all results</a>
           </div>
         </div>
+        <div class="wk-stack" data-wk-stack aria-label="Three client dashboards: Microsoft Copilot citations, Google Search Console performance and Google AI features">
+          <figure class="sx-frame wk-f wk-f1"><img src={IMG('nvocc-usa-copilot.jpg')} width="1400" height="682" alt="Bing Webmaster Tools AI Performance report for a US ocean freight carrier, Copilot citations up from 1.3K to 42.1K" fetchpriority="high" decoding="async" data-zoom data-cursor="Enlarge" /></figure>
+          <figure class="sx-frame wk-f wk-f2"><img src={IMG('medical-center-usa-gsc-panel.jpg')} width="944" height="495" alt="Google Search Console report for a US medical center, impressions up from 243K to 881K" decoding="async" data-zoom data-cursor="Enlarge" /></figure>
+          <figure class="sx-frame wk-f wk-f3"><img src={IMG('scaffolding-uk-google-ai-panel.jpg')} width="1006" height="652" alt="Google Search Console generative AI features report for a UK scaffolding business, 21.1K impressions" decoding="async" data-zoom data-cursor="Enlarge" /></figure>
+          <span class="sx-note wk-n1"><b>42.1K Copilot citations</b>US freight carrier, 7 months</span>
+          <span class="sx-note wk-n2"><b>243K to 881K impressions</b>US medical center</span>
+          <span class="sx-note is-green wk-n3"><b>21.1K Google AI impressions</b>UK scaffolding, 3 months</span>
+        </div>
+      </div>
+      <div class="sx-wrap">
+        <dl class="wk-strip">
+          <div><dt>Organic leads, US freight carrier</dt><dd>26x</dd></div>
+          <div><dt>Organic clicks in 30 days, logistics SaaS</dt><dd>16x</dd></div>
+          <div><dt>Copilot citations, US freight carrier</dt><dd>42.1K</dd></div>
+          <div><dt>Websites shipped, all platforms</dt><dd>150+</dd></div>
+        </dl>
       </div>
     </section>
 
-    <!-- Symmetrical analytics deck (Search Console + GA4 in one frame) -->
-    <AnalyticsDeck
-      id="wk-deck"
-      eyebrow="FEATURED RESULTS / TWO LENSES, ONE ENGAGEMENT"
-      heading="What 90 days of compounding"
-      headingEm="actually looks like."
-      deck="Search Console snapshot on the left, GA4 audience snapshot on the right. Same compounding work, two different lenses. Names withheld under NDA, hover the chart, scroll the queries, watch the metrics count up."
-      gsc={{
-        id: 'wk-feat',
-        domain: 'B2B SaaS Platform / Multi-vertical',
-        industry: 'B2B SaaS · Sales Engagement · 3 months',
-        range: 'Last 3 months',
-        clicks: { from: 4200, to: 11000 },
-        impressions: { from: 142000, to: 346000 },
-        ctr: { from: 2.96, to: 3.2 },
-        position: { from: 16.4, to: 11.3 },
-        queries: [
-          { q: 'sales engagement platform', clicks: 1840, pos: 4 },
-          { q: 'multi-channel sales sequence', clicks: 1521, pos: 6 },
-          { q: 'sdr productivity software', clicks: 1287, pos: 8 },
-          { q: 'cold outreach platform comparison', clicks: 1102, pos: 9 },
-          { q: 'sales engagement vs enablement', clicks: 962, pos: 11 },
-          { q: 'sales sequence automation', clicks: 814, pos: 12 },
-        ],
-        insights: ['Entity-first content architecture', 'FAQPage on 14 service pages', '84 programmatic landing pages', 'GPTBot + ClaudeBot allowed'],
-      }}
-      audience={{
-        id: 'wk-audience',
-        property: 'HR Tech SaaS / Global',
-        industry: 'HR Tech · Global',
-        range: 'Last 90 days',
-        activeUsers: 463000,
-        sessions: 552000,
-        views: 747000,
-        newUsers: 463000,
-        realtime: 157,
-        countries: [
-          { name: 'United States', users: 147 },
-          { name: 'Canada', users: 9 },
-          { name: 'Ireland', users: 1 },
-        ],
-      }}
-    />
-
-    <!-- Case Study 01 -->
-    <article class="wk-case" id="case-1">
-      <div class="container">
-        <div class="wk-case-header rv">
-          <div class="wk-case-meta">
-            <span class="wk-case-num">Case 01</span>
-            <span class="wk-case-cat">Logistics SaaS · India</span>
-            <span class="wk-case-tag">SEO + AEO</span>
-          </div>
-          <div class="wk-case-headline">
-            <div class="wk-case-big-n grad">16×</div>
-            <div class="wk-case-big-l">Click growth<br>in 30 days</div>
-          </div>
-        </div>
-        <div class="wk-case-body rv d1">
-          <div class="wk-case-left">
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">A logistics SaaS platform was stuck at 63 organic clicks per month despite having a technically solid product. Their content was focused on features, not intent. AI engines had no idea they existed. Paid search was the only acquisition channel with consistent results.</p>
-            </div>
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p">Entity-first content architecture: rewriting existing pages to answer the exact questions logistics buyers type into Google and ChatGPT. <a href="/insights/schema-markup-for-ai-search" class="ilink">FAQPage schema</a> on all key landing pages. Entity markup connecting the brand to logistics concepts in AI engine knowledge graphs. robots.txt fixed to allow all AI bot access.</p>
-            </div>
-          </div>
-          <div class="wk-case-right">
-            <div class="wk-case-metrics">
-              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · 30 days · GSC verified</div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">63</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">1,010</span>
-                </div>
-                <span class="wk-metric-label">Monthly organic clicks</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">5.95K</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">127K</span>
-                </div>
-                <span class="wk-metric-label">Monthly impressions</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">48.5</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">31.5</span>
-                </div>
-                <span class="wk-metric-label">Average position</span>
-              </div>
-              <div class="wk-case-proof-note">Zero ad spend increase · Entity-first content only</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Divider -->
-    <div class="wk-div" aria-hidden="true"><div class="container"><div class="wk-div-line"></div></div></div>
-
-    <!-- Case Study 02 -->
-    <article class="wk-case" id="case-2">
-      <div class="container">
-        <div class="wk-case-header rv">
-          <div class="wk-case-meta">
-            <span class="wk-case-num">Case 02</span>
-            <span class="wk-case-cat">Health Tech · US Market</span>
-            <span class="wk-case-tag">AEO + SEO</span>
-          </div>
-          <div class="wk-case-headline">
-            <div class="wk-case-big-n grad">3×</div>
-            <div class="wk-case-big-l">Impression scale<br>Q4 year over year</div>
-          </div>
-        </div>
-        <div class="wk-case-body rv d1">
-          <div class="wk-case-left">
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">A US health tech company had strong organic rankings but was entirely absent from AI engine responses for their core buyer queries. With AI search adoption accelerating in healthcare research, being invisible in ChatGPT and Perplexity was becoming a real competitive threat.</p>
-            </div>
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p">Full AEO implementation alongside existing SEO: FAQPage schema across all key pages, entity schema linking the brand to health tech concepts, answer-first content rewrites for the 15 highest-traffic pages, and an AI citation monitoring setup to track appearances in real time.</p>
-            </div>
-          </div>
-          <div class="wk-case-right">
-            <div class="wk-case-metrics">
-              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · Q4 YoY · GSC verified</div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">94.8K</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">300K</span>
-                </div>
-                <span class="wk-metric-label">Monthly impressions</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">6.53K</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">11.2K</span>
-                </div>
-                <span class="wk-metric-label">Monthly clicks</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">0</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">20+</span>
-                </div>
-                <span class="wk-metric-label">AI engine citation appearances</span>
-              </div>
-              <div class="wk-case-proof-note">Position held at 13–14 while expanding keyword footprint</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Divider -->
-    <div class="wk-div" aria-hidden="true"><div class="container"><div class="wk-div-line"></div></div></div>
-
-    <!-- Case Study 03 -->
-    <article class="wk-case" id="case-3">
-      <div class="container">
-        <div class="wk-case-header rv">
-          <div class="wk-case-meta">
-            <span class="wk-case-num">Case 03</span>
-            <span class="wk-case-cat">B2B Services</span>
-            <span class="wk-case-tag">SEO + Topical Authority</span>
-          </div>
-          <div class="wk-case-headline">
-            <div class="wk-case-big-n grad">4.7×</div>
-            <div class="wk-case-big-l">Organic lead growth<br>in 90 days</div>
-          </div>
-        </div>
-        <div class="wk-case-body rv d1">
-          <div class="wk-case-left">
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">A B2B services company was generating 15 organic leads per month despite significant ad spend. Their content covered a wide range of topics superficially, which meant they had topical authority on nothing. Organic was treated as a nice-to-have, not a primary channel.</p>
-            </div>
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p"><a href="/insights/topical-authority-saas-playbook" class="ilink">Topical authority strategy</a>: consolidating content around three core service pillars, publishing depth-first content clusters, internal linking architecture to concentrate authority, and aggressive on-page optimization. The goal was to become the definitive source in the category, not a generalist covering everything lightly.</p>
-            </div>
-          </div>
-          <div class="wk-case-right">
-            <div class="wk-case-metrics">
-              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · 90 days · GSC verified</div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">15</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">70+</span>
-                </div>
-                <span class="wk-metric-label">Organic leads per month</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">40</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">220</span>
-                </div>
-                <span class="wk-metric-label">Top-10 keyword positions</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">100%</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">60%</span>
-                </div>
-                <span class="wk-metric-label">Paid ad dependency (of leads)</span>
-              </div>
-              <div class="wk-case-proof-note">First month of revenue from organic alone achieved</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Divider -->
-    <div class="wk-div" aria-hidden="true"><div class="container"><div class="wk-div-line"></div></div></div>
-
-    <!-- Case Study 04 -->
-    <article class="wk-case" id="case-4">
-      <div class="container">
-        <div class="wk-case-header rv">
-          <div class="wk-case-meta">
-            <span class="wk-case-num">Case 04</span>
-            <span class="wk-case-cat">Logistics Tech SaaS · USA</span>
-            <span class="wk-case-tag">SEO + AEO + Content</span>
-          </div>
-          <div class="wk-case-headline">
-            <div class="wk-case-big-n grad">8.3×</div>
-            <div class="wk-case-big-l">Visitor growth<br>in 7 months</div>
-          </div>
-        </div>
-        <div class="wk-case-body rv d1">
-          <div class="wk-case-left">
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">A US logistics tech SaaS was generating 1,019 organic visitors per month with 20 organic leads. Their competitors dominated the high-intent keyword surface. The brand had strong product differentiation but no organic presence to match it. Paid acquisition was effective but expensive at their volume targets.</p>
-            </div>
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p">Full-stack SEO and AEO build over 7 months: keyword cluster architecture across 6 product use cases, 80+ pieces of depth-first content, entity schema mapping the brand to logistics tech concepts, and answer-first restructure of all landing pages. AI citation tracking from month 2 onward to identify queries producing impressions without clicks.</p>
-            </div>
-          </div>
-          <div class="wk-case-right">
-            <div class="wk-case-metrics">
-              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · 7 months · GSC + Analytics verified</div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">1,019</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">8,500</span>
-                </div>
-                <span class="wk-metric-label">Organic visitors per month</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">20</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">160+</span>
-                </div>
-                <span class="wk-metric-label">Organic leads per month</span>
-              </div>
-              <div class="wk-case-proof-note">GSC + Google Analytics 4 · Names withheld under NDA</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Divider -->
-    <div class="wk-div" aria-hidden="true"><div class="container"><div class="wk-div-line"></div></div></div>
-
-    <!-- Case Study 05 -->
-    <article class="wk-case" id="case-5">
-      <div class="container">
-        <div class="wk-case-header rv">
-          <div class="wk-case-meta">
-            <span class="wk-case-num">Case 05</span>
-            <span class="wk-case-cat">Platform SaaS · Australia</span>
-            <span class="wk-case-tag">Full AEO + SEO</span>
-          </div>
-          <div class="wk-case-headline">
-            <div class="wk-case-big-n grad">9×</div>
-            <div class="wk-case-big-l">Click growth<br>in 6 months</div>
-          </div>
-        </div>
-        <div class="wk-case-body rv d1">
-          <div class="wk-case-left">
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">An Australian SaaS platform was generating 240 organic clicks per month with minimal AI search presence. The site had strong UX but no semantic layer: no entity schema, no answer-first content, and robots.txt blocking AI bots by default. The opportunity was significant: the category had low competition in AI engine responses.</p>
-            </div>
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p">AEO-first with SEO layered in: full entity schema build, answer-first content restructure across 20 key pages, AI bot access restoration, topical authority cluster across 4 core use cases. Citation tracking set up from launch to identify which queries were producing AI engine impressions and optimize further from that signal.</p>
-            </div>
-          </div>
-          <div class="wk-case-right">
-            <div class="wk-case-metrics">
-              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · 6 months · GSC verified</div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">240</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">2,200</span>
-                </div>
-                <span class="wk-metric-label">Monthly organic clicks</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">4K</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">142K</span>
-                </div>
-                <span class="wk-metric-label">Monthly impressions</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">0</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">20+</span>
-                </div>
-                <span class="wk-metric-label">AI-cited pages across 50+ queries</span>
-              </div>
-              <div class="wk-case-proof-note">GSC verified · AI citations from ChatGPT, Perplexity, Google AIO</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- Divider -->
-    <div class="wk-div" aria-hidden="true"><div class="container"><div class="wk-div-line"></div></div></div>
-
-    <!-- Case Study 06 -->
-    <article class="wk-case" id="case-6">
-      <div class="container">
-        <div class="wk-case-header rv">
-          <div class="wk-case-meta">
-            <span class="wk-case-num">Case 06</span>
-            <span class="wk-case-cat">NVOCC · USA</span>
-            <span class="wk-case-tag">SEO + AEO + GEO + Revamp</span>
-          </div>
-          <div class="wk-case-headline">
-            <div class="wk-case-big-n grad">26×</div>
-            <div class="wk-case-big-l">Organic leads<br>in 8 months</div>
-          </div>
-        </div>
-        <div class="wk-case-body rv d1">
-          <div class="wk-case-left">
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">A US ocean freight carrier (NVOCC) got about 5 organic leads a month. Google showed it at an average position of 13.5. Microsoft Copilot cited an average of 1 page from the site.</p>
-            </div>
-            <div class="wk-case-section">
-              <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p">Eight months, April to November 2026. End-to-end SEO, AEO and GEO, plus a rebuild into an <a href="/services/website-redesign" class="ilink">AI-visible website</a>.</p>
-            </div>
-          </div>
-          <div class="wk-case-right">
-            <div class="wk-case-metrics">
-              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · 8 months · GSC + Bing verified</div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">5</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">130</span>
-                </div>
-                <span class="wk-metric-label">Organic leads per month</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">4.0</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">12.5</span>
-                </div>
-                <span class="wk-metric-label">Google clicks per day</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">13.5</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">9.8</span>
-                </div>
-                <span class="wk-metric-label">Average position</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">17</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">665</span>
-                </div>
-                <span class="wk-metric-label">Google AI features clicks · last 6 months vs the 6 before</span>
-              </div>
-              <div class="wk-metric">
-                <div class="wk-metric-row">
-                  <span class="wk-metric-before">1.3K</span>
-                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span class="wk-metric-after">42.1K</span>
-                </div>
-                <span class="wk-metric-label">Microsoft Copilot citations · avg cited pages 1 → 12</span>
-              </div>
-              <div class="wk-case-proof-note">Leads client-reported · Search data from GSC and Bing Webmaster Tools · Name withheld under NDA</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- More engagements: verified ledger -->
-    <section class="wk-more-sec">
-      <div class="container">
-        <header class="wk-more-hdr rv">
-          <div class="hair left">MORE ENGAGEMENTS / NDA SUMMARIES</div>
-          <h2 class="wk-more-h">
-            More wins,<br>
-            <em class="grad-anim">in plain receipts.</em>
-          </h2>
-          <p class="wk-more-p">A short ledger of additional client outcomes. Same playbook, different industries. Names withheld, methods shared on request. The underlying system is documented in the <a href="/insights/what-is-aeo" class="ilink">AEO guide</a> and the <a href="/insights/topical-authority-saas-playbook" class="ilink">topical authority playbook.</a></p>
+    <!-- RESULTS TABLE: every engagement, filterable -->
+    <section class="sx-sec" id="results" aria-labelledby="resH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="resH">Every result,<br><span>one table.</span></h2>
+          <p>Filter by where the work moved the numbers. Each business links to its case further down.</p>
         </header>
+        <div class="wk-filter" role="group" aria-label="Filter results" data-wk-filter>
+          <button type="button" aria-pressed="true" data-f="all">All 8</button>
+          {(['google', 'ai', 'leads', 'site'] as Tag[]).map((t) => <button type="button" aria-pressed="false" data-f={t}>{TAG_LABEL[t]} <span>{rows.filter((r) => r.tags.includes(t)).length}</span></button>)}
+        </div>
+        <div class="wk-table-wrap">
+          <table class="wk-table">
+            <caption class="sx-sr">SEO, AEO and website case study results by business, market, result, window and source</caption>
+            <thead><tr><th scope="col">Business</th><th scope="col">Moved</th><th scope="col">Result</th><th scope="col">Window</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr data-tags={r.tags.join(' ')}>
+                  <th scope="row"><a href={`#${r.id}`}>{r.biz}</a><small>{r.market}</small></th>
+                  <td class="wk-moved">{r.tags.map((t) => TAG_LABEL[t]).join(', ')}</td>
+                  <td class="wk-result">{r.result}</td>
+                  <td>{r.window}</td>
+                  <td class="wk-source">{r.source}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-        <ol class="wk-more-list">
-          {moreWins.map((w,i)=>(
-            <li class={`wk-more-row rv${i<3?' d'+(i+1):''}`}>
-              <span class="wk-more-num">{String(i+1).padStart(2,'0')}</span>
-              <div class="wk-more-body">
-                <span class="wk-more-tag">{w.tag}</span>
-                <div class="wk-more-line">
-                  <span class="wk-more-metric grad-anim">{w.metric}</span>
-                  <span class="wk-more-label">{w.label}</span>
-                </div>
-                <span class="wk-more-note">{w.note}{w.link && <>. <a class="ilink" href={w.link.href}>{w.link.text}</a></>}</span>
-              </div>
-              <span class="wk-more-tick">
-                <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                {w.src}
-              </span>
-            </li>
+    <!-- FEATURED CASES: the four with dashboards on the page -->
+    <section class="sx-sec" id="cases" aria-labelledby="casesH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="casesH">Four cases,<br><span>with the dashboards.</span></h2>
+          <p>Real reports from Google Search Console and Bing Webmaster Tools. Client names stay off the page.</p>
+        </header>
+        {cases.map((c, i) => (
+          <article class={`wk-case${i % 2 ? ' is-flip' : ''}`} id={c.id} aria-labelledby={`${c.id}-h`}>
+            <div class="wk-case-copy">
+              <p class="wk-case-k">{c.k}</p>
+              <h3 class="wk-case-h" id={`${c.id}-h`}>{c.h}</h3>
+              <p class="wk-case-when">{c.when}</p>
+              <p class="wk-case-lead">{c.lead}</p>
+              <dl class="wk-metrics">
+                {c.metrics.map(([label, from, to, note]) => (
+                  <div>
+                    <dt>{label}{note && <small>{note}</small>}</dt>
+                    <dd>{from && <><span class="wk-from">{from}</span><svg viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5h19M15 1l4 4-4 4"/></svg></>}<span class="wk-to">{to}</span></dd>
+                  </div>
+                ))}
+              </dl>
+              {c.link && <p class="wk-case-link">{c.link.pre}<a class="ilink" href={c.link.href}>{c.link.text}</a>.</p>}
+              <p class="sx-src">{c.src}</p>
+            </div>
+            <div class={`wk-shots wk-shots-${c.shots.length}`} data-wk-in>
+              {c.shots.map((s, j) => (
+                <figure class={`sx-frame wk-shot wk-shot-${j + 1}`}>
+                  <img src={IMG(s.f)} width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" data-zoom data-cursor="Enlarge" />
+                  <figcaption>{s.cap}</figcaption>
+                </figure>
+              ))}
+              <span class="sx-note is-green wk-case-note"><b>{c.note.b}</b>{c.note.s}</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <!-- MORE CASES: documented, no dashboard on the page -->
+    <section class="sx-sec" id="more" aria-labelledby="moreH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="moreH">Four more,<br><span>from the records.</span></h2>
+          <p>Documented in Search Console and Analytics. The dashboards for these aren&rsquo;t published here.</p>
+        </header>
+        <div class="sx-rule wk-more">
+          {more.map((m) => (
+            <article class="sx-cell" id={m.id}>
+              <p class="wk-case-k">{m.k}</p>
+              <h3>{m.h}</h3>
+              <dl class="wk-metrics wk-metrics--s">
+                {m.metrics.map(([label, from, to]) => (
+                  <div><dt>{label}</dt><dd><span class="wk-from">{from}</span><svg viewBox="0 0 24 10" aria-hidden="true"><path d="M1 5h19M15 1l4 4-4 4"/></svg><span class="wk-to">{to}</span></dd></div>
+                ))}
+              </dl>
+              {m.changed && <p><strong>What changed:</strong> {m.changed}</p>}
+              <p class="wk-more-src">Source: {m.src}</p>
+            </article>
           ))}
-        </ol>
+        </div>
       </div>
     </section>
 
-    <!-- Page FAQs -->
-    <section class="wk-faq-sec">
-      <div class="container">
-        <FaqBlock
-          id="work-faq"
-          eyebrow="QUESTIONS / BEFORE YOU REACH OUT"
-          heading="Common questions about"
-          headingEm="how this work runs."
-          deck="Direct answers to what founders and ops leads ask before starting an engagement. Everything else is covered on a 20-minute intro call."
-          faqs={workFaqs}
-        />
+    <!-- AI ANSWERS -->
+    <section class="sx-band" id="ai" aria-labelledby="aiH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="aiH">Ranked is half of it.<br><span>Cited is the other half.</span></h2>
+          <p>Google says its AI answers start from ranked results, then cite the pages that back them up. This is what <a class="ilink" href="/services/aeo">answer engine optimization</a> and <a class="ilink" href="/services/generative-engine-optimization">GEO</a> looked like for clients.</p>
+        </header>
+        <div class="sx-rule wk-ai">
+          <div class="sx-cell"><span class="wk-big">42.1K</span><h3>Microsoft Copilot citations</h3><p>US freight carrier, May to November 2026. Up from 1.3K in the six months before.</p></div>
+          <div class="sx-cell"><span class="wk-big">58.5K</span><h3>Google AI features impressions</h3><p>Same carrier, last 6 months. Up from 1.43K in the six months before.</p></div>
+          <div class="sx-cell"><span class="wk-big">20+</span><h3>Pages cited in AI Overviews</h3><p>Australian SaaS platform, across 50+ queries, within 6 months.</p></div>
+        </div>
+        <p class="sx-src">Across client work: 10+ brands cited in ChatGPT, Perplexity, Gemini, Claude and Google&rsquo;s AI answers, within 30 to 60 days of the work starting.</p>
       </div>
     </section>
 
-    <ContactCta
-      id="work-cta"
+    <!-- WEBSITES -->
+    <section class="sx-sec" id="websites" aria-labelledby="webH">
+      <div class="sx-wrap wk-web">
+        <div>
+          <h2 class="sx-h2" id="webH">150+ websites,<br><span>built to be read.</span></h2>
+          <p class="wk-web-p">Three of the cases above started with a rebuilt site: the US freight carrier, the logistics SaaS in India and the Australian SaaS platform. Every launch ships with validated schema. If your site is the problem, a <a class="ilink" href="/services/website-redesign">website redesign</a> comes first.</p>
+          <dl class="wk-plat">
+            {platforms.map(([p, n]) => (<div><dt>{p}</dt><dd>{n}</dd></div>))}
+          </dl>
+        </div>
+        <div class="wk-psi" data-wk-in>
+          <figure class="sx-frame">
+            <img src="/images/seoshivam-pro-pagespeed-insights-perfect-score.jpg" width="1920" height="1280" alt="Google PageSpeed Insights desktop report for seoshivam.pro: 99 performance, 100 accessibility, 100 best practices, 100 SEO, largest contentful paint 0.8 seconds" loading="lazy" decoding="async" data-zoom data-cursor="Enlarge" />
+            <figcaption>This site on PageSpeed Insights, desktop</figcaption>
+          </figure>
+          <span class="sx-note is-green wk-psi-n1"><b>99 performance, 100 SEO</b>PageSpeed Insights</span>
+          <span class="sx-note wk-psi-n2"><b>0.8s</b>Largest contentful paint</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- METHOD -->
+    <section class="sx-sec" id="method" aria-labelledby="methodH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="methodH">How the numbers<br><span>are reported.</span></h2>
+          <p>Five rules for every figure on this page. If a number breaks one, it doesn&rsquo;t go up.</p>
+        </header>
+        <ul class="wk-method">
+          {method.map((m) => <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>{m}</span></li>)}
+        </ul>
+        <p class="sx-src">Want this for your business? I work as a solo <a class="ilink" href="/ai-seo-consultant">AI SEO consultant</a>, so you deal with the person doing the work.</p>
+      </div>
+    </section>
+
+    <FaqIndex id="wk-faq" sans heading="Questions about" headingEm="these case studies." faqs={faqs} askHref="#cta" />
+
+    <ContactBrief
+      id="cta"
       source="work-page"
-      eyebrow="GSC VERIFIED / NDA-PROTECTED RESULTS"
-      heading="Want results like this"
-      headingEm="for your brand?"
-      deck="Every metric on this page is verified by Google Search Console. Client names withheld under NDA, screenshots on request. Tell me about the project and I will reply within 4 hours."
+      heading="Want numbers like these"
+      headingEm="for your business?"
+      deck="Tell me what you sell and where. I'll check how you show up on Google and in AI answers today, and reply within 4 hours."
+      role="AI SEO Consultant · AEO Specialist"
     />
+
+    <dialog class="wk-lb" data-wk-lb aria-label="Enlarged screenshot">
+      <button type="button" class="wk-lb-x" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <img alt="" width="1400" height="745" />
+      <p class="wk-lb-cap"></p>
+    </dialog>
 
   </main>
   <Footer />
-
-  <style>
-  .pg-bc{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--wm);margin-bottom:32px}
-  .pg-bc a{color:var(--wm);transition:color .2s}.pg-bc a:hover{color:var(--w)}.pg-bc span:not(:last-child){opacity:.4}
-
-  .wk-hero{padding:160px 0 60px}
-  .wk-h1{font-family:var(--fd);font-size:clamp(48px,7vw,92px);font-weight:700;line-height:.94;letter-spacing:-.02em;color:var(--w);margin:16px 0 20px;font-synthesis-style:none}
-  .wk-h1 em{font-style:italic;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .wk-sub{font-family:'Syne',sans-serif;font-size:clamp(15px,1.6vw,17px);color:var(--wd);line-height:1.7;max-width:560px;margin-bottom:48px}
-  .wk-summary{display:flex;align-items:center;padding:32px 0;border-top:1px solid var(--bd)}
-  .wk-sum-item{padding:0 32px;display:flex;flex-direction:column;gap:4px}
-  .wk-sum-item:first-child{padding-left:0}
-  .wk-sum-div{width:1px;height:36px;background:var(--bd);flex-shrink:0}
-  .wk-sum-n{font-family:var(--fd);font-size:28px;font-weight:700;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;font-synthesis-style:none}
-  .wk-sum-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);line-height:1.5}
-
-  .wk-case{padding:72px 0}
-  .wk-case-header{margin-bottom:48px}
-  .wk-case-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
-  .wk-case-num{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--wm)}
-  .wk-case-cat{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--wd)}
-  .wk-case-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);border-radius:4px;padding:2px 8px}
-  .wk-case-headline{display:flex;align-items:baseline;gap:20px}
-  .wk-case-big-n{font-family:var(--fd);font-size:clamp(72px,10vw,128px);font-weight:700;line-height:.88;letter-spacing:-.02em;font-synthesis-style:none}
-  .wk-case-big-l{font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--wd);line-height:1.3;letter-spacing:-.02em;padding-bottom:4px}
-  .wk-case-body{display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:start}
-  /* Case 04 with website mockup spans full width above the body grid */
-  .wk-case-mockup{grid-column:1 / -1;margin-bottom:32px}
-  .wk-mockup-frame{
-    position:relative;
-    background:#0A0B14;
-    border:1px solid #1F2434;
-    border-radius:14px;
-    overflow:hidden;
-    box-shadow:0 28px 70px rgba(0,0,0,.42);
-    aspect-ratio:16/10;
-  }
-  .wk-mockup-bar{
-    display:flex;align-items:center;gap:12px;
-    padding:9px 14px;
-    background:#13141F;
-    border-bottom:1px solid #1F2434;
-  }
-  .wk-mockup-dots{display:inline-flex;gap:5px}
-  .wk-mockup-dots span{width:8px;height:8px;border-radius:50%}
-  .wk-mockup-dots span:nth-child(1){background:#FF5F56}
-  .wk-mockup-dots span:nth-child(2){background:#FFBD2E}
-  .wk-mockup-dots span:nth-child(3){background:#27C93F}
-  .wk-mockup-url{
-    flex:1;
-    font-family:'JetBrains Mono', monospace;font-size:11px;
-    color:#7BAEFF;
-    background:rgba(79,142,247,.10);border:1px solid rgba(79,142,247,.22);
-    border-radius:999px;padding:4px 12px;
-    letter-spacing:.04em;
-  }
-  .wk-mockup-img{display:block;width:100%;height:calc(100% - 36px);object-fit:cover;object-position:top center}
-  .wk-mockup-fb{
-    position:absolute;inset:36px 0 0;
-    display:none;align-items:center;justify-content:center;flex-direction:column;gap:10px;
-    background:linear-gradient(135deg,#1A3A8F 0%,#4F8EF7 60%,#7BAEFF 100%);
-    color:#fff;
-  }
-  .wk-mockup-frame.no-img .wk-mockup-fb{display:flex}
-  .wk-mockup-fb-eye{font-family:'JetBrains Mono', monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
-  .wk-mockup-fb-name{font-family:var(--fd);font-size:32px;letter-spacing:-.02em;font-weight:700;font-synthesis-style:none}
-  .wk-case-section{margin-bottom:32px}
-  .wk-case-sec-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--wm);margin-bottom:12px}
-  .wk-case-p{font-family:'Syne',sans-serif;font-size:15px;color:var(--wd);line-height:1.8;margin:0}
-  .wk-case-metrics{background:var(--s1);border:1px solid var(--bd);border-radius:16px;padding:28px}
-  .wk-metric{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
-  .wk-metric:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:none}
-  .wk-metric-row{display:flex;align-items:center;gap:12px;margin-bottom:4px}
-  .wk-metric-before{font-family:var(--fd);font-size:22px;color:var(--wm);line-height:1;font-weight:500;font-synthesis-style:none}
-  .wk-metric-row svg{color:var(--bd);flex-shrink:0}
-  .wk-metric-after{font-family:var(--fd);font-size:22px;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;font-weight:500;font-synthesis-style:none}
-  .wk-metric-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--wm)}
-  .wk-case-proof-note{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--wm);margin-top:16px}
-
-  .wk-div{padding:0}
-  .wk-div-line{height:1px;background:var(--bd)}
-
-  .wk-cta-sec{padding:80px 0 100px;background:var(--s1);border-top:1px solid var(--bd)}
-  .wk-cta-inner{max-width:600px}
-  .wk-cta-note{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--wm);margin-bottom:32px}
-  .wk-cta-note svg{flex-shrink:0;color:var(--green)}
-  .wk-cta-h{font-family:var(--fd);font-size:clamp(32px,4vw,54px);font-weight:700;color:var(--w);line-height:1.05;margin:0 0 14px;font-synthesis-style:none}
-  .wk-cta-h em{font-style:italic;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-  .wk-cta-sub{font-family:'Syne',sans-serif;font-size:15px;color:var(--wd);line-height:1.7;max-width:480px;margin-bottom:32px}
-  .wk-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
-
-  @media(max-width:960px){
-    .wk-case-body{grid-template-columns:1fr;gap:40px}
-    .wk-case-big-n{font-size:72px}
-  }
-  @media(max-width:640px){
-    .wk-hero{padding:120px 0 48px}
-    .wk-summary{flex-wrap:wrap;gap:16px}
-    .wk-sum-div{display:none}
-    .wk-sum-item{padding:0}
-    .wk-case-headline{flex-direction:column;gap:8px}
-    .hide-mob{display:none}
-  }
-
-  /* ─── Featured GSC dashboard ─── */
-  .wk-dash-sec{padding:60px 0 40px;position:relative;z-index:1}
-  .wk-dash-hdr{max-width:740px;margin:0 0 36px;display:flex;flex-direction:column;gap:14px}
-  .wk-dash-h{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:700;line-height:.98;letter-spacing:-.022em;color:var(--w);margin:0;font-synthesis-style:none}
-  .wk-dash-h em{font-style:italic}
-  .wk-dash-p{font-family:var(--fu);font-size:15px;color:var(--wd);line-height:1.7;margin:0;max-width:600px}
-
-  /* ─── More engagements strip ─── */
-  .wk-more-sec{padding:80px 0 40px;position:relative;z-index:1}
-  .wk-more-hdr{max-width:780px;margin:0 0 48px;text-align:left;display:flex;flex-direction:column;gap:14px}
-  .wk-more-h{font-family:var(--fd);font-size:clamp(34px,4.6vw,60px);font-weight:700;line-height:.96;letter-spacing:-.025em;color:var(--w);margin:0;font-synthesis-style:none}
-  .wk-more-h em{font-style:italic}
-  .wk-more-p{font-family:var(--fu);font-size:15px;color:var(--wd);line-height:1.7;margin:0;max-width:600px}
-
-  .wk-more-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;border-top:1px dashed var(--bd)}
-  .wk-more-row{
-    display:grid;
-    grid-template-columns:42px 1fr auto;
-    gap:18px;align-items:center;
-    padding:22px 0;
-    border-bottom:1px dashed var(--bd);
-    position:relative;
-    transition:padding-left .45s cubic-bezier(.16,1,.3,1);
-  }
-  .wk-more-row::before{
-    content:'';position:absolute;left:-12px;right:-12px;top:0;width:0;height:100%;
-    background:linear-gradient(90deg,var(--agl),transparent);
-    border-radius:6px;
-    transition:width .55s cubic-bezier(.16,1,.3,1);
-    pointer-events:none;z-index:-1;
-  }
-  .wk-more-row:hover{padding-left:10px}
-  .wk-more-row:hover::before{width:calc(100% + 24px)}
-  .wk-more-num{
-    font-family:var(--fd);font-size:24px;font-weight:500;
-    line-height:.85;letter-spacing:-.02em;color:var(--wm);
-    align-self:start;padding-top:8px;font-synthesis-style:none}
-  .wk-more-body{display:flex;flex-direction:column;gap:6px;min-width:0}
-  .wk-more-tag{
-    font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--ac);
-  }
-  .wk-more-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-  .wk-more-metric{
-    font-family:var(--fd);font-size:clamp(28px,3.2vw,40px);font-weight:700;
-    line-height:1;letter-spacing:-.025em;font-synthesis-style:none}
-  .wk-more-label{font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--w)}
-  .wk-more-note{font-family:var(--fu);font-size:13px;color:var(--wd);line-height:1.6}
-  .wk-more-tick{
-    display:inline-flex;align-items:center;gap:5px;
-    font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--green);
-    padding:5px 9px;border-radius:4px;
-    background:rgba(34,197,94,.06);
-    border:1px solid rgba(34,197,94,.22);
-    flex-shrink:0;
-  }
-  @media(max-width:640px){
-    .wk-more-row{grid-template-columns:32px 1fr;gap:12px}
-    .wk-more-tick{grid-column:2;justify-self:start}
-    .wk-more-metric{font-size:28px}
-  }
-  </style>
-
-  <script>
-  const prog=document.getElementById('scrollProg');
-  window.addEventListener('scroll',()=>{if(prog){const s=document.documentElement;prog.style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight)*100)+'%'}},{passive:true});
-  // Cursor handled globally by the .bcur system in Nav.astro (legacy loop removed).
-  const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
-  </script>
 </Layout>
+
+<style is:global>
+  .wk svg path{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Hero */
+  .wk-hero{padding:clamp(118px,12vw,160px) 0 0}
+  .wk-hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .wk-stack{position:relative;aspect-ratio:1.18/1}
+  .wk-stack::before{content:'';position:absolute;inset:10% 6% 6% 10%;z-index:-1;border-radius:50%;filter:blur(64px);opacity:.5;background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 45%,transparent),transparent)}
+  .wk-f{position:absolute;transition:translate 1.1s var(--sx-ease),rotate 1.1s var(--sx-ease),opacity .6s ease}
+  .wk-f img{display:block;width:100%;height:auto}
+  .wk-f1{width:74%;left:0;top:0;rotate:-3deg;z-index:1}
+  .wk-f2{width:72%;right:0;top:26%;rotate:2deg;z-index:2}
+  .wk-f3{width:56%;left:9%;bottom:0;rotate:-1deg;z-index:3}
+  html.js .wk-stack:not(.is-on) .wk-f{translate:0 30px;rotate:0deg;opacity:0}
+  .wk-stack.is-on .wk-f2{transition-delay:.12s}.wk-stack.is-on .wk-f3{transition-delay:.24s}
+  .wk-n1{left:52%;top:3%}.wk-n2{right:-2%;top:62%}.wk-n3{left:-4%;bottom:6%}
+  .wk-stack .sx-note{transition:opacity .45s ease,scale .6s var(--sx-spring)}
+  html.js .wk-stack:not(.is-on) .sx-note{opacity:0;scale:.92}
+  .wk-stack.is-on .wk-n1{transition-delay:.75s}.wk-stack.is-on .wk-n2{transition-delay:.9s}.wk-stack.is-on .wk-n3{transition-delay:1.05s}
+
+  .wk-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(56px,6vw,84px) 0 0;border-top:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line)}
+  .wk-strip div{display:flex;flex-direction:column-reverse;gap:6px;padding:22px clamp(14px,2vw,26px)}
+  .wk-strip div + div{border-left:1px solid var(--sx-line)}
+  .wk-strip dd{margin:0;font:700 clamp(34px,3.4vw,48px)/1 var(--sx-f);letter-spacing:-.05em;color:var(--sx-ink);font-synthesis-style:none}
+  .wk-strip dt{font:400 13.5px/1.45 var(--sx-f);color:var(--sx-dim)}
+
+  /* Results table */
+  .wk-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .wk-filter button{all:unset;cursor:pointer;font:600 14px var(--sx-f);color:var(--sx-dim);padding:9px 16px;border-radius:999px;border:1px solid var(--sx-line-2);transition:background .2s,color .2s,border-color .2s}
+  .wk-filter button span{font-weight:500;color:var(--sx-mute);margin-left:4px}
+  .wk-filter button:hover{color:var(--sx-ink);border-color:var(--sx-ink)}
+  .wk-filter button[aria-pressed="true"]{background:var(--ac);border-color:var(--ac);color:#fff}
+  .wk-filter button[aria-pressed="true"] span{color:rgba(255,255,255,.8)}
+  .wk-filter button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .wk-table-wrap{border:1px solid var(--sx-line);border-radius:22px;overflow:hidden}
+  .wk-table{width:100%;border-collapse:collapse;font-family:var(--sx-f)}
+  .wk-table thead th{font:600 13px var(--sx-f);color:var(--sx-mute);text-align:left;padding:16px clamp(12px,1.6vw,22px);background:var(--sx-panel);border-bottom:1px solid var(--sx-line)}
+  .wk-table tbody tr{border-bottom:1px solid var(--sx-line);transition:background .2s}
+  .wk-table tbody tr:last-child{border-bottom:0}
+  .wk-table tbody tr:hover{background:color-mix(in srgb,var(--ac) 5%,transparent)}
+  .wk-table th[scope="row"],.wk-table td{padding:18px clamp(12px,1.6vw,22px);vertical-align:top;text-align:left;font:400 14.5px/1.5 var(--sx-f);color:var(--sx-dim)}
+  .wk-table th[scope="row"] a{display:block;font:700 15.5px/1.3 var(--sx-f);letter-spacing:-.015em;color:var(--sx-ink);transition:color .2s}
+  .wk-table th[scope="row"] a:hover{color:var(--ac)}
+  .wk-table th[scope="row"] small{display:block;margin-top:3px;font:400 13px var(--sx-f);color:var(--sx-mute)}
+  .wk-table .wk-result{font:700 15.5px/1.35 var(--sx-f);letter-spacing:-.015em;color:var(--sx-ink)}
+  .wk-table .wk-moved{color:var(--ac)}
+  .wk-table .wk-source{font-size:13px;color:var(--sx-mute)}
+  .wk-table tr[hidden]{display:none}
+
+  /* Featured cases */
+  .wk-case{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center;padding:clamp(48px,5vw,72px) 0;border-top:1px solid var(--sx-line)}
+  .wk-case.is-flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  .wk-case.is-flip .wk-case-copy{order:2}
+  .wk-case-k{font:600 13.5px var(--sx-f);color:var(--ac);margin:0 0 12px}
+  .wk-case-h{font:700 clamp(30px,3vw,44px)/1.02 var(--sx-f);letter-spacing:-.045em;color:var(--sx-ink);margin:0;font-synthesis-style:none}
+  .wk-case-when{font:500 13.5px var(--sx-f);color:var(--sx-mute);margin:10px 0 0}
+  .wk-case-lead{font:400 16px/1.65 var(--sx-f);color:var(--sx-dim);margin:18px 0 22px;max-width:34em}
+  .wk-metrics{margin:0;display:flex;flex-direction:column;border-top:1px solid var(--sx-line)}
+  .wk-metrics div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--sx-line)}
+  .wk-metrics dt{font:500 14.5px/1.35 var(--sx-f);color:var(--sx-dim)}
+  .wk-metrics dt small{display:block;font:400 12.5px var(--sx-f);color:var(--sx-mute);margin-top:2px}
+  .wk-metrics dd{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap}
+  .wk-metrics svg{width:20px;height:9px;color:var(--ac);stroke-width:1.6}
+  .wk-from{font:500 15px var(--sx-f);color:var(--sx-mute)}
+  .wk-to{font:700 20px var(--sx-f);letter-spacing:-.03em;color:var(--sx-ink)}
+  .wk-case-link{font:400 15px/1.6 var(--sx-f);color:var(--sx-dim);margin:18px 0 0}
+  .wk-shots{position:relative}
+  .wk-shot{transition:translate 1.1s var(--sx-ease),rotate 1.1s var(--sx-ease),opacity .7s ease}
+  .wk-shot figcaption{padding:10px 14px;font:500 12px var(--sx-f);color:var(--sx-mute);border-top:1px solid var(--sx-line)}
+  .wk-shots-2{padding-bottom:22%}
+  .wk-shots-2 .wk-shot-1{width:84%;rotate:-1.5deg}
+  .wk-shots-2 .wk-shot-2{position:absolute;width:62%;right:0;bottom:0;rotate:2deg;z-index:2}
+  .wk-shots-3{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .wk-shots-3 .wk-shot-1{grid-column:1/-1;width:94%;justify-self:center;rotate:-1deg;z-index:1}
+  .wk-shots-3 .wk-shot-2{margin-top:-12%;rotate:-2deg;z-index:2}
+  .wk-shots-3 .wk-shot-3{margin-top:-6%;rotate:2deg;z-index:3}
+  html.js .wk-shots:not(.is-in) .wk-shot{translate:0 26px;opacity:0;rotate:0deg}
+  .wk-shots.is-in .wk-shot-2{transition-delay:.12s}.wk-shots.is-in .wk-shot-3{transition-delay:.24s}
+  .wk-case-note{right:-1%;top:-4%}
+  .wk-case.is-flip .wk-case-note{right:auto;left:-1%}
+  .wk-shots-1 .wk-case-note,.wk-case.is-flip .wk-shots-1 .wk-case-note{top:-7%;bottom:auto;left:auto;right:-2%}
+
+  /* More cases */
+  .wk-more{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wk-more .sx-cell{padding:clamp(24px,2.4vw,34px)}
+  .wk-more h3{font:700 clamp(22px,2vw,28px)/1.1 var(--sx-f);letter-spacing:-.04em;margin:0 0 6px}
+  .wk-more p strong{color:var(--sx-ink);font-weight:600}
+  .wk-metrics--s .wk-to{font-size:18px}
+  .wk-more-src{margin-top:auto!important;padding-top:10px;font-size:13px!important;color:var(--sx-mute)!important}
+
+  /* AI band */
+  .wk-ai{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .wk-ai .sx-cell{background:var(--sx-panel);padding:clamp(24px,2.4vw,36px)}
+  .wk-big{font:700 clamp(48px,5.2vw,76px)/1 var(--sx-f);letter-spacing:-.055em;color:var(--sx-ink);font-synthesis-style:none;
+    background:linear-gradient(110deg,var(--sx-ink) 0%,var(--sx-ink) 55%,var(--ac) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+  /* Websites */
+  .wk-web{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:center}
+  .wk-web-p{font:400 16px/1.65 var(--sx-f);color:var(--sx-dim);margin:22px 0 26px;max-width:32em}
+  .wk-plat{margin:0;border-top:1px solid var(--sx-line)}
+  .wk-plat div{display:flex;justify-content:space-between;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--sx-line)}
+  .wk-plat dt{font:500 15px var(--sx-f);color:var(--sx-dim)}
+  .wk-plat dd{margin:0;font:700 20px var(--sx-f);letter-spacing:-.03em;color:var(--sx-ink)}
+  .wk-psi{position:relative}
+  .wk-psi figcaption{padding:10px 14px;font:500 12px var(--sx-f);color:var(--sx-mute);border-top:1px solid var(--sx-line)}
+  .wk-psi .sx-frame{transition:translate 1.1s var(--sx-ease),opacity .7s ease}
+  html.js .wk-psi:not(.is-in) .sx-frame{translate:0 26px;opacity:0}
+  .wk-psi-n1{left:-5%;top:12%}.wk-psi-n2{right:-3%;bottom:16%}
+
+  /* Method */
+  .wk-method{list-style:none;margin:0;padding:0;border-top:1px solid var(--sx-line)}
+  .wk-method li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--sx-line);font:500 16.5px/1.5 var(--sx-f);color:var(--sx-ink)}
+  .wk-method svg{width:20px;height:20px;margin-top:2px;color:var(--green);stroke-width:2.4}
+
+  .wk #wk-faq{padding-top:clamp(84px,9vw,136px)}
+
+  /* Click to enlarge any proof screenshot */
+  .wk [data-zoom]{cursor:zoom-in}
+  .wk-lb{max-width:min(1400px,94vw);max-height:92vh;width:auto;padding:0;border:1px solid var(--sx-line-2);border-radius:16px;background:var(--sx-panel);color:var(--sx-ink);overflow:hidden}
+  .wk-lb::backdrop{background:rgba(4,4,6,.82);backdrop-filter:blur(4px)}
+  .wk-lb img{display:block;max-width:100%;max-height:calc(92vh - 52px);width:auto;height:auto;margin:0 auto}
+  .wk-lb-cap{margin:0;padding:14px 18px;font:400 13px/1.5 var(--sx-f);color:var(--sx-dim);border-top:1px solid var(--sx-line)}
+  .wk-lb-x{all:unset;cursor:pointer;position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:rgba(8,8,8,.7);border:1px solid rgba(255,255,255,.2);color:#fff}
+  .wk-lb-x svg{width:16px;height:16px;stroke-width:2}
+  .wk-lb-x:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  .wk-lb[open]{animation:wkLb .35s var(--sx-ease)}
+  @keyframes wkLb{from{opacity:0;scale:.97}to{opacity:1;scale:1}}
+
+  /* Responsive */
+  @media (max-width:1100px){
+    .wk-n1,.wk-n2,.wk-n3{display:none}
+  }
+  @media (max-width:1024px){
+    .wk-hero-grid,.wk-case,.wk-web{grid-template-columns:minmax(0,1fr)}
+    .wk-case.is-flip .wk-case-copy{order:0}
+    .wk-strip{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .wk-strip div:nth-child(3){border-left:0}
+    .wk-strip div:nth-child(n+3){border-top:1px solid var(--sx-line)}
+    .wk-ai{grid-template-columns:minmax(0,1fr)}
+  }
+  @media (max-width:760px){
+    .wk-more{grid-template-columns:minmax(0,1fr)}
+    .wk-table thead{display:none}
+    .wk-table,.wk-table tbody,.wk-table tr,.wk-table th[scope="row"],.wk-table td{display:block;width:100%}
+    .wk-table tbody tr{padding:14px 16px}
+    .wk-table th[scope="row"],.wk-table td{padding:2px 0}
+    .wk-table .wk-result{margin-top:6px}
+    .wk-case-note,.wk-psi-n1,.wk-psi-n2{display:none}
+    .wk-shots-2,.wk-shots-3{padding-bottom:0;display:flex;flex-direction:column;gap:14px}
+    .wk-shots-3 .wk-shot-2,.wk-shots-3 .wk-shot-3{margin-top:0}
+    .wk-shots .wk-shot{position:relative!important;width:100%!important;rotate:0deg!important;inset:auto!important}
+  }
+</style>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: the three dashboards fan out once, then the notes pin.
+  document.querySelectorAll<HTMLElement>('[data-wk-stack]').forEach((el) => {
+    if (still) { el.classList.add('is-on'); return; }
+    requestAnimationFrame(() => window.setTimeout(() => el.classList.add('is-on'), 250));
+  });
+
+  // Case screenshots slide in once they are a quarter in view.
+  const blocks = document.querySelectorAll<HTMLElement>('[data-wk-in]');
+  if (still || !('IntersectionObserver' in window)) blocks.forEach((b) => b.classList.add('is-in'));
+  else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { threshold: 0.25 });
+    blocks.forEach((b) => io.observe(b));
+  }
+
+  // Click any proof screenshot to see it full size.
+  const lb = document.querySelector<HTMLDialogElement>('[data-wk-lb]');
+  if (lb) {
+    const img = lb.querySelector('img')!, cap = lb.querySelector<HTMLElement>('.wk-lb-cap')!;
+    document.querySelectorAll<HTMLImageElement>('.wk img[data-zoom]').forEach((im) => {
+      im.tabIndex = 0;
+      im.setAttribute('role', 'button');
+      const open = () => { img.width = im.naturalWidth || im.width; img.height = im.naturalHeight || im.height; img.src = im.currentSrc || im.src; img.alt = im.alt; cap.textContent = im.alt; lb.showModal(); };
+      im.addEventListener('click', open);
+      im.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+    });
+    lb.querySelector('.wk-lb-x')!.addEventListener('click', () => lb.close());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+  }
+
+  // Results filter: show the rows whose tags include the chosen filter.
+  document.querySelectorAll<HTMLElement>('[data-wk-filter]').forEach((group) => {
+    const btns = [...group.querySelectorAll<HTMLButtonElement>('button')];
+    const rows = [...document.querySelectorAll<HTMLTableRowElement>('.wk-table tbody tr')];
+    btns.forEach((b) => b.addEventListener('click', () => {
+      const f = b.dataset.f || 'all';
+      btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      rows.forEach((r) => { r.hidden = f !== 'all' && !(r.dataset.tags || '').split(' ').includes(f); });
+    }));
+  });
+</script>

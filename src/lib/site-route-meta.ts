@@ -44,9 +44,10 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
 
   // ─── Work / Case Studies ─────────────────────────────────────────────────────
   '/work': {
-    title: 'AEO & SEO Results: 16× Click Growth, 20+ AI Citations | Shivam Attri',
+    // Title 55 chars, description 161 chars (proposed Dec 2026). Primary keyword: "seo case studies" (140/mo US, SD 27, Ubersuggest).
+    title: 'SEO Case Studies: Google, AI Search and Website Results',
     description:
-      'GSC-verified results across SaaS, HealthTech, Logistics, and B2B Services. 16× clicks in 30 days · 463K users in 90 days · 20+ AI citations. View case studies.',
+      'A US freight carrier went from 5 to 130 organic leads a month. A logistics SaaS grew clicks 16x in 30 days. SEO and AI search case studies, each with its source.',
   },
 
   // ─── Insights / Blog ─────────────────────────────────────────────────────────

@@ -1,0 +1,78 @@
+/* ─────────────────────────────────────────────────────────────
+   sx-base: the editorial system the Dec 2026 pages share
+   (/industries/seo-for-contractors, /work).
+   Bricolage headings, split headers, edge-to-edge ruled grids,
+   framed screenshots with depth. Page-specific rules live in
+   each page's own <style is:global> with its own prefix.
+   ───────────────────────────────────────────────────────────── */
+
+.sx{--sx-line:rgba(245,242,236,.09);--sx-line-2:rgba(245,242,236,.16);--sx-panel:#0D0D0E;--sx-panel-2:#141416;--sx-ink:var(--w);--sx-dim:var(--wd);--sx-mute:var(--wm);
+  --sx-f:var(--fd);--sx-ease:cubic-bezier(.16,1,.3,1);--sx-spring:cubic-bezier(.34,1.56,.64,1);position:relative;overflow-x:clip}
+html.light .sx{--sx-line:rgba(26,23,20,.11);--sx-line-2:rgba(26,23,20,.2);--sx-panel:#FFFFFF;--sx-panel-2:#F6F3EE}
+.sx-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+.sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.sx section{position:relative;z-index:1}
+
+/* Type */
+.sx-h1{font-family:var(--sx-f);font-weight:700;font-size:clamp(40px,4.7vw,70px);line-height:.98;letter-spacing:-.05em;color:var(--sx-ink);margin:0 0 26px;text-wrap:balance;font-synthesis-style:none}
+.sx-h1 span{display:block;color:var(--ac);margin-top:.06em}
+.sx-h2{font-family:var(--sx-f);font-weight:700;font-size:clamp(34px,4.3vw,62px);line-height:.98;letter-spacing:-.046em;color:var(--sx-ink);margin:0;font-synthesis-style:none}
+.sx-h2 span{color:color-mix(in srgb,var(--sx-ink) 40%,transparent)}
+.sx-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.4vw,64px)}
+.sx-head p{font:400 16px/1.65 var(--sx-f);color:var(--sx-dim);margin:0;max-width:30em}
+.sx-src{font:400 13px/1.7 var(--sx-f);color:var(--sx-mute);margin:22px 0 0;max-width:62em}
+.sx-src a{color:var(--sx-dim);text-decoration:underline;text-decoration-color:var(--sx-line-2);text-underline-offset:3px}
+.sx-src a:hover{color:var(--ac)}
+.sx-sec{padding:clamp(84px,9vw,136px) 0 0}
+.sx-bc{display:flex;gap:10px;font:500 12px var(--sx-f);color:var(--sx-mute);margin-bottom:28px}
+.sx-bc a{color:var(--sx-mute);transition:color .2s}.sx-bc a:hover{color:var(--sx-ink)}
+.sx-bc span[aria-hidden]{opacity:.5}
+.sx-deck{font:400 clamp(16px,1.25vw,18px)/1.65 var(--sx-f);color:var(--sx-dim);max-width:33em;margin:0 0 34px}
+.sx-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+.sx-textlink{font:600 15px var(--sx-f);color:var(--sx-ink);text-decoration:underline;text-decoration-color:var(--sx-line-2);text-underline-offset:6px;transition:text-decoration-color .2s,color .2s}
+.sx-textlink:hover{color:var(--ac);text-decoration-color:var(--ac)}
+
+/* Blueprint grid behind a hero (add .sx-gridbg to the section) */
+.sx-gridbg{isolation:isolate}
+.sx-gridbg::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(var(--sx-line) 1px,transparent 1px),linear-gradient(90deg,var(--sx-line) 1px,transparent 1px);background-size:64px 64px;
+  -webkit-mask-image:radial-gradient(60% 70% at 72% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(60% 70% at 72% 40%,#000 0%,transparent 75%)}
+
+/* Ruled grid: cells share 1px lines, no floating cards */
+.sx-rule{display:grid;gap:1px;background:var(--sx-line);border:1px solid var(--sx-line);border-radius:22px;overflow:hidden}
+.sx-cell{background:var(--bg);padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+.sx-cell h3{font:700 18px/1.25 var(--sx-f);letter-spacing:-.025em;color:var(--sx-ink);margin:6px 0 0}
+.sx-cell p{font:400 14.5px/1.62 var(--sx-f);color:var(--sx-dim);margin:0}
+
+/* Dark band section */
+.sx-band{margin-top:clamp(84px,9vw,136px);padding:clamp(76px,8vw,120px) 0;background:var(--sx-panel);border-top:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line)}
+
+/* Framed screenshot with a browser bar and real depth */
+.sx-frame{margin:0;border-radius:14px;overflow:hidden;background:var(--sx-panel);border:1px solid var(--sx-line-2);
+  box-shadow:0 2px 4px rgba(0,0,0,.25),0 34px 70px -24px rgba(0,0,0,.75)}
+html.light .sx-frame{box-shadow:0 2px 4px rgba(26,23,20,.06),0 30px 60px -28px rgba(26,23,20,.32)}
+.sx-frame-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;font:500 11.5px var(--sx-f);color:var(--sx-mute);border-bottom:1px solid var(--sx-line)}
+.sx-dots{display:inline-flex;gap:6px}.sx-dots i{width:9px;height:9px;border-radius:50%;background:var(--sx-line-2)}
+.sx-frame img{display:block;width:100%;height:auto}
+
+/* Floating note pinned over a visual */
+.sx-note{position:absolute;z-index:3;display:flex;flex-direction:column;gap:2px;padding:10px 14px 10px 32px;border-radius:12px;font:400 12px/1.4 var(--sx-f);color:var(--sx-dim);
+  background:var(--sx-panel-2);border:1px solid var(--sx-line-2);box-shadow:0 18px 36px -14px rgba(0,0,0,.65);white-space:nowrap}
+html.light .sx-note{box-shadow:0 16px 32px -16px rgba(26,23,20,.3)}
+.sx-note::before{content:'';position:absolute;left:13px;top:15px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+.sx-note b{font:700 15px/1.25 var(--sx-f);letter-spacing:-.02em;color:var(--sx-ink)}
+.sx-note.is-green::before{background:var(--green);box-shadow:0 0 0 4px color-mix(in srgb,var(--green) 22%,transparent)}
+
+/* FAQ index and contact brief: no serif inside these pages */
+.sx .fq--sans .fq-h2s,.sx .fq--sans .fq-t,.sx .fq--sans .fq-count-n,.sx .fq-a p,.sx .fq-ask{font-family:var(--sx-f)}
+.sx .fq--sans .fq-h2s,.sx .fq--sans .fq-count-n{font-weight:700}
+.sx #cta .sec-h{font-family:var(--sx-f);font-weight:700;letter-spacing:-.046em;line-height:.98}
+.sx #cta .sec-h em{font-style:normal;background:none;-webkit-text-fill-color:currentColor;animation:none;color:color-mix(in srgb,var(--w) 40%,transparent)}
+.sx #cta .brf-name{font-family:var(--sx-f);font-weight:700;letter-spacing:-.04em}
+
+@media (max-width:760px){
+  .sx-head{grid-template-columns:minmax(0,1fr);gap:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .sx *,.sx *::before,.sx *::after{transition:none!important;animation:none!important}
+}
