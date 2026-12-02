@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import SiteLinkPreview from '../components/SiteLinkPreview.astro';
 import Preloader from '../components/Preloader.astro';
+import { ogImageForPath } from '../lib/og-pages';
 interface Props {
   title: string;
   description: string;
@@ -17,7 +18,7 @@ const {
   canonical = Astro.url.href,
   // PNG, not SVG: no social crawler renders an SVG og:image (and Discover
   // ignores it). Generated at build time by src/pages/og-image.png.ts.
-  ogImage = '/og-image.png',
+  ogImage: ogImageProp,
   ogImageAlt,
   schema,
 } = Astro.props;
@@ -32,6 +33,8 @@ const authorName = 'Shivam Attri';
 const publisherName = 'seoshivampro';
 const authorProfileUrl = `${siteOrigin}/about`;
 const publisherId = `${siteOrigin}/#publisher`;
+// Each main page has its own share card (src/lib/og-pages.ts); the homepage card is the fallback.
+const ogImage = ogImageProp ?? ogImageForPath(Astro.url.pathname) ?? '/og-image.png';
 const ogImageAbsolute = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage.startsWith('/') ? ogImage : '/' + ogImage}`;
 const ogImageType = ogImageAbsolute.endsWith('.svg') ? 'image/svg+xml'
   : ogImageAbsolute.endsWith('.png') ? 'image/png'

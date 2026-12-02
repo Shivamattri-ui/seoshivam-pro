@@ -92,7 +92,7 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
 <span class="iccl-1">seo</span><span class="iccl-2">shivam</span><span class="iccl-3">.pro</span>
 ```
 - `iccl-1` → white 800
-- `iccl-2` → upright Bricolage Grotesque with **animated gradient** (`gradShift` 8s linear infinite, `background-size: 300%`). OG image generators (`src/lib/og-cover.ts`, `src/pages/og/*.ts`) still draw Instrument Serif from `src/og-fonts/` until a Bricolage TTF is bundled there
+- `iccl-2` → upright Bricolage Grotesque with **animated gradient** (`gradShift` 8s linear infinite, `background-size: 300%`).
 - `iccl-3` → muted, smaller
 
 ### The H2 recipe (used site-wide for section headings)
@@ -305,16 +305,14 @@ Same scoping issue as above.
 
 ---
 
-## 11 · OG IMAGES (per-page social previews)
+## 11 · OG IMAGES (social share cards, rebuilt Dec 2026)
 
-- Default: `/public/og-image.svg` (1200×630, brand mesh + animated wordmark + stat strip footer)
-- The branded cover design lives in `src/lib/og-cover.ts` (`buildOgCoverSvg`) — one source of truth, shared by both per-blog endpoints below. Pulls post title (auto-wrapped to 3 lines), category label, date, read-time. Title is a STATIC gradient (no animation: rasterizers + crawlers can't animate).
-- Per-blog SVG: `/src/pages/og/[slug].svg.ts` → `/og/<slug>.svg` (vector, for X/Facebook/LinkedIn).
-- **Per-blog PNG (Google Discover): `/src/pages/og/[slug].png.ts` → `/og/<slug>.png`.** Rasterizes the same cover SVG via `@resvg/resvg-js`. **Blog `og:image` + `Article` schema `image` point at the PNG**, not the SVG, because Google Discover only surfaces posts with a large RASTER image (≥1200px) and ignores SVG og:images. This is what makes blogs eligible for Discover.
-  - Fonts are bundled in `src/og-fonts/` (Instrument Serif Italic/Regular, Syne, JetBrains Mono — OFL, from google/fonts) and loaded into resvg with `loadSystemFonts:false` so text renders identically on the Vercel Linux build.
-  - ⚠️ Load the font dir via `path.join(process.cwd(), 'src', 'og-fonts')`, NOT `import.meta.url` — the bundled endpoint module lives outside `src/`, so `import.meta.url` resolves to nothing and resvg renders the cover with **no text** (background only). Verify by opening a generated `dist/client/og/*.png`.
-- `Layout.astro` resolves `ogImage` to absolute URL, sets `og:image:type` (detects svg/png/webp/jpeg), `og:image:width=1200`, `og:image:height=630`, `og:image:alt`, `twitter:card`, `twitter:site`, `twitter:creator`.
-- `robots` meta in `Layout.astro` includes `max-image-preview:large` — also mandatory for Discover. Do not remove.
+- **One card system:** `src/lib/og-card.ts` (`buildCardSvg` + `renderCardPng`). Layout: wordmark, label pill, Bricolage headline, one proof line and author block (avatar cropped from `public/images/shivam-attri-ai-seo-consultant-720w.webp`) on the left; a page-specific UI object on the right (`answer`, `engines`, `chart`, `robots`, `gauge`, `browser`, `portrait`, `form`, `stack`, `article`). Panels size to their content and sit centered; corner callouts get their own room. No all-caps mono strips.
+- **Every main page has its own card:** `src/lib/og-pages.ts` (`OG_PAGES`, `OG_HOME`) → `/og/page/<slug>.png` (`src/pages/og/page/[slug].png.ts`). `Layout.astro` picks the card from the current path via `ogImageForPath()`; a page's own `ogImage` prop wins; `/og-image.png` (homepage card, `src/pages/og-image.png.ts`) is the fallback. **New page = add an entry to `OG_PAGES`**, or it shares the homepage card.
+- **Blog covers:** `src/lib/og-cover.ts` (`buildOgCoverSvg`, async) → `/og/<slug>.png` (og:image + Article schema, Discover-eligible raster) and `/og/<slug>.svg`. Title left, article-page preview right, date and read time in the byline.
+- **Numbers on cards** must be documented results (section 5). Visuals are illustrations except the contractor card, which shows the real captured ChatGPT answer (2 Dec 2026, names hidden).
+- **Fonts** in `src/og-fonts/`: `BricolageGrotesque-Bold.ttf` (family name "Bricolage Grotesque 96pt", 700) and `BricolageGrotesque-Medium.ttf` ("Bricolage Grotesque 24pt", 500), static TTFs from Google Fonts (OFL), plus Syne and JetBrains Mono. resvg matches by those internal family names. Load the dir via `path.join(process.cwd(), 'src', 'og-fonts')`, NOT `import.meta.url` (bundled endpoints live outside `src/` and would render cards with no text).
+- `Layout.astro` sets `og:image:type`, 1200x630 dimensions, alt, and Twitter tags. `robots` meta keeps `max-image-preview:large` (required for Discover). Do not remove.
 
 ---
 
