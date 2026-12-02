@@ -10,27 +10,22 @@ import FaqBlock from '../components/FaqBlock.astro';
 const workFaqs = [
   { q: 'Why are all the case studies anonymized?', a: 'Every engagement is covered by an NDA. Industries, regions, time windows, methodology, and the actual GSC and GA4 numbers are shared. Brand names are not. Screenshots from Search Console and Google Analytics are available on request once a mutual NDA is in place.' },
   { q: 'Are the dashboard numbers on this page real?', a: 'Yes. Every figure on this page is pulled from a real Google Search Console or Google Analytics 4 property. The interactive widgets render the actual click, impression, CTR, position, active-user, and session numbers from the engagements. Only the brand identity has been redacted.' },
-  { q: 'How long do these results typically take to arrive?', a: 'Initial AI engine citations usually appear within 30 to 60 days of implementing schema and answer-first content. Compounding organic growth typically opens between days 60 and 120 as topical authority accumulates. The 16x HealthTech SaaS result happened in 30 days because the foundation work was done before launch, not retrofitted.' },
+  { q: 'How long do these results typically take to arrive?', a: 'Initial AI engine citations usually appear within 30 to 60 days of implementing schema and answer-first content. Compounding organic growth typically opens between days 60 and 120 as topical authority accumulates. The 16x logistics SaaS result happened in 30 days because the foundation work was done before launch, not retrofitted.' },
   { q: 'Can I get a deeper breakdown of any specific case?', a: 'Yes. After a short call to confirm context and exchange NDAs, full reports including ranking trajectory, query-level data, schema audit findings, and citation tracking across ChatGPT, Perplexity, Claude, and Google AI Overviews are shared. Reach out via the contact page.' },
   { q: 'Do you only work with B2B SaaS?', a: 'No. The work spans logistics, health tech, hospitality, e-commerce, FinTech, EdTech, legal tech, and B2B services across the US, UK, EU, Australia, Canada, and India. The architecture is industry-agnostic. The buyer journey research is industry-specific.' },
 ];
 
-// Additional engagements (the "more wins" strip — fixes the "only 3 results" feeling)
+// Additional engagements: only results backed by Shivam's own GSC, Bing or client reports (see memory: project_client_stats)
 const moreWins = [
-  { tag: 'B2B SaaS · UK', metric: '8×', label: 'demo requests, 60 days', note: 'Comparison + integration cluster' },
-  { tag: 'FinTech · US', metric: '0 → 1st', label: 'Perplexity citation in 45 days', note: 'Entity schema + answer-first' },
-  { tag: 'Hospitality · IN', metric: '4.2×', label: 'organic bookings, 90 days', note: 'Programmatic city pages, 240 routes' },
-  { tag: 'EdTech · India', metric: '12 / 15', label: 'queries cited in AI engines', note: 'FAQPage + answer engine optimisation' },
-  { tag: 'E-commerce · AU', metric: '−48%', label: 'paid CAC drop, 6 months', note: 'Compounding organic from cluster build' },
-  { tag: 'Legal Tech · US', metric: '<48hr', label: 'GPTBot crawl from launch', note: 'Schema-first Astro build' },
-  { tag: 'Logistics · UK', metric: 'Weekly', label: 'AI Overview citations', note: 'Topical authority on freight queries' },
-  { tag: 'SaaS Platform · EU', metric: '4 / 4', label: 'AI platforms cited', note: 'Multi-engine AEO playbook' },
+  { tag: 'Scaffolding · UK', metric: '2 → 40+', label: 'organic leads a month', note: '9.3K Microsoft Copilot citations and 21.1K Google AI impressions in 3 months', src: 'GSC + Bing', link: { href: '/industries/seo-for-contractors', text: 'How this works for contractors' } },
+  { tag: 'Auto Auction + Vehicle Export · USA', metric: '3.1K', label: 'Copilot citations in 3 months', note: '20.8K Google AI impressions, up from 0. Clicks up 61%. Internal linking rebuild at the core', src: 'GSC + Bing' },
+  { tag: 'Local Business · Australia + Germany', metric: '0 → 30+', label: 'leads a month', note: 'Lead count reported by the client, no dashboard screenshot', src: 'Client-reported' },
 ];
 
 const schema = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "CollectionPage", "@id": "https://seoshivam.pro/work/#collection", "name": "Client Work — AEO and SEO Results", "url": "https://seoshivam.pro/work", "author": { "@type": "Person", "@id": "https://seoshivam.pro/#shivam" } },
+    { "@type": "CollectionPage", "@id": "https://seoshivam.pro/work/#collection", "name": "Client Work: AEO and SEO Results", "url": "https://seoshivam.pro/work", "author": { "@type": "Person", "@id": "https://seoshivam.pro/#shivam" } },
     { "@type": "BreadcrumbList", "itemListElement": [{"@type":"ListItem","position":1,"name":"Home","item":"https://seoshivam.pro"},{"@type":"ListItem","position":2,"name":"Work","item":"https://seoshivam.pro/work"}] }
   ]
 };
@@ -134,7 +129,7 @@ const schema = {
         <div class="wk-case-header rv">
           <div class="wk-case-meta">
             <span class="wk-case-num">Case 01</span>
-            <span class="wk-case-cat">HealthTech SaaS · India</span>
+            <span class="wk-case-cat">Logistics SaaS · India</span>
             <span class="wk-case-tag">SEO + AEO</span>
           </div>
           <div class="wk-case-headline">
@@ -146,11 +141,11 @@ const schema = {
           <div class="wk-case-left">
             <div class="wk-case-section">
               <div class="wk-case-sec-label">The challenge</div>
-              <p class="wk-case-p">A HealthTech SaaS platform was stuck at 63 organic clicks per month despite having a technically solid product. Their content was focused on features, not intent. AI engines had no idea they existed. Paid search was the only acquisition channel with consistent results.</p>
+              <p class="wk-case-p">A logistics SaaS platform was stuck at 63 organic clicks per month despite having a technically solid product. Their content was focused on features, not intent. AI engines had no idea they existed. Paid search was the only acquisition channel with consistent results.</p>
             </div>
             <div class="wk-case-section">
               <div class="wk-case-sec-label">The approach</div>
-              <p class="wk-case-p">Entity-first content architecture: rewriting existing pages to answer the exact questions health tech buyers type into Google and ChatGPT. <a href="/insights/schema-markup-for-ai-search" class="ilink">FAQPage schema</a> on all key landing pages. Entity markup connecting the brand to health tech concepts in AI engine knowledge graphs. robots.txt fixed to allow all AI bot access.</p>
+              <p class="wk-case-p">Entity-first content architecture: rewriting existing pages to answer the exact questions logistics buyers type into Google and ChatGPT. <a href="/insights/schema-markup-for-ai-search" class="ilink">FAQPage schema</a> on all key landing pages. Entity markup connecting the brand to logistics concepts in AI engine knowledge graphs. robots.txt fixed to allow all AI bot access.</p>
             </div>
           </div>
           <div class="wk-case-right">
@@ -427,7 +422,85 @@ const schema = {
       </div>
     </article>
 
-    <!-- More engagements: editorial strip (kills the "only 3 results" feeling) -->
+    <!-- Divider -->
+    <div class="wk-div" aria-hidden="true"><div class="container"><div class="wk-div-line"></div></div></div>
+
+    <!-- Case Study 06 -->
+    <article class="wk-case" id="case-6">
+      <div class="container">
+        <div class="wk-case-header rv">
+          <div class="wk-case-meta">
+            <span class="wk-case-num">Case 06</span>
+            <span class="wk-case-cat">NVOCC · USA</span>
+            <span class="wk-case-tag">SEO + AEO + GEO + Revamp</span>
+          </div>
+          <div class="wk-case-headline">
+            <div class="wk-case-big-n grad">26×</div>
+            <div class="wk-case-big-l">Organic leads<br>in 8 months</div>
+          </div>
+        </div>
+        <div class="wk-case-body rv d1">
+          <div class="wk-case-left">
+            <div class="wk-case-section">
+              <div class="wk-case-sec-label">The challenge</div>
+              <p class="wk-case-p">A US ocean freight carrier (NVOCC) got about 5 organic leads a month. Google showed it at an average position of 13.5. Microsoft Copilot cited an average of 1 page from the site.</p>
+            </div>
+            <div class="wk-case-section">
+              <div class="wk-case-sec-label">The approach</div>
+              <p class="wk-case-p">Eight months, April to November 2026. End-to-end SEO, AEO and GEO, plus a rebuild into an <a href="/services/website-redesign" class="ilink">AI-visible website</a>.</p>
+            </div>
+          </div>
+          <div class="wk-case-right">
+            <div class="wk-case-metrics">
+              <div class="wk-case-sec-label" style="margin-bottom:20px">Results · 8 months · GSC + Bing verified</div>
+              <div class="wk-metric">
+                <div class="wk-metric-row">
+                  <span class="wk-metric-before">5</span>
+                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="wk-metric-after">130</span>
+                </div>
+                <span class="wk-metric-label">Organic leads per month</span>
+              </div>
+              <div class="wk-metric">
+                <div class="wk-metric-row">
+                  <span class="wk-metric-before">4.0</span>
+                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="wk-metric-after">12.5</span>
+                </div>
+                <span class="wk-metric-label">Google clicks per day</span>
+              </div>
+              <div class="wk-metric">
+                <div class="wk-metric-row">
+                  <span class="wk-metric-before">13.5</span>
+                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="wk-metric-after">9.8</span>
+                </div>
+                <span class="wk-metric-label">Average position</span>
+              </div>
+              <div class="wk-metric">
+                <div class="wk-metric-row">
+                  <span class="wk-metric-before">17</span>
+                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="wk-metric-after">665</span>
+                </div>
+                <span class="wk-metric-label">Google AI features clicks · last 6 months vs the 6 before</span>
+              </div>
+              <div class="wk-metric">
+                <div class="wk-metric-row">
+                  <span class="wk-metric-before">1.3K</span>
+                  <svg width="24" height="10" viewBox="0 0 24 10" fill="none"><path d="M0 5h20M15 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  <span class="wk-metric-after">42.1K</span>
+                </div>
+                <span class="wk-metric-label">Microsoft Copilot citations · avg cited pages 1 → 12</span>
+              </div>
+              <div class="wk-case-proof-note">Leads client-reported · Search data from GSC and Bing Webmaster Tools · Name withheld under NDA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- More engagements: verified ledger -->
     <section class="wk-more-sec">
       <div class="container">
         <header class="wk-more-hdr rv">
@@ -449,11 +522,11 @@ const schema = {
                   <span class="wk-more-metric grad-anim">{w.metric}</span>
                   <span class="wk-more-label">{w.label}</span>
                 </div>
-                <span class="wk-more-note">{w.note}</span>
+                <span class="wk-more-note">{w.note}{w.link && <>. <a class="ilink" href={w.link.href}>{w.link.text}</a></>}</span>
               </div>
               <span class="wk-more-tick">
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"/></svg>
-                Documented
+                {w.src}
               </span>
             </li>
           ))}
@@ -492,14 +565,14 @@ const schema = {
   .pg-bc a{color:var(--wm);transition:color .2s}.pg-bc a:hover{color:var(--w)}.pg-bc span:not(:last-child){opacity:.4}
 
   .wk-hero{padding:160px 0 60px}
-  .wk-h1{font-family:'Instrument Serif',serif;font-size:clamp(48px,7vw,92px);font-weight:400;line-height:.94;letter-spacing:-.02em;color:var(--w);margin:16px 0 20px}
+  .wk-h1{font-family:var(--fd);font-size:clamp(48px,7vw,92px);font-weight:700;line-height:.94;letter-spacing:-.02em;color:var(--w);margin:16px 0 20px;font-synthesis-style:none}
   .wk-h1 em{font-style:italic;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .wk-sub{font-family:'Syne',sans-serif;font-size:clamp(15px,1.6vw,17px);color:var(--wd);line-height:1.7;max-width:560px;margin-bottom:48px}
   .wk-summary{display:flex;align-items:center;padding:32px 0;border-top:1px solid var(--bd)}
   .wk-sum-item{padding:0 32px;display:flex;flex-direction:column;gap:4px}
   .wk-sum-item:first-child{padding-left:0}
   .wk-sum-div{width:1px;height:36px;background:var(--bd);flex-shrink:0}
-  .wk-sum-n{font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+  .wk-sum-n{font-family:var(--fd);font-size:28px;font-weight:700;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;font-synthesis-style:none}
   .wk-sum-l{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--wm);line-height:1.5}
 
   .wk-case{padding:72px 0}
@@ -509,7 +582,7 @@ const schema = {
   .wk-case-cat{font-family:'Syne',sans-serif;font-size:13px;font-weight:600;color:var(--wd)}
   .wk-case-tag{font-family:'JetBrains Mono',monospace;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--ac);background:rgba(79,142,247,.1);border:1px solid rgba(79,142,247,.2);border-radius:4px;padding:2px 8px}
   .wk-case-headline{display:flex;align-items:baseline;gap:20px}
-  .wk-case-big-n{font-family:'Instrument Serif',serif;font-size:clamp(72px,10vw,128px);font-weight:400;line-height:.88;letter-spacing:-.02em}
+  .wk-case-big-n{font-family:var(--fd);font-size:clamp(72px,10vw,128px);font-weight:700;line-height:.88;letter-spacing:-.02em;font-synthesis-style:none}
   .wk-case-big-l{font-family:'Syne',sans-serif;font-size:clamp(16px,2vw,22px);font-weight:700;color:var(--wd);line-height:1.3;letter-spacing:-.02em;padding-bottom:4px}
   .wk-case-body{display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:start}
   /* Case 04 with website mockup spans full width above the body grid */
@@ -551,7 +624,7 @@ const schema = {
   }
   .wk-mockup-frame.no-img .wk-mockup-fb{display:flex}
   .wk-mockup-fb-eye{font-family:'JetBrains Mono', monospace;font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
-  .wk-mockup-fb-name{font-family:'Instrument Serif',serif;font-style:italic;font-size:32px;letter-spacing:-.02em}
+  .wk-mockup-fb-name{font-family:var(--fd);font-size:32px;letter-spacing:-.02em;font-weight:700;font-synthesis-style:none}
   .wk-case-section{margin-bottom:32px}
   .wk-case-sec-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--wm);margin-bottom:12px}
   .wk-case-p{font-family:'Syne',sans-serif;font-size:15px;color:var(--wd);line-height:1.8;margin:0}
@@ -559,9 +632,9 @@ const schema = {
   .wk-metric{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
   .wk-metric:last-of-type{margin-bottom:0;padding-bottom:0;border-bottom:none}
   .wk-metric-row{display:flex;align-items:center;gap:12px;margin-bottom:4px}
-  .wk-metric-before{font-family:'Instrument Serif',serif;font-size:22px;color:var(--wm);line-height:1}
+  .wk-metric-before{font-family:var(--fd);font-size:22px;color:var(--wm);line-height:1;font-weight:500;font-synthesis-style:none}
   .wk-metric-row svg{color:var(--bd);flex-shrink:0}
-  .wk-metric-after{font-family:'Instrument Serif',serif;font-size:22px;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+  .wk-metric-after{font-family:var(--fd);font-size:22px;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;font-weight:500;font-synthesis-style:none}
   .wk-metric-label{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--wm)}
   .wk-case-proof-note{font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;color:var(--wm);margin-top:16px}
 
@@ -572,7 +645,7 @@ const schema = {
   .wk-cta-inner{max-width:600px}
   .wk-cta-note{display:flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:.06em;text-transform:uppercase;color:var(--wm);margin-bottom:32px}
   .wk-cta-note svg{flex-shrink:0;color:var(--green)}
-  .wk-cta-h{font-family:'Instrument Serif',serif;font-size:clamp(32px,4vw,54px);font-weight:400;color:var(--w);line-height:1.05;margin:0 0 14px}
+  .wk-cta-h{font-family:var(--fd);font-size:clamp(32px,4vw,54px);font-weight:700;color:var(--w);line-height:1.05;margin:0 0 14px;font-synthesis-style:none}
   .wk-cta-h em{font-style:italic;background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
   .wk-cta-sub{font-family:'Syne',sans-serif;font-size:15px;color:var(--wd);line-height:1.7;max-width:480px;margin-bottom:32px}
   .wk-cta-btns{display:flex;gap:12px;flex-wrap:wrap}
@@ -593,14 +666,14 @@ const schema = {
   /* ─── Featured GSC dashboard ─── */
   .wk-dash-sec{padding:60px 0 40px;position:relative;z-index:1}
   .wk-dash-hdr{max-width:740px;margin:0 0 36px;display:flex;flex-direction:column;gap:14px}
-  .wk-dash-h{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:400;line-height:.98;letter-spacing:-.022em;color:var(--w);margin:0}
+  .wk-dash-h{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:700;line-height:.98;letter-spacing:-.022em;color:var(--w);margin:0;font-synthesis-style:none}
   .wk-dash-h em{font-style:italic}
   .wk-dash-p{font-family:var(--fu);font-size:15px;color:var(--wd);line-height:1.7;margin:0;max-width:600px}
 
   /* ─── More engagements strip ─── */
   .wk-more-sec{padding:80px 0 40px;position:relative;z-index:1}
   .wk-more-hdr{max-width:780px;margin:0 0 48px;text-align:left;display:flex;flex-direction:column;gap:14px}
-  .wk-more-h{font-family:var(--fd);font-size:clamp(34px,4.6vw,60px);font-weight:400;line-height:.96;letter-spacing:-.025em;color:var(--w);margin:0}
+  .wk-more-h{font-family:var(--fd);font-size:clamp(34px,4.6vw,60px);font-weight:700;line-height:.96;letter-spacing:-.025em;color:var(--w);margin:0;font-synthesis-style:none}
   .wk-more-h em{font-style:italic}
   .wk-more-p{font-family:var(--fu);font-size:15px;color:var(--wd);line-height:1.7;margin:0;max-width:600px}
 
@@ -624,10 +697,9 @@ const schema = {
   .wk-more-row:hover{padding-left:10px}
   .wk-more-row:hover::before{width:calc(100% + 24px)}
   .wk-more-num{
-    font-family:var(--fd);font-size:24px;font-style:italic;font-weight:400;
+    font-family:var(--fd);font-size:24px;font-weight:500;
     line-height:.85;letter-spacing:-.02em;color:var(--wm);
-    align-self:start;padding-top:8px;
-  }
+    align-self:start;padding-top:8px;font-synthesis-style:none}
   .wk-more-body{display:flex;flex-direction:column;gap:6px;min-width:0}
   .wk-more-tag{
     font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
@@ -635,9 +707,8 @@ const schema = {
   }
   .wk-more-line{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
   .wk-more-metric{
-    font-family:var(--fd);font-size:clamp(28px,3.2vw,40px);font-weight:400;font-style:italic;
-    line-height:1;letter-spacing:-.025em;
-  }
+    font-family:var(--fd);font-size:clamp(28px,3.2vw,40px);font-weight:700;
+    line-height:1;letter-spacing:-.025em;font-synthesis-style:none}
   .wk-more-label{font-family:var(--fm);font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--w)}
   .wk-more-note{font-family:var(--fu);font-size:13px;color:var(--wd);line-height:1.6}
   .wk-more-tick{

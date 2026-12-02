@@ -4,7 +4,7 @@ export type RouteMeta = {
   description: string;
 };
 
-/** Blog post title suffix — unchanged, applied via blogLayoutTitle(). */
+/** Blog post title suffix: unchanged, applied via blogLayoutTitle(). */
 export const BLOG_LAYOUT_TITLE_SUFFIX = ' | Shivam Attri';
 
 export function blogLayoutTitle(postTitle: string): string {
@@ -122,6 +122,13 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
   },
 
   // ─── Website Redesign Service ────────────────────────────────────────────────
+  '/industries/seo-for-contractors': {
+    // Title 55 chars (approved 2026-11-10). Description 161 chars (approved 2026-12-02), proof-led, keyword woven in.
+    title: 'AI SEO Services for Contractors, Roofers and Remodelers',
+    description:
+      'A UK scaffolding firm went from 2 to 40+ leads a month, and Copilot cited its pages 9.3K times in 3 months. SEO for contractors, built for Google and AI answers.',
+  },
+
   '/services/website-redesign': {
     // Title 57 chars. Description 160 chars, keyword first, ends on the CTA.
     title: 'Website Redesign Services: Keep Rankings, Get Cited by AI',

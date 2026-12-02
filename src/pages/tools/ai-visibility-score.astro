@@ -694,15 +694,14 @@ const pageSchema = {
     .avs-step-num {
       font-family: var(--fd), serif;
       font-size: clamp(48px, 6vw, 72px);
-      font-style: italic;
-      font-weight: 400;
+      
+      font-weight:700;
       line-height: 1.08;
       color: var(--ac);
       letter-spacing: -0.02em;
       display: inline-block;
       padding-right: 0.1em;
-      overflow: visible;
-    }
+      overflow: visible;font-synthesis-style:none}
     .avs-step-num em {
       background: linear-gradient(110deg, var(--ac), #7baeff, var(--ac2), #7baeff, var(--ac));
       background-size: 300% 100%;
@@ -796,13 +795,12 @@ const pageSchema = {
     .avs-q-text {
       font-family: var(--fd), serif;
       font-size: clamp(24px, 3vw, 36px);
-      font-weight: 400;
+      font-weight:700;
       color: var(--w);
       letter-spacing: -0.018em;
       line-height: 1.15;
       max-width: 32ch;
-      margin: 0 0 28px;
-    }
+      margin: 0 0 28px;font-synthesis-style:none}
     .avs-options {
       display: flex;
       flex-direction: column;
@@ -961,8 +959,8 @@ const pageSchema = {
     .avs-gate-num {
       font-family: var(--fd), serif;
       font-size: clamp(72px, 12vw, 128px);
-      font-weight: 400;
-      font-style: italic;
+      font-weight:700;
+      
       line-height: 1.05;
       letter-spacing: -0.03em;
       display: block;
@@ -973,8 +971,7 @@ const pageSchema = {
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
+      color: transparent;font-synthesis-style:none}
     .avs-gate-score[data-band] .avs-gate-num {
       background: linear-gradient(110deg, var(--avs-band-from, var(--ac)), var(--avs-band-to, var(--ac2)), var(--avs-band-from, var(--ac)));
       background-size: 300% 100%;
@@ -1020,12 +1017,11 @@ const pageSchema = {
     .avs-gate-h {
       font-family: var(--fd), serif;
       font-size: clamp(28px, 3.6vw, 44px);
-      font-weight: 400;
+      font-weight:700;
       color: var(--w);
       letter-spacing: -0.022em;
       line-height: 1.05;
-      margin: 10px 0 14px;
-    }
+      margin: 10px 0 14px;font-synthesis-style:none}
     .avs-gate-sub {
       font-family: var(--fu), sans-serif;
       font-size: 15px;
@@ -1175,8 +1171,8 @@ const pageSchema = {
     .avs-r-num {
       font-family: var(--fd), serif;
       font-size: 68px;
-      font-style: italic;
-      font-weight: 400;
+      
+      font-weight:700;
       line-height: 1;
       letter-spacing: -0.04em;
       background: linear-gradient(110deg, var(--avs-band-from, var(--ac)), var(--avs-band-to, var(--ac2)), var(--avs-band-from, var(--ac)));
@@ -1184,8 +1180,7 @@ const pageSchema = {
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      color: transparent;
-    }
+      color: transparent;font-synthesis-style:none}
     .avs-r-of {
       font-family: var(--fm), monospace;
       font-size: 10px;
@@ -1259,10 +1254,9 @@ const pageSchema = {
     .avs-r-row-n {
       font-family: var(--fd), serif;
       font-size: 22px;
-      font-style: italic;
+      
       color: var(--wm);
-      line-height: 1;
-    }
+      line-height: 1;font-weight:500;font-synthesis-style:none}
     .avs-r-row-body {
       min-width: 0;
     }
@@ -1366,12 +1360,11 @@ const pageSchema = {
     .avs-why-n {
       font-family: var(--fd), serif;
       font-size: clamp(36px, 4vw, 52px);
-      font-style: italic;
+      
       color: var(--wm);
       line-height: 0.95;
       letter-spacing: -0.02em;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
+      transition: color 0.3s ease, transform 0.3s ease;font-weight:700;font-synthesis-style:none}
     .avs-why-row:hover .avs-why-n {
       color: var(--ac);
       transform: translateX(-3px);
@@ -1439,10 +1432,9 @@ const pageSchema = {
     .avs-sig-n {
       font-family: var(--fd), serif;
       font-size: 22px;
-      font-style: italic;
+      
       color: var(--wm);
-      line-height: 1;
-    }
+      line-height: 1;font-weight:500;font-synthesis-style:none}
     .avs-sig-t {
       font-family: var(--fu), sans-serif;
       font-size: clamp(14px, 1.3vw, 16px);
@@ -1464,12 +1456,11 @@ const pageSchema = {
     .avs-bands-h {
       font-family: var(--fd), serif;
       font-size: clamp(28px, 3.4vw, 44px);
-      font-weight: 400;
+      font-weight:700;
       color: var(--w);
       letter-spacing: -0.022em;
       line-height: 1.05;
-      margin: 12px 0 0;
-    }
+      margin: 12px 0 0;font-synthesis-style:none}
     .avs-bands-h em {
       font-style: italic;
       background: linear-gradient(110deg, var(--ac), #7baeff, var(--ac2), #7baeff, var(--ac));
@@ -1530,12 +1521,11 @@ const pageSchema = {
     .avs-bands-v {
       font-family: var(--fd), serif;
       font-size: clamp(22px, 2.4vw, 30px);
-      font-weight: 400;
-      font-style: italic;
+      font-weight:700;
+      
       letter-spacing: -0.02em;
       color: var(--w);
-      line-height: 1;
-    }
+      line-height: 1;font-synthesis-style:none}
     .avs-bands-tick.is-red    .avs-bands-v { color: #EF4444; }
     .avs-bands-tick.is-amber  .avs-bands-v { color: #F59E0B; }
     .avs-bands-tick.is-orange .avs-bands-v { color: #FB923C; }
@@ -1571,11 +1561,10 @@ const pageSchema = {
     }
     .avs-bands-mv {
       font-family: var(--fd), serif;
-      font-style: italic;
+      
       font-size: 24px;
       line-height: 1;
-      color: var(--w);
-    }
+      color: var(--w);font-weight:500;font-synthesis-style:none}
     .avs-bands-mrow.is-red    .avs-bands-mv { color: #EF4444; }
     .avs-bands-mrow.is-amber  .avs-bands-mv { color: #F59E0B; }
     .avs-bands-mrow.is-orange .avs-bands-mv { color: #FB923C; }
@@ -1619,12 +1608,11 @@ const pageSchema = {
     .avs-steps-n {
       font-family: var(--fd), serif;
       font-size: clamp(48px, 5vw, 64px);
-      font-style: italic;
+      
       color: var(--wm);
       line-height: 0.95;
       letter-spacing: -0.02em;
-      transition: color 0.3s ease, transform 0.3s ease;
-    }
+      transition: color 0.3s ease, transform 0.3s ease;font-weight:700;font-synthesis-style:none}
     .avs-steps-row:hover .avs-steps-n {
       background: linear-gradient(110deg, var(--ac), #7baeff, var(--ac2), #7baeff, var(--ac));
       background-size: 300% 100%;

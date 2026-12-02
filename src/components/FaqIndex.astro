@@ -1,0 +1,192 @@
+---
+/**
+ * FaqIndex: editorial FAQ index (first used on /services/website-redesign).
+ * Sticky heading + rolling question counter on the left, accordion list on the right.
+ * Emits FAQPage JSON-LD from the same array the reader sees, so text and markup always match.
+ * Note: Google stopped showing FAQ rich results on May 7, 2026. The markup stays because it
+ * mirrors visible text; the section exists for readers and AI answers.
+ */
+interface Faq { q: string; a: string }
+interface Props {
+  id: string;
+  heading: string;
+  headingEm: string;
+  faqs: Faq[];
+  askHref?: string;
+  emitSchema?: boolean;
+  /** Sans variant: Syne headings and counter, no serif italic or gradient (used on /industries pages). */
+  sans?: boolean;
+}
+const { id, heading, headingEm, faqs, askHref = '#cta', emitSchema = true, sans = false } = Astro.props;
+const hId = `${id}-h`;
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<section class={`fq${sans ? ' fq--sans' : ''}`} id={id} data-fq aria-labelledby={hId}>
+  <div class="fq-wrap">
+    <div class="fq-side">
+      {sans
+        ? <h2 class="fq-h2s" id={hId}>{heading}<br><span>{headingEm}</span></h2>
+        : <h2 class="sec-h rv" id={hId}>{heading}<br><em class="grad-anim">{headingEm}</em></h2>}
+      <div class="fq-count" aria-hidden="true">
+        <span class="fq-count-box"><span class="fq-count-roll"><span class="fq-count-n">01</span></span></span>
+        <span class="fq-count-of">/ {String(faqs.length).padStart(2, '0')}</span>
+      </div>
+      <p class="fq-ask">Not on the list? Ask it in the <a class="ilink" href={askHref}>brief below</a>. I reply within 4 hours.</p>
+    </div>
+    <ol class="fq-list">
+      {faqs.map((f, i) => (
+        <li class={`fq-item${i === 0 ? ' is-open' : ''}`} style={`--i:${i}`}>
+          <h3 class="fq-h3">
+            <button class="fq-q" type="button" id={`${id}-q-${i + 1}`} aria-expanded={i === 0 ? 'true' : 'false'} aria-controls={`${id}-a-${i + 1}`}>
+              <span class="fq-n">{String(i + 1).padStart(2, '0')}</span><span class="fq-t">{f.q}</span><span class="fq-x" aria-hidden="true"></span>
+            </button>
+          </h3>
+          <div class="fq-a" id={`${id}-a-${i + 1}`} role="region" aria-labelledby={`${id}-q-${i + 1}`}><div class="fq-a-in"><p>{f.a}</p></div></div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  {emitSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
+</section>
+
+<style is:global>
+  .fq{--fq-line:rgba(255,255,255,.1);position:relative;padding:clamp(88px,9vw,150px) clamp(16px,3vw,40px) clamp(56px,6vw,96px)}
+  html.light .fq{--fq-line:rgba(26,23,20,.12)}
+  .fq-wrap{max-width:1440px;margin:0 auto;padding:0 clamp(4px,2vw,40px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,120px);align-items:start}
+  .fq-side{position:sticky;top:112px}
+  .fq .sec-h{margin:0}
+  .fq-count{display:flex;align-items:flex-end;gap:0;margin-top:clamp(40px,4.6vw,72px)}
+  .fq-count-box{display:block;overflow:hidden;padding:.06em 0 .1em;margin-bottom:-.1em}
+  /* the roll animates .fq-count-roll: a filter on the gradient-clipped numeral itself makes Chrome drop the text */
+  .fq-count-roll{display:block}
+  /* gradient text only paints inside its own box and italic digits lean past it: the padding gives the lean room */
+  .fq-count-n{display:block;padding:0 .26em 0 .06em;margin-left:-.06em;font-family:var(--fd);font-weight:700;font-size:clamp(84px,8.4vw,140px);line-height:.86;letter-spacing:-.04em;
+    background:linear-gradient(110deg,var(--ac) 0%,var(--acl,#7BAEFF) 45%,var(--ac2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+    font-variant-numeric:tabular-nums;font-synthesis-style:none}
+  .fq-count-of{font:500 12px var(--fm);letter-spacing:.14em;color:var(--wm);padding-bottom:.9em}
+  .fq-ask{margin:clamp(28px,3vw,40px) 0 0;max-width:23rem;font-family:var(--fu);font-size:clamp(15px,1.1vw,16.5px);line-height:1.7;color:var(--wd);text-wrap:pretty}
+
+  .fq-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--fq-line)}
+  .fq-item{position:relative;border-bottom:1px solid var(--fq-line)}
+  /* the rule under a question draws in brand colour when you point at it or open it */
+  .fq-item::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;
+    background:linear-gradient(90deg,var(--ac),var(--acl,#7BAEFF) 55%,transparent);transform:scaleX(0);transform-origin:left;transition:transform .9s cubic-bezier(.16,1,.3,1)}
+  .fq-item.is-open::after{transform:scaleX(1)}
+  .fq-h3{margin:0;font:inherit;letter-spacing:normal}
+  .fq-q{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:clamp(44px,4.4vw,64px) minmax(0,1fr) 22px;column-gap:16px;align-items:baseline;
+    padding:clamp(22px,2.1vw,30px) 0;-webkit-tap-highlight-color:transparent}
+  .fq-q:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+  .fq-n{font:500 11.5px var(--fm);letter-spacing:.12em;color:var(--wm);transition:color .45s ease}
+  .fq-t{font-family:var(--fd);font-weight:700;font-size:clamp(23px,2.1vw,31px);line-height:1.14;letter-spacing:-.016em;color:var(--w);text-wrap:balance;
+    transition:opacity .45s ease,translate .7s cubic-bezier(.16,1,.3,1);font-synthesis-style:none}
+  .fq-x{position:relative;width:16px;height:16px;align-self:center;justify-self:end}
+  .fq-x::before,.fq-x::after{content:'';position:absolute;left:0;top:50%;width:100%;height:1.5px;margin-top:-.75px;border-radius:2px;background:var(--wd);
+    transition:rotate .7s cubic-bezier(.16,1,.3,1),background .35s ease}
+  .fq-x::after{rotate:90deg}
+  .fq-item.is-open .fq-n{color:var(--ac)}
+  .fq-item.is-open .fq-x::before,.fq-item.is-open .fq-x::after{background:var(--ac)}
+  .fq-item.is-open .fq-x::after{rotate:0deg}
+  .fq-item.is-open .fq-x::before{rotate:180deg}
+  /* answers: the row opens on a grid track, the text resolves out of a blur */
+  .fq-a{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .75s cubic-bezier(.16,1,.3,1),visibility 0s linear .75s}
+  .fq-item.is-open .fq-a{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .75s cubic-bezier(.16,1,.3,1)}
+  .fq-a-in{min-height:0;overflow:hidden}
+  .fq-a p{margin:0;padding:0 clamp(16px,3vw,44px) clamp(26px,2.4vw,34px) calc(clamp(44px,4.4vw,64px) + 16px);max-width:calc(62ch + 120px);
+    font-family:var(--fu);font-size:clamp(15.5px,1.12vw,17.5px);line-height:1.75;color:var(--wd);text-wrap:pretty;
+    opacity:0;filter:blur(7px);translate:0 12px;transition:opacity .45s ease,filter .5s ease,translate .7s cubic-bezier(.16,1,.3,1)}
+  .fq-item.is-open .fq-a p{opacity:1;filter:blur(0);translate:0 0;transition-delay:.14s,.14s,.1s}
+  @media (hover:hover) and (pointer:fine){
+    .fq-item:hover::after{transform:scaleX(1)}
+    .fq-list:hover .fq-item:not(:hover) .fq-t{opacity:.34}
+    .fq-item:hover .fq-t{translate:6px 0}
+    .fq-item:hover .fq-n{color:var(--ac)}
+    .fq-item:hover .fq-x::before,.fq-item:hover .fq-x::after{background:var(--w)}
+  }
+  /* entrance: the rows settle in one after another */
+  html.js .fq-item{opacity:0;translate:0 16px;transition:opacity .8s ease calc(var(--i) * 70ms),translate 1s cubic-bezier(.16,1,.3,1) calc(var(--i) * 70ms)}
+  html.js .fq.is-in .fq-item{opacity:1;translate:0 0}
+  /* without JS every answer is simply open */
+  html:not(.js) .fq-a{grid-template-rows:1fr;visibility:visible}
+  html:not(.js) .fq-a p{opacity:1;filter:none;translate:none}
+
+  @media (max-width:1100px){
+    .fq-wrap{grid-template-columns:minmax(0,1fr);gap:clamp(28px,5vw,48px)}
+    .fq-side{position:static}
+    .fq-count{display:none}
+    .fq-ask{margin-top:18px}
+  }
+  @media (max-width:600px){
+    .fq-q{grid-template-columns:34px minmax(0,1fr) 16px;column-gap:10px}
+    .fq-a p{padding:0 0 24px 44px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .fq-item,.fq-t,.fq-a,.fq-a p,.fq-x::before,.fq-x::after{transition:none!important}
+    html.js .fq-item{opacity:1;translate:none}
+  }
+
+  /* Sans variant */
+  .fq--sans .fq-h2s{font-family:var(--fu);font-weight:800;font-size:clamp(36px,4.4vw,64px);line-height:.98;letter-spacing:-.045em;color:var(--w);margin:0}
+  .fq--sans .fq-h2s span{color:color-mix(in srgb,var(--w) 42%,transparent)}
+  .fq--sans .fq-count-n{font-family:var(--fu);font-style:normal;font-weight:800;letter-spacing:-.06em;padding:0 .08em 0 0;margin-left:0}
+  .fq--sans .fq-t{font-family:var(--fu);font-weight:600;font-size:clamp(18px,1.5vw,22px);letter-spacing:-.02em;line-height:1.3}
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-fq]').forEach((fq) => {
+    const items = [...fq.querySelectorAll<HTMLElement>('.fq-item')];
+    const btns = items.map((it) => it.querySelector<HTMLButtonElement>('.fq-q')!);
+    const num = fq.querySelector<HTMLElement>('.fq-count-n')!;
+    const roller = fq.querySelector<HTMLElement>('.fq-count-roll')!;
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let shown = 1, pinned = 1, hoverT = 0;
+    let anims: Animation[] = [];
+
+    const roll = (n: number) => {
+      if (n === shown) return;
+      const dir = n > shown ? 1 : -1;
+      shown = n;
+      anims.forEach((a) => a.cancel());
+      const txt = String(n).padStart(2, '0');
+      if (still) { num.textContent = txt; return; }
+      const out = roller.animate(
+        [{ transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }, { transform: `translateY(${-45 * dir}%)`, opacity: 0, filter: 'blur(10px)' }],
+        { duration: 220, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' });
+      anims = [out];
+      out.onfinish = () => {
+        num.textContent = txt;
+        out.cancel();
+        anims = [roller.animate(
+          [{ transform: `translateY(${55 * dir}%)`, opacity: 0, filter: 'blur(10px)' }, { transform: 'translateY(0)', opacity: 1, filter: 'blur(0)' }],
+          { duration: 560, easing: 'cubic-bezier(.16,1,.3,1)' })];
+      };
+    };
+
+    const toggle = (i: number) => {
+      const open = !items[i].classList.contains('is-open');
+      items[i].classList.toggle('is-open', open);
+      btns[i].setAttribute('aria-expanded', String(open));
+      if (open) { pinned = i + 1; roll(pinned); }
+    };
+    btns.forEach((b, i) => {
+      b.addEventListener('click', () => toggle(i));
+      b.addEventListener('keydown', (e) => {
+        const k = ({ ArrowDown: i + 1, ArrowUp: i - 1, Home: 0, End: btns.length - 1 } as Record<string, number>)[e.key];
+        if (k === undefined) return;
+        e.preventDefault();
+        btns[(k + btns.length) % btns.length].focus();
+      });
+    });
+
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      items.forEach((it, i) => it.addEventListener('pointerenter', () => { clearTimeout(hoverT); hoverT = window.setTimeout(() => roll(i + 1), 70); }));
+      fq.querySelector('.fq-list')!.addEventListener('pointerleave', () => { clearTimeout(hoverT); hoverT = window.setTimeout(() => roll(pinned), 140); });
+    }
+
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { fq.classList.add('is-in'); io.disconnect(); } }, { threshold: 0.15 });
+    io.observe(fq.querySelector('.fq-list')!);
+  });
+</script>

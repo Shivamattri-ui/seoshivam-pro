@@ -696,7 +696,7 @@ const faqSchema = {
   .rd-bc{display:flex;gap:8px;font-size:12px;color:var(--wm);margin-bottom:28px}
   .rd-bc a{color:inherit;transition:color .2s}
   .rd-bc a:hover{color:var(--w)}
-  .rd-h1{font-family:var(--fd);font-weight:400;font-size:clamp(46px,5.6vw,94px);line-height:.94;letter-spacing:-.026em;color:var(--w)}
+  .rd-h1{font-family:var(--fd);font-weight:700;font-size:clamp(46px,5.6vw,94px);line-height:.94;letter-spacing:-.026em;color:var(--w);font-synthesis-style:none}
   /* global .grad-anim is inline-block, which forces the phrase onto its own line; let it wrap with the sentence */
   .rd-h1 em.grad-anim{font-style:italic;display:inline;padding:0 .06em .06em 0;-webkit-box-decoration-break:clone;box-decoration-break:clone}
   .rd-deck{margin-top:26px;max-width:33rem;font-size:clamp(15px,1.25vw,17px);line-height:1.75;color:var(--wd)}
@@ -746,7 +746,7 @@ const faqSchema = {
   :global(html.light) .rd-new{box-shadow:inset 0 1px 0 #fff}
   .n-bar{display:flex;align-items:center}
   .n-bar i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
-  .n-title{margin-top:auto;font-family:var(--fd);font-style:italic;font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--w)}
+  .n-title{margin-top:auto;font-family:var(--fd);font-size:22px;line-height:1;letter-spacing:-.01em;color:var(--w);font-weight:500;font-synthesis-style:none}
   .is-home .n-title{font-size:27px}
   .n-p{margin-top:5px;font-size:9px;line-height:1.3;color:var(--wd)}
 
@@ -865,7 +865,7 @@ const faqSchema = {
   html.light .lk .f-new{box-shadow:inset 0 1px 0 #fff}
   .lk .n-bar{display:flex;align-items:center;gap:6px}
   .lk .n-bar i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
-  .lk .n-title{margin-top:auto;font-family:var(--fd);font-style:italic;font-size:27px;line-height:1;letter-spacing:-.01em;color:var(--w)}
+  .lk .n-title{margin-top:auto;font-family:var(--fd);font-size:27px;line-height:1;letter-spacing:-.01em;color:var(--w);font-weight:700;font-synthesis-style:none}
   .lk .n-p{margin-top:5px;font-size:10px;line-height:1.35;color:var(--wd)}
   .lk .n-link{margin-top:6px;font:600 11.5px var(--fu);color:var(--w);text-decoration:underline;text-decoration-color:var(--ac);text-underline-offset:3px}
   .lk .n-href{margin-top:3px;font:500 10.5px var(--fm);color:var(--wd)}
@@ -935,7 +935,7 @@ const faqSchema = {
   .inc-grp{position:relative;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(28px,4.5vw,80px);padding:clamp(36px,4vw,56px) 0}
   .inc-grp::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule)}
   .inc-lab{display:flex;flex-direction:column;gap:22px}
-  .inc-gt{font-family:var(--fd);font-weight:400;font-size:clamp(28px,2.5vw,38px);line-height:1.02;letter-spacing:-.015em;color:var(--w);text-wrap:balance}
+  .inc-gt{font-family:var(--fd);font-weight:700;font-size:clamp(28px,2.5vw,38px);line-height:1.02;letter-spacing:-.015em;color:var(--w);text-wrap:balance;font-synthesis-style:none}
 
   /* group objects: the hero's materials. They settle in once, when the group arrives. */
   .inc-obj{position:relative;width:220px;height:150px}
@@ -961,7 +961,7 @@ const faqSchema = {
     box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 2px 4px rgba(var(--shadow),.4),0 16px 34px rgba(var(--shadow),.45);transition:translate .7s cubic-bezier(.16,1,.3,1) .1s,opacity .5s ease .1s}
   html.light .inc .np{box-shadow:inset 0 1px 0 #fff,0 1px 2px rgba(var(--shadow),.12),0 12px 26px rgba(var(--shadow),.14)}
   .inc .np i{width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 10px var(--ac)}
-  .inc .np .nt{margin-top:auto;font-family:var(--fd);font-style:italic;font-size:24px;line-height:1;color:var(--w)}
+  .inc .np .nt{margin-top:auto;font-family:var(--fd);font-size:24px;line-height:1;color:var(--w);font-weight:500;font-synthesis-style:none}
   .inc .np .nu{margin-top:8px;padding:5px 6px;border-radius:5px;font:500 10px/1 var(--fm);color:var(--w);background:color-mix(in srgb,var(--ac) 11%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 24%,transparent)}
   .inc .bloom{position:absolute;left:50%;top:50%;width:300px;height:220px;margin:-110px 0 0 -150px;border-radius:50%;pointer-events:none;
     background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 30%,transparent),color-mix(in srgb,var(--ac2) 10%,transparent) 55%,transparent);transition:opacity .9s ease,scale .9s cubic-bezier(.16,1,.3,1)}
@@ -1520,8 +1520,8 @@ const faqSchema = {
     background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>")}
   .sp-days{position:absolute;left:22px;top:20px;display:flex;align-items:center;gap:8px;font:500 11px var(--fm);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.82)}
   .sp-days::before{content:'';width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.8)}
-  .sp-num{position:absolute;left:0;right:0;top:6.5%;text-align:center;font-family:var(--fd);font-weight:400;font-size:clamp(108px,9.4vw,158px);line-height:1;letter-spacing:-.045em;color:#fff;
-    text-shadow:0 4px 18px rgba(0,0,0,.25),0 14px 44px rgba(0,0,0,.3);transition:translate .9s cubic-bezier(.16,1,.3,1);font-variant-numeric:lining-nums}
+  .sp-num{position:absolute;left:0;right:0;top:6.5%;text-align:center;font-family:var(--fd);font-weight:700;font-size:clamp(108px,9.4vw,158px);line-height:1;letter-spacing:-.045em;color:#fff;
+    text-shadow:0 4px 18px rgba(0,0,0,.25),0 14px 44px rgba(0,0,0,.3);transition:translate .9s cubic-bezier(.16,1,.3,1);font-variant-numeric:lining-nums;font-synthesis-style:none}
   .sp-body{position:absolute;left:22px;right:22px;bottom:22px}
   .sp-t{font-family:var(--fu);font-weight:700;font-size:clamp(21px,1.7vw,25px);line-height:1.15;letter-spacing:-.02em;color:#fff}
   .sp-d{margin-top:10px;font-size:clamp(14px,1vw,15px);line-height:1.62;color:rgba(255,255,255,.8);text-wrap:pretty;transition:color .6s ease}
@@ -1662,11 +1662,11 @@ const faqSchema = {
   .bb-stats{display:grid;gap:clamp(26px,3vw,40px)}
   .bb-stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:center;padding-top:clamp(22px,2.6vw,34px);position:relative}
   .bb-stat::before{content:'';position:absolute;left:0;right:0;top:0;height:1px;background:var(--bb-rule)}
-  .bb-n{font-family:var(--fd);font-weight:400;font-size:clamp(84px,8.6vw,138px);line-height:.82;letter-spacing:-.04em;color:var(--w);font-variant-numeric:tabular-nums;min-width:2.05ch}
+  .bb-n{font-family:var(--fd);font-weight:700;font-size:clamp(84px,8.6vw,138px);line-height:.82;letter-spacing:-.04em;color:var(--w);font-variant-numeric:tabular-nums;min-width:2.05ch;font-synthesis-style:none}
   .bb-n sup{font-size:.42em;vertical-align:.95em;margin-left:.04em;font-style:italic;color:var(--ac)}
   .bb-stat p{font-size:clamp(16px,1.35vw,19px);line-height:1.5;color:var(--w);max-width:20rem;text-wrap:pretty}
   .bb-src{font-size:14px;line-height:1.7;color:var(--wd)}
-  .bb-both{margin:clamp(64px,8vw,120px) auto clamp(40px,5vw,64px);max-width:22em;text-align:center;font-family:var(--fd);font-weight:400;font-size:clamp(30px,3.4vw,50px);line-height:1.12;letter-spacing:-.018em;color:var(--w);text-wrap:balance}
+  .bb-both{margin:clamp(64px,8vw,120px) auto clamp(40px,5vw,64px);max-width:22em;text-align:center;font-family:var(--fd);font-weight:700;font-size:clamp(30px,3.4vw,50px);line-height:1.12;letter-spacing:-.018em;color:var(--w);text-wrap:balance;font-synthesis-style:none}
   .bb-both em{font-style:italic;color:var(--ac)}
 
   /* four points, each with the recommended vendor's own page fragment */
@@ -1694,7 +1694,7 @@ const faqSchema = {
   .bb-fr-case{flex:1;min-width:0;border-radius:11px;padding:9px 12px;display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--ac) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 30%,transparent);
     transition:opacity .45s ease .2s,translate .55s cubic-bezier(.16,1,.3,1) .2s}
   html.js .bb-pt:not(.is-in) .bb-fr-case{opacity:0;translate:10px 0}
-  .bb-fr-case b{font-family:var(--fd);font-weight:400;font-size:min(36px,12.5cqi);line-height:.9;color:var(--w)}
+  .bb-fr-case b{font-family:var(--fd);font-weight:400;font-size:min(36px,12.5cqi);line-height:.9;color:var(--w);font-synthesis-style:none}
   .bb-fr-case span{display:flex;flex-direction:column;gap:3px;min-width:0}
   .bb-fr-case small{font:500 min(9.5px,3.9cqi) var(--fm);letter-spacing:.03em;color:var(--wd);white-space:nowrap}
   .bb-fr-case small + small{color:var(--wm)}
@@ -1727,7 +1727,7 @@ const faqSchema = {
   .bb-mq-row.is-rev{animation-duration:66s;animation-direction:reverse}
   .bb-mq:hover .bb-mq-row{animation-play-state:paused}
   .bb-mq-track{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex:0 0 auto}
-  .bb-mq-i{font-family:var(--fd);font-weight:400;font-size:clamp(38px,4.6vw,72px);line-height:1.12;letter-spacing:-.022em;color:var(--w);white-space:nowrap;padding:0 .08em;transition:opacity .4s ease}
+  .bb-mq-i{font-family:var(--fd);font-weight:700;font-size:clamp(38px,4.6vw,72px);line-height:1.12;letter-spacing:-.022em;color:var(--w);white-space:nowrap;padding:0 .08em;transition:opacity .4s ease;font-synthesis-style:none}
   .bb-mq-i.is-em{font-style:italic;background:linear-gradient(110deg,var(--ac) 0%,var(--acl) 50%,var(--ac2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;padding-right:.16em}
   .bb-mq-s{width:clamp(14px,1.4vw,20px);height:clamp(14px,1.4vw,20px);margin:0 clamp(18px,2.2vw,36px);fill:var(--ac);opacity:.7;flex:0 0 auto}
   @media (hover:hover) and (pointer:fine){.bb-mq-row:hover .bb-mq-i{opacity:.35}.bb-mq-row .bb-mq-i:hover{opacity:1}}
@@ -1765,7 +1765,7 @@ const faqSchema = {
   .pf-logo{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;flex:0 0 auto;background:#F3F0EA;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 8px 18px rgba(0,0,0,.4)}
   html.light .pf-logo{background:#fff;box-shadow:0 0 0 1px rgba(26,23,20,.06),0 6px 14px rgba(var(--pf-sh),.12)}
   .pf-logo img{width:27px;height:27px}
-  .pf-name{margin:0;font-family:var(--fd);font-weight:400;font-size:clamp(28px,2.4vw,36px);line-height:1;letter-spacing:-.015em;color:var(--w)}
+  .pf-name{margin:0;font-family:var(--fd);font-weight:700;font-size:clamp(28px,2.4vw,36px);line-height:1;letter-spacing:-.015em;color:var(--w);font-synthesis-style:none}
   .pf-d{margin:0;font-size:clamp(14px,1vw,15px);line-height:1.66;color:var(--wd);text-wrap:pretty}
   /* the redirect that comes with you */
   .pf-map{margin-top:auto;display:grid;grid-template-columns:auto auto auto 1fr;align-items:center;gap:7px;padding:10px 12px;border-radius:12px;
@@ -2012,9 +2012,9 @@ const faqSchema = {
   /* the roll animates .fq-count-roll: a filter on the gradient-clipped numeral itself makes Chrome drop the text */
   .fq-count-roll{display:block}
   /* gradient text only paints inside its own box and italic digits lean past it: the padding gives the lean room */
-  .fq-count-n{display:block;padding:0 .26em 0 .06em;margin-left:-.06em;font-family:var(--fd);font-style:italic;font-weight:400;font-size:clamp(84px,8.4vw,140px);line-height:.86;letter-spacing:-.04em;
+  .fq-count-n{display:block;padding:0 .26em 0 .06em;margin-left:-.06em;font-family:var(--fd);font-weight:700;font-size:clamp(84px,8.4vw,140px);line-height:.86;letter-spacing:-.04em;
     background:linear-gradient(110deg,var(--ac) 0%,var(--acl) 45%,var(--ac2) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    font-variant-numeric:tabular-nums}
+    font-variant-numeric:tabular-nums;font-synthesis-style:none}
   .fq-count-of{font:500 12px var(--fm);letter-spacing:.14em;color:var(--wm);padding-bottom:.9em}
   .fq-ask{margin:clamp(28px,3vw,40px) 0 0;max-width:23rem;font-family:var(--fu);font-size:clamp(15px,1.1vw,16.5px);line-height:1.7;color:var(--wd);text-wrap:pretty}
 
@@ -2029,8 +2029,8 @@ const faqSchema = {
     padding:clamp(22px,2.1vw,30px) 0;-webkit-tap-highlight-color:transparent}
   .fq-q:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
   .fq-n{font:500 11.5px var(--fm);letter-spacing:.12em;color:var(--wm);transition:color .45s ease}
-  .fq-t{font-family:var(--fd);font-weight:400;font-size:clamp(23px,2.1vw,31px);line-height:1.14;letter-spacing:-.016em;color:var(--w);text-wrap:balance;
-    transition:opacity .45s ease,translate .7s cubic-bezier(.16,1,.3,1)}
+  .fq-t{font-family:var(--fd);font-weight:700;font-size:clamp(23px,2.1vw,31px);line-height:1.14;letter-spacing:-.016em;color:var(--w);text-wrap:balance;
+    transition:opacity .45s ease,translate .7s cubic-bezier(.16,1,.3,1);font-synthesis-style:none}
   .fq-x{position:relative;width:16px;height:16px;align-self:center;justify-self:end}
   .fq-x::before,.fq-x::after{content:'';position:absolute;left:0;top:50%;width:100%;height:1.5px;margin-top:-.75px;border-radius:2px;background:var(--wd);
     transition:rotate .7s cubic-bezier(.16,1,.3,1),background .35s ease}

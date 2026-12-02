@@ -72,7 +72,7 @@ const {
 <style is:global>
 .adeck{padding:80px 0;position:relative;z-index:1}
 .adeck-hdr{max-width:780px;margin:0 0 40px;display:flex;flex-direction:column;gap:14px}
-.adeck-h{font-family:'Instrument Serif',serif;font-size:clamp(32px,4.4vw,56px);font-weight:400;line-height:.98;letter-spacing:-.022em;color:var(--w);margin:0}
+.adeck-h{font-family:var(--fd);font-size:clamp(32px,4.4vw,56px);font-weight:700;line-height:.98;letter-spacing:-.022em;color:var(--w);margin:0;font-synthesis-style:none}
 .adeck-h em{font-style:italic}
 .adeck-deck{font-family:'Syne',sans-serif;font-size:15px;color:var(--wd);line-height:1.7;margin:0;max-width:660px}
 
@@ -99,11 +99,10 @@ const {
   align-self:flex-start;
 }
 .adeck-tag-num{
-  font-family:'Instrument Serif',serif;font-size:22px;font-style:italic;font-weight:400;
+  font-family:var(--fd);font-size:22px;font-weight:500;
   line-height:1;letter-spacing:-.02em;
   background:var(--ag);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-}
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-synthesis-style:none}
 .adeck-tag-label{
   font-family:'JetBrains Mono', monospace;font-size:10px;font-weight:600;
   letter-spacing:.18em;text-transform:uppercase;

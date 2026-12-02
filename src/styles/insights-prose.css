@@ -17,16 +17,14 @@
 #artProse > p:first-of-type::first-letter {
   font-family: var(--fd);
   font-size: 6.4em;
-  font-weight: 400;
+  font-weight:700;
   float: left;
   line-height: 0.78;
   margin: 12px 18px 0 0;
   background: linear-gradient(140deg, var(--ac) 0%, #7baeff 50%, var(--ac2) 100%);
   -webkit-background-clip: text;
   background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-style: italic;
-}
+  -webkit-text-fill-color: transparent;font-synthesis-style:none}
 
 #artProse > p:first-of-type {
   font-size: 1.12em;
@@ -38,15 +36,14 @@
 #artProse h2 {
   font-family: var(--fd);
   font-size: clamp(30px, 3.6vw, 44px);
-  font-weight: 400;
+  font-weight:700;
   color: var(--w);
   line-height: 1.12;
   letter-spacing: -0.022em;
   margin: 72px 0 22px;
   scroll-margin-top: 96px;
   position: relative;
-  padding-top: 28px;
-}
+  padding-top: 28px;font-synthesis-style:none}
 
 #artProse h2::before {
   content: '';
@@ -264,12 +261,11 @@
   border-radius: 0 16px 16px 0;
   font-family: var(--fd);
   font-size: 1.32em;
-  font-style: italic;
+  
   color: var(--w);
   line-height: 1.45;
   letter-spacing: -0.012em;
-  position: relative;
-}
+  position: relative;font-weight:500;font-synthesis-style:none}
 
 #artProse blockquote::before {
   content: '\201C';
@@ -280,8 +276,7 @@
   font-size: 84px;
   color: var(--ac);
   opacity: 0.32;
-  line-height: 1;
-}
+  line-height: 1;font-weight:700;font-synthesis-style:none}
 
 #artProse blockquote p {
   margin: 0;

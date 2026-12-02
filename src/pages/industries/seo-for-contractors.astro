@@ -1,0 +1,906 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { SITE_ROUTE_META } from '../../lib/site-route-meta';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import ContactBrief from '../../components/ContactBrief.astro';
+import FaqIndex from '../../components/FaqIndex.astro';
+
+const meta = SITE_ROUTE_META['/industries/seo-for-contractors'];
+const url = 'https://seoshivam.pro/industries/seo-for-contractors';
+
+// Every claim on this page traces to one of these sources (read 2026-12-02) or to Shivam's own dashboards.
+const SRC = {
+  gbpRanking: 'https://support.google.com/business/answer/7091',
+  attribution: 'https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality',
+  spam: 'https://developers.google.com/search/docs/essentials/spam-policies',
+  noGuarantee: 'https://developers.google.com/search/docs/fundamentals/do-i-need-seo',
+  schemaTypes: 'https://schema.org/HomeAndConstructionBusiness',
+};
+
+// Live AI test: ChatGPT answer captured 2026-12-02 through Ubersuggest AI Search Visibility (US, English).
+// Roofer names are hidden on purpose. The reasons, the background search and the cited domains are verbatim.
+const test = {
+  prompt: 'Who is the best roofing contractor in Dallas, Texas?',
+  searchLead: 'best roofing contractors Dallas Texas',
+  searchMarks: ['reviews', 'licensing', 'insurance', 'warranties'],
+  searchTail: '2026',
+  heading: 'My top 5 Dallas roofing contractors',
+  picks: [
+    'Strong customer-review performance',
+    'Particularly attractive workmanship warranty',
+    'Strong customer-review history',
+    'Manufacturer certifications reported by industry listings',
+    'Multifamily roofing experience',
+  ],
+  sources: ['dfwprofessionals.com', 'avocolab.com', 'experts.reviews', 'omniestimate.com'],
+};
+
+// Glyphs: single-stroke SVG paths (pathLength=1) that draw in when the section enters view.
+const G = {
+  pin: ['M24 42s-13-11.5-13-21a13 13 0 0 1 26 0c0 9.5-13 21-13 21Z', 'M18 22l6-5 6 5v6H18z'],
+  star: ['M24 7l4.9 10 11 1.6-8 7.8 1.9 11L24 32.2 14.2 37.4l1.9-11-8-7.8 11-1.6Z'],
+  shield: ['M24 6l15 5v11c0 10-6.5 17-15 20-8.5-3-15-10-15-20V11Z', 'M17 24l5 5 9-10'],
+  list: ['M18 13h20', 'M18 24h20', 'M18 35h14', 'M10 13h1', 'M10 24h1', 'M10 35h1'],
+  house: ['M7 23 24 9l17 14', 'M12 19v20h24V19', 'M20 39v-9h8v9'],
+  code: ['M17 14 7 24l10 10', 'M31 14l10 10-10 10', 'M27 10l-6 28'],
+  home: ['M8 22 24 9l16 13', 'M12 19v20h24V19'],
+  tower: ['M12 41V9h16v32', 'M28 18h9v23', 'M17 15h2', 'M22 15h2', 'M17 22h2', 'M22 22h2', 'M17 29h2', 'M22 29h2', 'M7 41h35'],
+  tick: ['M5 12.5l4.5 4.5L19 7'],
+  cross: ['M6 6l12 12', 'M18 6 6 18'],
+  doc: ['M7 3h7l5 5v13H7z', 'M14 3v5h5'],
+};
+
+const checks = [
+  { g: G.pin, t: 'Google Business Profile', d: 'Categories, service area, hours, job photos. Google ranks local results on relevance, distance and prominence, and this profile feeds all three.', src: 'Google Business Profile Help', href: SRC.gbpRanking },
+  { g: G.star, t: 'Reviews', d: 'How many, how recent, and what they say about the job. ChatGPT searched for reviews before it named a single roofer.', src: 'Live test, 2 Dec 2026', href: '#test' },
+  { g: G.shield, t: 'License, insurance, warranty', d: 'In plain text on your site, not only inside a badge image. ChatGPT searched for all three by name.', src: 'Live test, 2 Dec 2026', href: '#test' },
+  { g: G.list, t: 'Lists and directories', d: 'The "best roofers in [city]" pages. All 4 sources ChatGPT cited were lists like these. None was a roofer’s own site.', src: 'Live test, 2 Dec 2026', href: '#test' },
+  { g: G.house, t: 'Project pages', d: 'One page per real job: scope, town, materials, photos. Google says its AI cites the pages that support the answer.', src: 'Google Search Central', href: SRC.attribution },
+  { g: G.code, t: 'The right schema type', d: 'RoofingContractor, GeneralContractor, Electrician, Plumber or HVACBusiness, not plain LocalBusiness. It has to match what the page shows.', src: 'schema.org', href: SRC.schemaTypes },
+];
+
+const buyers = [
+  { k: 'Searches', r: '"roof repair near me", "kitchen remodel [town]"', c: '"commercial roofing contractor [city]", "[trade] subcontractor [city]"' },
+  { k: 'Asks AI', r: '"Who is the best roofer in [city]?"', c: '"Commercial roofers in [city] for a warehouse re-roof"' },
+  { k: 'Checks', r: 'Reviews, license, insurance, warranty, photos of a job like theirs', c: 'Similar past projects, bonding and insurance limits, safety record, certifications' },
+  { k: 'What wins it', r: 'Google Business Profile, a review flow, one page per job type, project pages by town', c: 'Case-study pages by project type, a capabilities page, certifications in plain text, a clear service area' },
+];
+
+const months = [
+  { m: 'Month 1', t: 'Fix the base', items: ['Audit of your site, Google profile and listings', 'Profile cleanup: categories, services, area, photos', 'Call and form tracking, set up before anything changes'], get: 'Your first AI test: who gets named for your trade and town, and why' },
+  { m: 'Month 2', t: 'Build the pages', items: ['One page per core service', 'Project pages from your real jobs', 'Service-area pages only where you have work', 'Schema that matches each page'], get: 'Service and project pages live on your site' },
+  { m: 'Month 3', t: 'Get on the lists', items: ['Listings on the directories and "best of" pages AI cites in your city', 'A review flow your crew can run on site', 'Report on calls, forms and AI referrals'], get: 'A second AI test, side by side with the first' },
+];
+
+const fitYes = [
+  'You have real jobs to show, and photos to back them.',
+  'You serve a clear area and want more of the right jobs in it.',
+  'You want calls and quote requests counted, not rankings.',
+];
+const fitNo = [
+  'You want a guaranteed #1. Nobody can promise that, and Google says so.',
+  'You want 50 city pages by Friday.',
+  'You won’t share access to your Google profile or website.',
+];
+const askAny = [
+  { q: 'Who owns the logins when we stop working together?', a: 'You do. The SEO gets added as a manager and removed when the work ends.' },
+  { q: 'What do you report: calls and forms, or rankings?', a: 'Calls, form fills and AI referrals. Rankings only as context.' },
+  { q: 'Will you build city pages, and what goes on each one?', a: 'Only for towns where you have real jobs, and each page shows them.' },
+  { q: 'Can you show me an AI answer you got a client into?', a: 'Yes, with a dated screenshot and the exact prompt used.' },
+  { q: 'How long is the contract, and what happens if it isn’t working?', a: 'A clear end date, and what happens if targets slip, written down before you sign.' },
+];
+
+const shortAnswer = 'SEO for contractors gets your business shown when someone searches for the job near them: in the Google map pack, the regular results and the AI answers above both. Google ranks local results on relevance, distance and prominence. Its AI answers start from those same results, then cite the pages that back them up.';
+
+const faqs = [
+  { q: 'What is SEO for contractors?', a: shortAnswer },
+  { q: 'How do contractors show up in ChatGPT and Google AI Overviews?', a: 'Google says its AI answers start from ranked search results, run related searches, then cite the pages that support the answer. So the basics come first: a strong Google profile, real reviews, and pages that say what you do and where. In a December 2026 test, ChatGPT searched for reviews, licensing, insurance and warranties before it named Dallas roofers, and every source it cited was a list site.' },
+  { q: 'How much does SEO cost for a contractor?', a: 'US agencies that publish their prices charge from about $1,000 to over $10,000 a month (their own pricing pages, November 2026). The number moves with your trade, how many towns you cover, and the state of your site and Google profile. I quote a fixed scope after a free check of your site and your AI visibility.' },
+  { q: 'How long does contractor SEO take to work?', a: 'Profile and on-page fixes can move within weeks. Competitive city searches take months. The UK scaffolding AI numbers on this page came in 3 months. Anyone who promises a date for #1 is guessing: Google’s own advice is that no one can guarantee a #1 ranking.' },
+  { q: 'Do I need a page for every city I serve?', a: 'No. Build a page for a town when you have real work there: projects, photos, permits, crew. Pages that only swap the city name fall under Google’s spam policy on doorway abuse.' },
+  { q: 'What schema should a contractor website use?', a: 'The most specific type that fits: RoofingContractor, GeneralContractor, Electrician, Plumber or HVACBusiness, all listed under HomeAndConstructionBusiness on schema.org. Add a Service entry for each job type. Google says AI features need no special schema, and the markup must match what the page shows.' },
+  { q: 'Is local SEO the same as contractor SEO?', a: 'Local SEO is one part of it: your Google profile, reviews and the map pack. Contractor SEO adds service pages, project pages, listings and the AI answers. The local part usually comes first because it is the fastest to fix.' },
+  { q: 'Do you work with contractors outside the US?', a: 'Yes. The scaffolding results on this page are from a UK business. I take on contractors in the US, UK, Canada and Australia, working remotely from Gurugram, India.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Service',
+      '@id': `${url}#service`,
+      name: 'AI SEO services for contractors',
+      serviceType: 'SEO for contractors',
+      description: meta.description,
+      provider: { '@type': 'Person', '@id': 'https://seoshivam.pro/#shivam' },
+      areaServed: [
+        { '@type': 'Country', name: 'United States' },
+        { '@type': 'Country', name: 'United Kingdom' },
+        { '@type': 'Country', name: 'Canada' },
+        { '@type': 'Country', name: 'Australia' },
+      ],
+      audience: { '@type': 'BusinessAudience', audienceType: 'Contractors, roofers, remodelers and construction companies' },
+      url,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://seoshivam.pro' },
+        { '@type': 'ListItem', position: 2, name: 'SEO for contractors', item: url },
+      ],
+    },
+  ],
+};
+---
+
+<Layout title={meta.title} description={meta.description} canonical={url} schema={schema}>
+  <Nav />
+  <div class="scroll-prog" id="scrollProg"></div>
+
+  <main class="sx">
+
+    <!-- HERO · the one bold moment: a real ChatGPT answer plays out, with callouts on what it did -->
+    <section class="sx-hero">
+      <div class="sx-wrap sx-hero-grid">
+        <div class="sx-hero-copy">
+          <nav class="sx-bc" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span><span aria-current="page">SEO for contractors</span>
+          </nav>
+          <h1 class="sx-h1">AI SEO services for contractors. <span>Get real customers from AI search.</span></h1>
+          <p class="sx-deck">Ask ChatGPT for the best roofer in Dallas. It names five and cites four list sites. Not one roofer&rsquo;s own website. I build the profiles, pages and listings AI reads before it names a contractor, then count the calls they bring.</p>
+          <div class="sx-actions">
+            <a class="btn-p" href="#cta" data-cursor="Free AI visibility check">Get a free AI visibility check</a>
+            <a class="sx-textlink" href="#test">See the live test</a>
+          </div>
+        </div>
+
+        <div class="sx-stage" data-sx-hero>
+          <div class="sx-ai" role="figure" aria-label="A real ChatGPT answer for the best roofing contractor in Dallas, captured 2 December 2026">
+            <div class="sx-ai-bar">
+              <span class="sx-ai-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="sx-ai-title">ChatGPT, US, captured 2 Dec 2026</span>
+            </div>
+            <div class="sx-ai-body">
+              <p class="sx-ai-q"><span class="sx-type" data-text={test.prompt}>{test.prompt}</span></p>
+
+              <div class="sx-ai-search">
+                <span class="sx-ai-search-k"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" pathLength="1"/><path d="M15.5 15.5 21 21" pathLength="1"/></svg>Searched the web first</span>
+                <p>{test.searchLead} {test.searchMarks.map((w) => (<><mark>{w}</mark>{' '}</>))}{test.searchTail}</p>
+                <span class="sx-call sx-call--r" aria-hidden="true"><b>Searched before it answered</b>4 of these words are trust checks</span>
+              </div>
+
+              <p class="sx-ai-h">{test.heading}</p>
+              <div class="sx-ai-pickwrap">
+                <ol class="sx-ai-picks">
+                  {test.picks.map((why, i) => (
+                    <li style={`--i:${i}`}>
+                      <span class="sx-ai-n">{i + 1}</span>
+                      <span class="sx-redact" title="Name hidden"><span class="sx-sr">Roofer name hidden</span></span>
+                      <span class="sx-ai-why">{why}</span>
+                    </li>
+                  ))}
+                </ol>
+                <span class="sx-call sx-call--r" aria-hidden="true"><b>5 picks, 5 reasons</b>Every reason came from pages about them</span>
+              </div>
+
+              <div class="sx-ai-src">
+                <span class="sx-ai-src-k">Sources</span>
+                <ul>{test.sources.map((d, i) => <li style={`--i:${i}`}><span class="sx-fav" aria-hidden="true">{d.charAt(0)}</span>{d}</li>)}</ul>
+                <span class="sx-call sx-call--r sx-call--warn" aria-hidden="true"><b>4 list sites cited</b>0 roofer websites</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sx-wrap">
+        <a class="sx-proofbar" href="#proof">
+          <span class="sx-proofbar-k">Proof from a UK scaffolding business</span>
+          <span class="sx-proofbar-i"><b>2 <em>to</em> 40+</b>organic leads a month</span>
+          <span class="sx-proofbar-i"><b>9.3K</b>Copilot citations in 3 months</span>
+          <span class="sx-proofbar-i"><b>21.1K</b>Google AI impressions</span>
+          <span class="sx-proofbar-go">See the screenshots</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- SHORT ANSWER · a question heading and a 52-word answer AI Overviews can lift as is -->
+    <section class="sx-answer" aria-labelledby="ansH">
+      <div class="sx-wrap">
+        <h2 class="sx-answer-q" id="ansH">What is SEO for contractors?</h2>
+        <p class="sx-answer-p">{shortAnswer}</p>
+        <p class="sx-src">Sources: <a href={SRC.gbpRanking} rel="noopener" target="_blank">Google Business Profile Help</a>, <a href={SRC.attribution} rel="noopener" target="_blank">Google Search Central on AI attribution (24 Nov 2026)</a></p>
+      </div>
+    </section>
+
+    <!-- LEAKS · four problems, each with a small UI that shows it -->
+    <section class="sx-sec" id="leaks" aria-labelledby="leaksH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="leaksH">Where contractors<br><span>lose jobs online.</span></h2>
+          <p>Four leaks I find again and again in contractor site audits. Each one costs calls you never see.</p>
+        </header>
+
+        <div class="sx-rule sx-rule--4" data-sx-in>
+          <article class="sx-cell">
+            <div class="sx-mini sx-mini--pages" aria-hidden="true">
+              {['dallas', 'plano', 'frisco'].map((c, i) => (
+                <div class="sx-page" style={`--i:${i}`}>
+                  <span class="sx-page-url">/roof-repair-{c}</span>
+                  <span class="sx-page-line">Best roof repair company in <mark>{c.charAt(0).toUpperCase() + c.slice(1)}</mark>.</span>
+                  <span class="sx-page-bar"></span><span class="sx-page-bar sx-page-bar--s"></span>
+                </div>
+              ))}
+              <span class="sx-stamp">Same page, 3 URLs</span>
+            </div>
+            <h3>City pages that only swap the city name</h3>
+            <p>Google&rsquo;s <a class="ilink" href={SRC.spam} rel="noopener" target="_blank">spam policies</a> call this doorway abuse. A service-area page earns its place with real jobs and permits in that town.</p>
+          </article>
+
+          <article class="sx-cell">
+            <div class="sx-mini sx-mini--gallery" aria-hidden="true">
+              <div class="sx-tiles">{[0, 1, 2, 3, 4, 5].map((i) => <span style={`--i:${i}`}></span>)}</div>
+              <span class="sx-wordcount">Words on page: <b>0</b></span>
+              <span class="sx-bubble">Nothing here I can quote.</span>
+            </div>
+            <h3>Photos with no words around them</h3>
+            <p>A gallery can&rsquo;t be quoted. A project page with the scope, the town and the materials can. Link it to its service page too: <a class="ilink" href="/insights/internal-linking-for-ai-search">internal linking for AI search</a> is how crawlers reach both.</p>
+          </article>
+
+          <article class="sx-cell">
+            <div class="sx-mini sx-mini--report" aria-hidden="true">
+              <span class="sx-rep-h">Monthly SEO report</span>
+              <span class="sx-rep-row"><span>roofing dallas</span><b class="up">#4</b></span>
+              <span class="sx-rep-row"><span>roof repair near me</span><b class="up">#7</b></span>
+              <span class="sx-rep-sep"></span>
+              <span class="sx-rep-row is-off"><span>Calls from Google</span><b>not tracked</b></span>
+              <span class="sx-rep-row is-off"><span>Quote requests</span><b>not tracked</b></span>
+            </div>
+            <h3>Reports full of rankings</h3>
+            <p>A ranking report doesn&rsquo;t pay your crew. Calls and quote requests do, so that&rsquo;s what gets counted and reported.</p>
+          </article>
+
+          <article class="sx-cell">
+            <div class="sx-mini sx-mini--access" aria-hidden="true">
+              <span class="sx-rep-h">Google Business Profile access</span>
+              <span class="sx-acc"><span class="sx-ava">A</span><span>Agency</span><b>Primary owner</b></span>
+              <span class="sx-acc is-you"><span class="sx-ava">Y</span><span>You</span><b class="no">No access</b></span>
+              <span class="sx-acc"><span class="sx-ava">W</span><span>Website</span><b>Agency login only</b></span>
+            </div>
+            <h3>An agency that owns your logins</h3>
+            <p>Your Google profile, website and analytics stay in your name. You add the SEO, and you remove them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE TEST · the four steps between the question and the answer -->
+    <section class="sx-band" id="test" aria-labelledby="testH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="testH">I asked ChatGPT<br><span>who to hire in Dallas.</span></h2>
+          <p>One prompt, run on 2 Dec 2026 through Ubersuggest&rsquo;s AI tracking, US location. This is what happened between the question and the answer.</p>
+        </header>
+
+        <ol class="sx-steps" data-sx-in>
+          <li style="--s:0">
+            <span class="sx-step-k">You ask</span>
+            <p class="sx-step-big">&ldquo;{test.prompt}&rdquo;</p>
+          </li>
+          <li style="--s:1">
+            <span class="sx-step-k">It searches</span>
+            <p class="sx-step-code">{test.searchLead} {test.searchMarks.map((w) => (<><mark>{w}</mark>{' '}</>))}{test.searchTail}</p>
+            <p>Four of those words are trust checks.</p>
+          </li>
+          <li style="--s:2">
+            <span class="sx-step-k">It reads lists</span>
+            <ul class="sx-step-list">{test.sources.map((d) => <li>{d}</li>)}</ul>
+            <p>Every source was a &ldquo;best roofers in Dallas&rdquo; page. <strong>0 roofer websites.</strong></p>
+          </li>
+          <li style="--s:3">
+            <span class="sx-step-k">It names 5</span>
+            <ul class="sx-step-list">{test.picks.map((w) => <li>{w}</li>)}</ul>
+            <p>Each reason came from what is written about them online.</p>
+          </li>
+        </ol>
+
+        <div class="sx-do">
+          <span class="sx-do-k">What to do with it</span>
+          <ul>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={G.tick[0]} pathLength="1"/></svg>Get listed on the pages AI reads for your city.</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={G.tick[0]} pathLength="1"/></svg>Put license, insurance and warranty in plain text on your site.</li>
+            <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d={G.tick[0]} pathLength="1"/></svg>Ask every finished job for a review that names the service and the town.</li>
+          </ul>
+        </div>
+        <p class="sx-src">Tracked monthly on 10 prompts: roofing, kitchen remodeling and general contracting in Dallas and Phoenix, plus 4 questions contractors ask about SEO. Engines: ChatGPT and Google AI Overviews.</p>
+      </div>
+    </section>
+
+    <!-- CHECKS · six signals, each with a drawn glyph and its source -->
+    <section class="sx-sec" id="checks" aria-labelledby="checksH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="checksH">Six things AI reads<br><span>before it names you.</span></h2>
+          <p>This is what <a class="ilink" href="/services/aeo">answer engine optimization</a> means for a trade business. No tricks, just the six places the answer gets built from.</p>
+        </header>
+        <div class="sx-rule sx-rule--3" data-sx-in>
+          {checks.map((c, i) => (
+            <article class="sx-cell sx-cell--check" style={`--i:${i}`}>
+              <svg class="sx-glyph" viewBox="0 0 48 48" aria-hidden="true">{c.g.map((d) => <path d={d} pathLength="1" />)}</svg>
+              <h3>{c.t}</h3>
+              <p>{c.d}</p>
+              <a class="sx-cell-src" href={c.href} {...(c.href.startsWith('http') ? { rel: 'noopener', target: '_blank' } : {})}>Source: {c.src}</a>
+            </article>
+          ))}
+        </div>
+        <p class="sx-src">Schema examples are in the guide to <a class="ilink" href="/insights/schema-markup-for-ai-search">schema markup for AI search</a>.</p>
+      </div>
+    </section>
+
+    <!-- PROOF · the UK scaffolding numbers, with the dashboards stacked in browser frames -->
+    <section class="sx-sec sx-proof" id="proof" aria-labelledby="proofH">
+      <div class="sx-wrap sx-proof-grid">
+        <div class="sx-proof-copy">
+          <h2 class="sx-h2" id="proofH">One trade business.<br><span>Three months of AI numbers.</span></h2>
+          <dl class="sx-nums">
+            <div><dt>Organic leads a month</dt><dd>2 <em>to</em> 40+</dd></div>
+            <div><dt>Microsoft Copilot citations in 3 months, 8 cited pages on average</dt><dd>9.3K</dd></div>
+            <div><dt>Google AI feature impressions, May to Aug 2026</dt><dd>21.1K</dd></div>
+          </dl>
+          <p class="sx-src">UK scaffolding business, name withheld under NDA. Lead count reported by the client. There are <a class="ilink" href="/work">more results on the work page</a>, including logistics and freight.</p>
+        </div>
+        <div class="sx-frames" data-sx-in>
+          <figure class="sx-frame sx-frame--a">
+            <div class="sx-frame-bar"><span class="sx-ai-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Bing Webmaster Tools, AI Performance</span></div>
+            <img src="/proof/scaffolding-uk-copilot.jpg" width="1300" height="800" alt="Bing AI Performance report for a UK scaffolding business showing 9.3K Microsoft Copilot citations and 8 average cited pages" loading="lazy" decoding="async" />
+          </figure>
+          <figure class="sx-frame sx-frame--b">
+            <div class="sx-frame-bar"><span class="sx-ai-dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Google Search Console, generative AI features</span></div>
+            <img src="/proof/scaffolding-uk-google-ai.jpg" width="1300" height="800" alt="Google Search Console generative AI features report for a UK scaffolding business showing 21.1K impressions" loading="lazy" decoding="async" />
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUYERS · residential and commercial, side by side -->
+    <section class="sx-sec" id="buyers" aria-labelledby="buyersH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="buyersH">A homeowner and a GC<br><span>check different things.</span></h2>
+          <p>Same trade, two buyers. The pages that win a kitchen remodel won&rsquo;t win a warehouse re-roof.</p>
+        </header>
+        <div class="sx-compare" role="table" aria-label="Residential and commercial buyers compared" data-sx-in>
+          <div class="sx-cmp-row sx-cmp-head" role="row">
+            <span role="columnheader" class="sx-cmp-k sx-cmp-corner"><span class="sx-sr">Buyer</span>
+              <svg class="sx-buddy" viewBox="0 0 120 124" aria-hidden="true" data-sx-buddy>
+                <defs>
+                  <linearGradient id="sxHat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36B"/><stop offset="1" stop-color="#E6A018"/></linearGradient>
+                  <radialGradient id="sxFace" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#E4DED3"/></radialGradient>
+                </defs>
+                <ellipse class="sx-b-shadow" cx="60" cy="119" rx="27" ry="3.6"/>
+                <g class="sx-b-bob">
+                  <path class="sx-b-vest" d="M37 119v-9c0-10.5 10.3-18 23-18s23 7.5 23 18v9z"/>
+                  <path class="sx-b-stripe" d="M38 108.5h44v4.6H38z"/>
+                  <path class="sx-b-zip" d="M60 95v24"/>
+                  <circle class="sx-b-face" cx="60" cy="66" r="29" fill="url(#sxFace)"/>
+                  <g class="sx-b-eyes" data-sx-eyes>
+                    <ellipse class="sx-b-eye" cx="49" cy="70" rx="4.3" ry="5.3"/>
+                    <ellipse class="sx-b-eye" cx="71" cy="70" rx="4.3" ry="5.3"/>
+                    <circle class="sx-b-glint" cx="50.5" cy="68" r="1.4"/>
+                    <circle class="sx-b-glint" cx="72.5" cy="68" r="1.4"/>
+                  </g>
+                  <circle class="sx-b-cheek" cx="40.5" cy="79" r="4.2"/>
+                  <circle class="sx-b-cheek" cx="79.5" cy="79" r="4.2"/>
+                  <path class="sx-b-mouth" d="M54.5 82.5q5.5 4.8 11 0"/>
+                  <path class="sx-b-hat" d="M31 59a29 27.5 0 0 1 58 0z" fill="url(#sxHat)"/>
+                  <path class="sx-b-ridge" d="M60 33v25"/>
+                  <rect class="sx-b-brim" x="24" y="56" width="72" height="8" rx="4"/>
+                  <path class="sx-b-shine" d="M40.5 46q5.5-8.5 13.5-11"/>
+                  <g transform="rotate(8 90 97)">
+                    <rect class="sx-b-board" x="78" y="83" width="24" height="30" rx="3.5"/>
+                    <rect class="sx-b-clip" x="85" y="80.5" width="10" height="5" rx="2"/>
+                    <path class="sx-b-tick" d="M82.5 93.5l2.2 2.2 3.6-4.2" pathLength="1"/>
+                    <path class="sx-b-line" d="M91.5 93h7"/>
+                    <path class="sx-b-tick sx-b-tick--2" d="M82.5 102l2.2 2.2 3.6-4.2" pathLength="1"/>
+                    <path class="sx-b-line" d="M91.5 101.5h7"/>
+                  </g>
+                  <path class="sx-b-arm" d="M74 99q4.5 4.2 7.5 6.6"/>
+                  <circle class="sx-b-hand" cx="82" cy="106" r="4.6"/>
+                </g>
+              </svg>
+            </span>
+            <span role="columnheader"><svg class="sx-glyph sx-glyph--s" viewBox="0 0 48 48" aria-hidden="true">{G.home.map((d) => <path d={d} pathLength="1" />)}</svg><b>Residential</b><small>Homeowners</small></span>
+            <span role="columnheader"><svg class="sx-glyph sx-glyph--s" viewBox="0 0 48 48" aria-hidden="true">{G.tower.map((d) => <path d={d} pathLength="1" />)}</svg><b>Commercial</b><small>GCs, developers, facility managers</small></span>
+          </div>
+          {buyers.map((b) => (
+            <div class="sx-cmp-row" role="row">
+              <span role="rowheader" class="sx-cmp-k">{b.k}</span>
+              <span role="cell" data-l="Residential">{b.r}</span>
+              <span role="cell" data-l="Commercial">{b.c}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 90 DAYS · three months, each ending in something you can see -->
+    <section class="sx-sec" id="included" aria-labelledby="incH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="incH">What you get,<br><span>month by month.</span></h2>
+          <p>Three months. Each one ends with something you can open and check yourself. If the site itself is slow or dated, a <a class="ilink" href="/services/website-redesign">website redesign</a> runs first, with your rankings kept.</p>
+        </header>
+        <ol class="sx-months" data-sx-in>
+          {months.map((m, i) => (
+            <li style={`--s:${i}`}>
+              <span class="sx-month-k">{m.m}</span>
+              <h3>{m.t}</h3>
+              <ul>{m.items.map((it) => <li>{it}</li>)}</ul>
+              <p class="sx-get"><svg viewBox="0 0 24 24" aria-hidden="true">{G.doc.map((d) => <path d={d} pathLength="1" />)}</svg><span><b>You get:</b> {m.get}</span></p>
+            </li>
+          ))}
+        </ol>
+        <div class="sx-deal">
+          <p><b>You supply</b>Access to your Google Business Profile and website. Photos and details of recent jobs. License, insurance and warranty details.</p>
+          <p><b>You keep</b>Every login, every page, every report.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FIT · who it's for, and the questions worth asking any contractor SEO -->
+    <section class="sx-sec" id="fit" aria-labelledby="fitH">
+      <div class="sx-wrap">
+        <header class="sx-head">
+          <h2 class="sx-h2" id="fitH">Who this is for,<br><span>and what to ask first.</span></h2>
+          <p>I work as a solo <a class="ilink" href="/ai-seo-consultant">AI SEO consultant</a>, so you deal with the person doing the work. Ask me these, or ask anyone else.</p>
+        </header>
+        <div class="sx-fit" data-sx-in>
+          <div class="sx-fit-col">
+            <span class="sx-fit-k">Good fit</span>
+            <ul>{fitYes.map((f) => <li><svg viewBox="0 0 24 24" class="is-yes" aria-hidden="true"><path d={G.tick[0]} pathLength="1"/></svg>{f}</li>)}</ul>
+          </div>
+          <div class="sx-fit-col">
+            <span class="sx-fit-k">Not a fit</span>
+            <ul>{fitNo.map((f) => <li><svg viewBox="0 0 24 24" class="is-no" aria-hidden="true">{G.cross.map((d) => <path d={d} pathLength="1" />)}</svg>{f}</li>)}</ul>
+          </div>
+        </div>
+        <div class="sx-qa" role="table" aria-label="Questions to ask any contractor SEO">
+          <div class="sx-qa-row sx-qa-head" role="row"><span role="columnheader">Ask any contractor SEO</span><span role="columnheader">A good answer sounds like</span></div>
+          {askAny.map((x) => (
+            <div class="sx-qa-row" role="row"><span role="cell">{x.q}</span><span role="cell">{x.a}</span></div>
+          ))}
+        </div>
+        <p class="sx-src">Google&rsquo;s own hiring advice: <a class="ilink" href={SRC.noGuarantee} rel="noopener" target="_blank">no one can guarantee a #1 ranking</a>.</p>
+      </div>
+    </section>
+
+    <FaqIndex id="sx-faq" sans heading="Questions contractors" headingEm="ask before hiring." faqs={faqs} askHref="#cta" />
+
+    <ContactBrief
+      id="cta"
+      source="industries-seo-for-contractors"
+      heading="Want to know who AI names"
+      headingEm="in your town?"
+      deck="Tell me your trade and the towns you cover. I'll run the same AI test for your business and send back who gets named and the sources it used. Free. I reply within 4 hours."
+      role="AI SEO Consultant · Contractors & Trades"
+    />
+
+  </main>
+  <Footer />
+</Layout>
+
+<style is:global>
+  /* ── Page tokens ─────────────────────────────────────────── */
+  .sx{--sx-line:rgba(245,242,236,.09);--sx-line-2:rgba(245,242,236,.16);--sx-panel:#0D0D0E;--sx-panel-2:#141416;--sx-ink:var(--w);--sx-dim:var(--wd);--sx-mute:var(--wm);
+    --sx-f:var(--fd);--sx-ease:cubic-bezier(.16,1,.3,1);--sx-spring:cubic-bezier(.34,1.56,.64,1);position:relative;overflow-x:clip}
+  html.light .sx{--sx-line:rgba(26,23,20,.11);--sx-line-2:rgba(26,23,20,.2);--sx-panel:#FFFFFF;--sx-panel-2:#F6F3EE}
+  .sx-wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,3vw,40px)}
+  .sx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+  .sx section{position:relative;z-index:1}
+  .sx svg:not(.sx-buddy) path,.sx svg:not(.sx-buddy) circle{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+
+  /* Type */
+  .sx-h1{font-family:var(--sx-f);font-weight:700;font-size:clamp(40px,4.7vw,70px);line-height:.98;letter-spacing:-.05em;color:var(--sx-ink);margin:0 0 26px;text-wrap:balance}
+  .sx-h1 span{display:block;color:var(--ac);margin-top:.06em}
+  .sx-h2{font-family:var(--sx-f);font-weight:700;font-size:clamp(34px,4.3vw,62px);line-height:.98;letter-spacing:-.046em;color:var(--sx-ink);margin:0}
+  .sx-h2 span{color:color-mix(in srgb,var(--sx-ink) 40%,transparent)}
+  .sx-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(24px,5vw,80px);align-items:end;margin-bottom:clamp(36px,4.4vw,64px)}
+  .sx-head p{font:400 16px/1.65 var(--sx-f);color:var(--sx-dim);margin:0;max-width:30em}
+  .sx-src{font:400 13px/1.7 var(--sx-f);color:var(--sx-mute);margin:22px 0 0;max-width:62em}
+  .sx-src a{color:var(--sx-dim);text-decoration:underline;text-decoration-color:var(--sx-line-2);text-underline-offset:3px}
+  .sx-src a:hover{color:var(--ac)}
+  .sx-sec{padding:clamp(84px,9vw,136px) 0 0}
+
+  /* ── Hero ────────────────────────────────────────────────── */
+  .sx-hero{padding:clamp(118px,12vw,160px) 0 0;isolation:isolate}
+  .sx-hero::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background-image:linear-gradient(var(--sx-line) 1px,transparent 1px),linear-gradient(90deg,var(--sx-line) 1px,transparent 1px);background-size:64px 64px;
+    -webkit-mask-image:radial-gradient(60% 70% at 72% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(60% 70% at 72% 40%,#000 0%,transparent 75%)}
+  .sx-hero-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,5vw,72px);align-items:center}
+  .sx-bc{display:flex;gap:10px;font:500 12px var(--sx-f);color:var(--sx-mute);margin-bottom:28px}
+  .sx-bc a{color:var(--sx-mute);transition:color .2s}.sx-bc a:hover{color:var(--sx-ink)}
+  .sx-bc span[aria-hidden]{opacity:.5}
+  .sx-deck{font:400 clamp(16px,1.25vw,18px)/1.65 var(--sx-f);color:var(--sx-dim);max-width:33em;margin:0 0 34px}
+  .sx-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px}
+  .sx-textlink{font:600 15px var(--sx-f);color:var(--sx-ink);text-decoration:underline;text-decoration-color:var(--sx-line-2);text-underline-offset:6px;transition:text-decoration-color .2s,color .2s}
+  .sx-textlink:hover{color:var(--ac);text-decoration-color:var(--ac)}
+
+  /* The AI answer object */
+  .sx-stage{position:relative;padding:12px 196px 12px 0}
+  .sx-stage::before{content:'';position:absolute;inset:8% 4% 6% 12%;z-index:-1;border-radius:50%;filter:blur(60px);opacity:.55;
+    background:radial-gradient(closest-side,color-mix(in srgb,var(--ac) 45%,transparent),transparent)}
+  .sx-ai{position:relative;border-radius:20px;background:var(--sx-panel);border:1px solid var(--sx-line-2);
+    box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 2px 4px rgba(0,0,0,.3),0 30px 60px -20px rgba(0,0,0,.7),0 70px 120px -50px color-mix(in srgb,var(--ac) 40%,transparent)}
+  html.light .sx-ai{box-shadow:0 1px 0 #fff inset,0 2px 4px rgba(26,23,20,.06),0 30px 60px -28px rgba(26,23,20,.28)}
+  .sx-ai-bar{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--sx-line)}
+  .sx-ai-dots{display:inline-flex;gap:6px}.sx-ai-dots i{width:10px;height:10px;border-radius:50%;background:var(--sx-line-2)}
+  .sx-ai-title{font:500 12px var(--sx-f);color:var(--sx-mute)}
+  .sx-ai-body{padding:18px 18px 20px;display:flex;flex-direction:column;gap:14px}
+  .sx-ai-q{align-self:flex-end;margin:0;max-width:88%;font:500 14.5px/1.45 var(--sx-f);color:var(--sx-ink);padding:11px 15px;border-radius:16px 16px 4px 16px;background:var(--sx-panel-2);border:1px solid var(--sx-line);min-height:1.45em}
+  .sx-type.is-typing::after{content:'';display:inline-block;width:2px;height:1em;margin-left:2px;vertical-align:-2px;background:var(--ac);animation:sxCaret .9s steps(1) infinite}
+  @keyframes sxCaret{50%{opacity:0}}
+  .sx-ai-search{position:relative;padding:11px 13px;border-radius:12px;background:color-mix(in srgb,var(--ac) 7%,transparent);border:1px solid color-mix(in srgb,var(--ac) 22%,transparent)}
+  .sx-ai-search-k{display:flex;align-items:center;gap:7px;font:600 11.5px var(--sx-f);color:var(--ac);margin-bottom:5px}
+  .sx-ai-search-k svg{width:14px;height:14px;stroke-width:2.2}
+  .sx-ai-search p{margin:0;font:400 12.5px/1.7 var(--fm);color:var(--sx-dim)}
+  .sx mark{color:var(--sx-ink);background:linear-gradient(color-mix(in srgb,var(--ac) 34%,transparent),color-mix(in srgb,var(--ac) 34%,transparent)) no-repeat 0 88%/0% 48%;padding:0 2px;border-radius:2px;transition:background-size .8s var(--sx-ease)}
+  .sx-ai-h{margin:2px 0 0;font:700 14px var(--sx-f);color:var(--sx-ink)}
+  .sx-ai-pickwrap{position:relative}
+  .sx-ai-picks{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+  .sx-ai-picks li{display:grid;grid-template-columns:20px 84px minmax(0,1fr);align-items:center;gap:10px;padding:8px 11px;border-radius:10px;background:var(--sx-panel-2);border:1px solid var(--sx-line)}
+  .sx-ai-n{font:700 12px var(--sx-f);color:var(--ac);text-align:center}
+  .sx-redact{height:9px;border-radius:5px;background:linear-gradient(90deg,var(--sx-line-2),color-mix(in srgb,var(--sx-ink) 26%,transparent),var(--sx-line-2));background-size:200% 100%;filter:blur(1.2px);animation:sxShim 3s linear infinite}
+  @keyframes sxShim{to{background-position:-200% 0}}
+  .sx-ai-why{font:400 12.5px/1.4 var(--sx-f);color:var(--sx-dim)}
+  .sx-ai-src{position:relative;display:flex;flex-direction:column;gap:7px;padding-top:12px;border-top:1px solid var(--sx-line)}
+  .sx-ai-src-k{font:600 11.5px var(--sx-f);color:var(--sx-mute)}
+  .sx-ai-src ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .sx-ai-src li{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--sx-f);color:var(--sx-ink);padding:4px 10px 4px 4px;border-radius:999px;background:var(--sx-panel-2);border:1px solid var(--sx-line)}
+  .sx-fav{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font:700 10px var(--sx-f);text-transform:uppercase;color:#fff;background:var(--ac)}
+
+  /* Callouts: floating notes that overlap the object's edge */
+  .sx-call{position:absolute;z-index:2;display:flex;flex-direction:column;gap:2px;width:170px;padding:10px 13px;border-radius:12px;font:400 12px/1.4 var(--sx-f);color:var(--sx-dim);
+    background:var(--sx-panel-2);border:1px solid var(--sx-line-2);box-shadow:0 18px 36px -14px rgba(0,0,0,.65);pointer-events:none}
+  html.light .sx-call{box-shadow:0 16px 32px -16px rgba(26,23,20,.3)}
+  .sx-call b{font:700 13px/1.3 var(--sx-f);color:var(--sx-ink)}
+  .sx-call::before{content:'';position:absolute;top:50%;width:26px;height:1px;background:var(--ac)}
+  .sx-call::after{content:'';position:absolute;top:calc(50% - 3px);width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 22%,transparent)}
+  .sx-call--r{left:calc(100% + 26px);top:50%;translate:0 -50%}
+  .sx-call--r::before{right:100%}.sx-call--r::after{right:calc(100% + 22px)}
+  .sx-call--l{right:calc(100% + 30px);top:42%;translate:0 -50%;text-align:right}
+  .sx-call--l::before{left:100%}.sx-call--l::after{left:calc(100% + 22px)}
+  .sx-call--warn b{color:var(--red)}
+
+  /* Hero load sequence. Without JS (or with reduced motion) everything shows at once. */
+  :where(html.js) [data-sx-hero] .sx-ai-search,:where(html.js) [data-sx-hero] .sx-ai-h{opacity:0;translate:0 8px;transition:opacity .5s ease,translate .7s var(--sx-ease)}
+  :where(html.js) [data-sx-hero] .sx-ai-picks li,:where(html.js) [data-sx-hero] .sx-ai-src{opacity:0;translate:0 10px;transition:opacity .5s ease calc(var(--i,0) * 90ms),translate .7s var(--sx-ease) calc(var(--i,0) * 90ms)}
+  :where(html.js) [data-sx-hero] .sx-ai-src li{opacity:0;scale:.85;transition:opacity .4s ease calc(var(--i) * 80ms),scale .5s var(--sx-spring) calc(var(--i) * 80ms)}
+  :where(html.js) [data-sx-hero] .sx-call{opacity:0;scale:.92;transition:opacity .45s ease,scale .6s var(--sx-spring)}
+  [data-sx-hero].s-search .sx-ai-search,[data-sx-hero].s-picks .sx-ai-h{opacity:1;translate:0 0}
+  [data-sx-hero].s-marks .sx-ai-search mark{background-size:100% 48%}
+  [data-sx-hero].s-marks .sx-ai-search mark:nth-of-type(2){transition-delay:.15s}
+  [data-sx-hero].s-marks .sx-ai-search mark:nth-of-type(3){transition-delay:.3s}
+  [data-sx-hero].s-marks .sx-ai-search mark:nth-of-type(4){transition-delay:.45s}
+  [data-sx-hero].s-picks .sx-ai-picks li,[data-sx-hero].s-src .sx-ai-src{opacity:1;translate:0 0}
+  [data-sx-hero].s-src .sx-ai-src li{opacity:1;scale:1}
+  [data-sx-hero].s-call1 .sx-ai-search .sx-call,[data-sx-hero].s-call2 .sx-ai-pickwrap .sx-call,[data-sx-hero].s-call3 .sx-ai-src .sx-call{opacity:1;scale:1}
+
+  /* Proof bar */
+  .sx-proofbar{display:grid;grid-template-columns:auto repeat(3,auto) 1fr;align-items:center;gap:clamp(18px,3vw,44px);margin-top:clamp(56px,6vw,84px);padding:22px 0;border-top:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line);color:var(--sx-dim);transition:border-color .3s}
+  .sx-proofbar:hover{border-color:var(--sx-line-2)}
+  .sx-proofbar-k{font:600 13px/1.4 var(--sx-f);color:var(--sx-ink);max-width:13em}
+  .sx-proofbar-i{display:flex;align-items:baseline;gap:10px;font:400 13px/1.4 var(--sx-f)}
+  .sx-proofbar-i b{font:700 28px/1 var(--sx-f);letter-spacing:-.04em;color:var(--sx-ink);white-space:nowrap}
+  .sx-proofbar-i em{font-style:normal;font-weight:500;font-size:.55em;letter-spacing:0;color:var(--ac);vertical-align:.2em}
+  .sx-proofbar-go{justify-self:end;font:600 13px var(--sx-f);color:var(--ac)}
+
+  /* ── Short answer ────────────────────────────────────────── */
+  .sx-answer{padding:clamp(84px,9vw,136px) 0 0}
+  .sx-answer-q{font:700 16px var(--sx-f);letter-spacing:-.01em;color:var(--ac);margin:0 0 18px}
+  .sx-answer-p{font:500 clamp(23px,2.35vw,34px)/1.32 var(--sx-f);letter-spacing:-.028em;color:var(--sx-ink);margin:0;max-width:30em;text-wrap:pretty}
+
+  /* ── Ruled grids ─────────────────────────────────────────── */
+  .sx-rule{display:grid;gap:1px;background:var(--sx-line);border:1px solid var(--sx-line);border-radius:22px;overflow:hidden}
+  .sx-rule--4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .sx-rule--3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sx-cell{background:var(--bg);padding:clamp(20px,2vw,28px);display:flex;flex-direction:column;gap:10px}
+  .sx-cell h3{font:700 18px/1.25 var(--sx-f);letter-spacing:-.025em;color:var(--sx-ink);margin:6px 0 0}
+  .sx-cell p{font:400 14.5px/1.62 var(--sx-f);color:var(--sx-dim);margin:0}
+  .sx-cell-src{margin-top:auto;padding-top:14px;font:500 12px var(--sx-f);color:var(--sx-mute);transition:color .2s}
+  .sx-cell-src:hover{color:var(--ac)}
+
+  /* Mini UIs inside the leak cells */
+  .sx-mini{position:relative;height:190px;margin-bottom:12px;border-radius:14px;background:var(--sx-panel);border:1px solid var(--sx-line);overflow:hidden;font-family:var(--sx-f)}
+  .sx-mini--pages{padding:18px}
+  .sx-page{position:absolute;left:18px;right:18px;top:18px;display:flex;flex-direction:column;gap:7px;padding:11px 12px;border-radius:10px;background:var(--sx-panel-2);border:1px solid var(--sx-line-2);
+    box-shadow:0 10px 24px -14px rgba(0,0,0,.7);translate:calc(var(--i) * 6px) calc(var(--i) * 34px);transition:translate .9s var(--sx-ease) calc(var(--i) * 70ms)}
+  .sx-page-url{font:500 10.5px var(--fm);color:var(--sx-mute)}
+  .sx-page-line{font:600 11.5px/1.35 var(--sx-f);color:var(--sx-ink)}
+  .sx-page mark{color:var(--sx-ink);background-size:100% 48%}
+  .sx-page-bar{height:5px;border-radius:3px;background:var(--sx-line-2);width:86%}.sx-page-bar--s{width:58%}
+  html.js .sx-rule:not(.is-in) .sx-page{translate:0 calc(var(--i) * 4px)}
+  .sx-stamp{position:absolute;right:12px;bottom:12px;font:700 11px var(--sx-f);color:var(--red);padding:5px 9px;border-radius:7px;border:1.5px solid color-mix(in srgb,var(--red) 70%,transparent);rotate:-6deg;background:var(--sx-panel)}
+  .sx-mini--gallery{padding:14px}
+  .sx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:116px}
+  .sx-tiles span{border-radius:7px;background:linear-gradient(160deg,#5a6b7d 0%,#3b4654 45%,#7a5b44 46%,#4c3a2c 100%);opacity:.78}
+  .sx-tiles span:nth-child(2n){background:linear-gradient(200deg,#6d7f8f 0%,#465564 50%,#8b6a50 51%,#5a4433 100%)}
+  .sx-tiles span:nth-child(3n){background:linear-gradient(170deg,#7c8a96 0%,#556270 40%,#6b5242 41%,#3f3026 100%)}
+  .sx-wordcount{position:absolute;left:22px;top:22px;font:600 11px var(--sx-f);color:#fff;padding:4px 9px;border-radius:7px;background:rgba(8,8,8,.78);border:1px solid rgba(255,255,255,.14)}
+  .sx-wordcount b{color:#FF7A7A}
+  .sx-bubble{position:absolute;right:12px;bottom:10px;font:500 11.5px var(--sx-f);color:var(--sx-ink);padding:7px 11px;border-radius:12px 12px 4px 12px;background:var(--sx-panel-2);border:1px solid var(--sx-line-2)}
+  .sx-mini--report,.sx-mini--access{padding:14px 16px;display:flex;flex-direction:column;gap:7px}
+  .sx-rep-h{font:700 12px var(--sx-f);color:var(--sx-ink);margin-bottom:3px}
+  .sx-rep-row{display:flex;justify-content:space-between;align-items:center;font:400 12px var(--sx-f);color:var(--sx-dim);padding:6px 9px;border-radius:7px;background:var(--sx-panel-2)}
+  .sx-rep-row b{font:700 12px var(--sx-f);color:var(--sx-ink)}
+  .sx-rep-row b.up{color:var(--green)}
+  .sx-rep-row b.up::after{content:' \2191'}
+  .sx-rep-row.is-off{opacity:.55}.sx-rep-row.is-off b{font-weight:500;color:var(--sx-mute)}
+  .sx-rep-sep{height:1px;background:var(--sx-line);margin:2px 0}
+  .sx-acc{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;font:500 12px var(--sx-f);color:var(--sx-ink);padding:7px 9px;border-radius:8px;background:var(--sx-panel-2)}
+  .sx-acc b{font:600 11px var(--sx-f);color:var(--sx-mute)}
+  .sx-acc b.no{color:var(--red)}
+  .sx-acc.is-you{outline:1px solid color-mix(in srgb,var(--red) 45%,transparent)}
+  .sx-ava{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 11px var(--sx-f);color:#fff;background:var(--s4)}
+  html.light .sx-ava{background:#8a857c}
+  .sx-acc.is-you .sx-ava{background:var(--ac)}
+
+  /* Check cells: drawn glyphs */
+  .sx-glyph{width:46px;height:46px;color:var(--ac);stroke-width:2}
+  .sx-glyph path{stroke-dasharray:1;stroke-dashoffset:0}
+  html.js [data-sx-in]:not(.is-in) .sx-glyph path{stroke-dashoffset:1}
+  [data-sx-in].is-in .sx-cell--check .sx-glyph path{transition:stroke-dashoffset 1.1s var(--sx-ease) calc(var(--i) * 110ms)}
+  .sx-cell--check:hover .sx-glyph path{animation:sxDraw 1s var(--sx-ease)}
+  @keyframes sxDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  .sx-cell--check{min-height:270px}
+
+  /* ── Live test band ──────────────────────────────────────── */
+  .sx-band{margin-top:clamp(84px,9vw,136px);padding:clamp(76px,8vw,120px) 0;background:var(--sx-panel);border-top:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line)}
+  .sx-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,2.4vw,36px);position:relative;padding-top:38px}
+  .sx-steps::before,.sx-steps::after{content:'';position:absolute;top:7px;left:0;right:0;height:2px;border-radius:2px;background:var(--sx-line)}
+  .sx-steps::after{background:var(--ac);transform-origin:left;scale:1 1}
+  html.js .sx-steps:not(.is-in)::after{scale:0 1}
+  .sx-steps.is-in::after{transition:scale 2.2s cubic-bezier(.65,0,.35,1)}
+  .sx-steps > li{position:relative;display:flex;flex-direction:column;gap:12px}
+  /* Dots: the hollow ring and the filled dot are separate layers. Only scale animates, never color,
+     so a theme switch repaints them instantly (delayed color transitions used to get stuck on the old theme). */
+  .sx-steps > li::before,.sx-steps > li::after{content:'';position:absolute;top:-38px;left:0;width:16px;height:16px;border-radius:50%}
+  .sx-steps > li::before{background:var(--sx-panel);border:2px solid var(--sx-line-2)}
+  .sx-steps > li::after{background:var(--ac);box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 18%,transparent)}
+  html.js .sx-steps:not(.is-in) > li::after{scale:0}
+  .sx-steps.is-in > li::after{transition:scale .55s var(--sx-spring) calc(var(--s) * .55s)}
+  html.js .sx-steps:not(.is-in) > li{opacity:.35}
+  .sx-steps > li{transition:opacity .5s ease calc(var(--s) * .55s)}
+  .sx-step-k{font:700 14px var(--sx-f);color:var(--ac)}
+  .sx-step-big{font:600 clamp(18px,1.6vw,22px)/1.35 var(--sx-f);letter-spacing:-.02em;color:var(--sx-ink);margin:0}
+  .sx-step-code{font:400 13px/1.75 var(--fm);color:var(--sx-dim);margin:0;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--sx-line)}
+  .sx-steps.is-in .sx-step-code mark{background-size:100% 48%;transition-delay:.9s}
+  .sx-steps p{font:400 14.5px/1.6 var(--sx-f);color:var(--sx-dim);margin:0}
+  .sx-steps p strong{color:var(--sx-ink)}
+  .sx-step-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .sx-step-list li{font:500 13.5px/1.4 var(--sx-f);color:var(--sx-ink);padding:8px 0;border-bottom:1px solid var(--sx-line)}
+  .sx-do{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(18px,3vw,48px);margin-top:clamp(44px,5vw,72px);padding-top:28px;border-top:1px solid var(--sx-line)}
+  .sx-do-k{font:700 16px var(--sx-f);color:var(--sx-ink)}
+  .sx-do ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+  .sx-do li{display:flex;gap:10px;font:500 15px/1.5 var(--sx-f);color:var(--sx-ink)}
+  .sx-do svg{flex:none;width:20px;height:20px;margin-top:1px;color:var(--green);stroke-width:2.4}
+
+  /* ── Proof ───────────────────────────────────────────────── */
+  .sx-proof-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:center}
+  .sx-nums{margin:clamp(30px,3vw,44px) 0 0;display:flex;flex-direction:column}
+  .sx-nums div{display:flex;flex-direction:column-reverse;gap:6px;padding:18px 0;border-top:1px solid var(--sx-line)}
+  .sx-nums dd{margin:0;font:700 clamp(44px,4.8vw,68px)/1 var(--sx-f);letter-spacing:-.05em;color:var(--sx-ink)}
+  .sx-nums dd em{font-style:normal;font-weight:600;font-size:.42em;letter-spacing:-.01em;color:var(--ac);vertical-align:.32em;margin:0 .1em}
+  .sx-nums dt{font:400 14px/1.5 var(--sx-f);color:var(--sx-dim);max-width:24em}
+  .sx-frames{position:relative;aspect-ratio:1.08/1}
+  .sx-frame{position:absolute;margin:0;width:78%;border-radius:14px;overflow:hidden;background:var(--sx-panel);border:1px solid var(--sx-line-2);
+    box-shadow:0 2px 4px rgba(0,0,0,.25),0 34px 70px -24px rgba(0,0,0,.75);transition:translate 1.2s var(--sx-ease),rotate 1.2s var(--sx-ease)}
+  html.light .sx-frame{box-shadow:0 2px 4px rgba(26,23,20,.06),0 30px 60px -28px rgba(26,23,20,.32)}
+  .sx-frame--a{top:0;left:0;rotate:-2deg}
+  .sx-frame--b{right:0;bottom:0;rotate:1.5deg}
+  html.js .sx-frames:not(.is-in) .sx-frame--a{translate:8% 10%;rotate:0deg}
+  html.js .sx-frames:not(.is-in) .sx-frame--b{translate:-8% -10%;rotate:0deg}
+  .sx-frame-bar{display:flex;align-items:center;gap:10px;padding:9px 12px;font:500 11.5px var(--sx-f);color:var(--sx-mute);border-bottom:1px solid var(--sx-line)}
+  .sx-frame img{display:block;width:100%;height:auto}
+
+  /* ── Buyers comparison ───────────────────────────────────── */
+  .sx-compare{border:1px solid var(--sx-line);border-radius:22px;overflow:hidden}
+  .sx-cmp-row{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,4.9fr) minmax(0,4.9fr)}
+  .sx-cmp-row + .sx-cmp-row{border-top:1px solid var(--sx-line)}
+  .sx-cmp-row > span{padding:20px clamp(16px,2vw,28px);font:400 15.5px/1.55 var(--sx-f);color:var(--sx-ink)}
+  .sx-cmp-row > span + span{border-left:1px solid var(--sx-line)}
+  .sx-cmp-k{font:600 13.5px/1.4 var(--sx-f)!important;color:var(--sx-mute)!important}
+  .sx-cmp-head{background:var(--sx-panel)}
+  .sx-cmp-head > span{display:flex;flex-direction:column;gap:4px;padding-top:24px;padding-bottom:22px}
+  .sx-cmp-head b{font:700 22px/1.1 var(--sx-f);letter-spacing:-.035em;color:var(--sx-ink);margin-top:8px}
+  .sx-cmp-head small{font:400 13px var(--sx-f);color:var(--sx-mute)}
+  .sx-glyph--s{width:34px;height:34px}
+  .sx-compare .sx-glyph path{transition:stroke-dashoffset 1.2s var(--sx-ease) .2s}
+
+
+  /* Site inspector: the comparison's corner character. Eyes follow the pointer, blinks, gentle bob. */
+  .sx-cmp-corner{justify-content:flex-end;align-items:center;padding-bottom:10px!important}
+  .sx-buddy{width:108px;height:auto;overflow:visible}
+  .sx-buddy *{transform-box:fill-box}
+  .sx-b-shadow{fill:#000;opacity:.4;transform-origin:center;animation:sxShadow 3.4s ease-in-out infinite}
+  html.light .sx-b-shadow{fill:#1A1714;opacity:.14}
+  .sx-b-bob{animation:sxBob 3.4s ease-in-out infinite}
+  @keyframes sxBob{50%{translate:0 -3px}}
+  @keyframes sxShadow{50%{scale:.86 1}}
+  .sx-b-vest{fill:var(--ac)}
+  .sx-b-stripe{fill:#F3F6FF;opacity:.85}
+  .sx-b-zip{stroke:color-mix(in srgb,var(--ac) 60%,#000);stroke-width:1.6;opacity:.6}
+  .sx-b-face{stroke:none}
+  html.light .sx-b-face,html.light .sx-b-hand{stroke:#CFC8BC;stroke-width:1}
+  .sx-b-eyes{transition:translate .18s ease-out}
+  .sx-b-eye{fill:#1A1714;transform-origin:center;transition:scale .09s ease}
+  .sx-b-glint{fill:#fff;transition:opacity .09s ease}
+  .sx-buddy.is-blink .sx-b-eye{scale:1 .12}
+  .sx-buddy.is-blink .sx-b-glint{opacity:0}
+  .sx-b-cheek{fill:#F28B9B;opacity:.42}
+  .sx-b-mouth{fill:none;stroke:#1A1714;stroke-width:2.3;stroke-linecap:round}
+  .sx-b-ridge{fill:none;stroke:#C98A0E;stroke-width:3;stroke-linecap:round}
+  .sx-b-brim{fill:#D99512}
+  .sx-b-shine{fill:none;stroke:rgba(255,255,255,.65);stroke-width:3;stroke-linecap:round}
+  .sx-b-board{fill:#F7F4EE;stroke:#CBC3B5;stroke-width:1}
+  .sx-b-clip{fill:#8C867B}
+  .sx-b-line{fill:none;stroke:#BDB5A7;stroke-width:2;stroke-linecap:round}
+  .sx-b-tick{fill:none;stroke:var(--green);stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:0}
+  html.js .sx-compare:not(.is-in) .sx-b-tick{stroke-dashoffset:1}
+  .sx-compare.is-in .sx-b-tick{transition:stroke-dashoffset .6s var(--sx-ease) .5s}
+  .sx-compare.is-in .sx-b-tick--2{transition-delay:.85s}
+  .sx-b-arm{fill:none;stroke:var(--ac);stroke-width:7;stroke-linecap:round}
+  .sx-b-hand{fill:#F1ECE3}
+
+  /* ── 90 days ─────────────────────────────────────────────── */
+  .sx-months{list-style:none;margin:0;padding:38px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;position:relative;background:none}
+  .sx-months::before,.sx-months::after{content:'';position:absolute;top:7px;left:0;right:0;height:2px;border-radius:2px;background:var(--sx-line)}
+  .sx-months::after{background:var(--ac);transform-origin:left}
+  html.js .sx-months:not(.is-in)::after{scale:0 1}
+  .sx-months.is-in::after{transition:scale 1.8s cubic-bezier(.65,0,.35,1)}
+  .sx-months > li{position:relative;display:flex;flex-direction:column;padding-right:clamp(16px,3vw,44px)}
+  .sx-months > li::before,.sx-months > li::after{content:'';position:absolute;top:-38px;left:0;width:16px;height:16px;border-radius:50%}
+  .sx-months > li::before{background:var(--bg);border:2px solid var(--sx-line-2)}
+  .sx-months > li::after{background:var(--ac);box-shadow:0 0 0 6px color-mix(in srgb,var(--ac) 18%,transparent)}
+  html.js .sx-months:not(.is-in) > li::after{scale:0}
+  .sx-months.is-in > li::after{transition:scale .55s var(--sx-spring) calc(var(--s) * .6s)}
+  .sx-month-k{font:700 14px var(--sx-f);color:var(--ac)}
+  .sx-months h3{font:700 clamp(26px,2.4vw,34px)/1.05 var(--sx-f);letter-spacing:-.045em;color:var(--sx-ink);margin:8px 0 18px}
+  .sx-months ul{list-style:none;margin:0 0 22px;padding:0;display:flex;flex-direction:column}
+  .sx-months ul li{font:400 15px/1.5 var(--sx-f);color:var(--sx-dim);padding:10px 0;border-top:1px solid var(--sx-line)}
+  .sx-get{margin:auto 0 0;display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:var(--sx-panel);border:1px solid var(--sx-line);font:400 14px/1.5 var(--sx-f);color:var(--sx-ink)}
+  .sx-get b{font-weight:700}
+  .sx-get svg{flex:none;width:20px;height:20px;color:var(--ac);stroke-width:1.8}
+  .sx-deal{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,3vw,48px);margin-top:clamp(36px,4vw,56px);padding-top:24px;border-top:1px solid var(--sx-line)}
+  .sx-deal p{margin:0;font:400 15px/1.6 var(--sx-f);color:var(--sx-dim)}
+  .sx-deal b{display:block;font:700 15px var(--sx-f);color:var(--sx-ink);margin-bottom:6px}
+
+  /* ── Fit ─────────────────────────────────────────────────── */
+  .sx-fit{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--sx-line);border-radius:22px;overflow:hidden}
+  .sx-fit-col{padding:clamp(22px,2.4vw,32px)}
+  .sx-fit-col + .sx-fit-col{border-left:1px solid var(--sx-line);background:var(--sx-panel)}
+  .sx-fit-k{display:block;font:700 22px/1.1 var(--sx-f);letter-spacing:-.035em;color:var(--sx-ink);margin-bottom:16px}
+  .sx-fit ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+  .sx-fit li{display:flex;gap:12px;font:400 15.5px/1.5 var(--sx-f);color:var(--sx-ink);padding:12px 0;border-top:1px solid var(--sx-line)}
+  .sx-fit li svg{flex:none;width:20px;height:20px;margin-top:1px;stroke-width:2.4}
+  .sx-fit svg.is-yes{color:var(--green)}.sx-fit svg.is-no{color:var(--red)}
+  .sx-fit svg path{transition:stroke-dashoffset .8s var(--sx-ease) .3s}
+  html.js .sx-fit:not(.is-in) svg path{stroke-dasharray:1;stroke-dashoffset:1}
+  .sx-fit.is-in svg path{stroke-dasharray:1;stroke-dashoffset:0}
+  .sx-qa{margin-top:clamp(28px,3vw,44px);border-top:1px solid var(--sx-line)}
+  .sx-qa-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,48px);padding:16px 0;border-bottom:1px solid var(--sx-line)}
+  .sx-qa-row span:first-child{font:600 16px/1.45 var(--sx-f);letter-spacing:-.015em;color:var(--sx-ink)}
+  .sx-qa-row span:last-child{font:400 15px/1.55 var(--sx-f);color:var(--sx-dim)}
+  .sx-qa-head span{font:600 13px var(--sx-f)!important;color:var(--sx-mute)!important;letter-spacing:0!important}
+
+  /* ── FAQ + contact brief: no serif on this page ──────────── */
+  .sx #sx-faq{padding-top:clamp(84px,9vw,136px)}
+  .sx #cta .sec-h{font-family:var(--sx-f);font-weight:700;letter-spacing:-.046em;line-height:.98}
+  .sx #cta .sec-h em{font-style:normal;background:none;-webkit-text-fill-color:currentColor;animation:none;color:color-mix(in srgb,var(--w) 40%,transparent)}
+  .sx .fq--sans .fq-h2s,.sx .fq--sans .fq-t,.sx .fq--sans .fq-count-n,.sx .fq-a p,.sx .fq-ask{font-family:var(--sx-f)}
+  .sx .fq--sans .fq-h2s,.sx .fq--sans .fq-count-n{font-weight:700}
+  .sx #cta .brf-name{font-family:var(--sx-f);font-weight:700;letter-spacing:-.04em}
+
+  /* ── Responsive ──────────────────────────────────────────── */
+  @media (max-width:1200px){
+    .sx-call{display:none}
+    .sx-stage{padding:12px 0}
+  }
+  @media (max-width:1024px){
+    .sx-hero-grid,.sx-proof-grid{grid-template-columns:minmax(0,1fr)}
+    .sx-rule--4{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sx-rule--3{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .sx-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:40px}
+    .sx-proofbar{grid-template-columns:repeat(3,auto);row-gap:16px}
+    .sx-proofbar-k{grid-column:1/-1;max-width:none}
+    .sx-proofbar-go{display:none}
+  }
+  @media (max-width:760px){
+    .sx-head{grid-template-columns:minmax(0,1fr);gap:16px}
+    .sx-rule--4,.sx-rule--3{grid-template-columns:minmax(0,1fr)}
+    .sx-steps{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:34px;row-gap:34px}
+    .sx-steps::before,.sx-steps::after{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}
+    .sx-steps::after{transform-origin:top}
+    html.js .sx-steps:not(.is-in)::after{scale:1 0}
+    .sx-steps > li::before,.sx-steps > li::after{top:2px;left:-34px}
+    .sx-do,.sx-do ul,.sx-deal,.sx-fit,.sx-qa-row{grid-template-columns:minmax(0,1fr)}
+    .sx-fit-col + .sx-fit-col{border-left:0;border-top:1px solid var(--sx-line)}
+    .sx-months{grid-template-columns:minmax(0,1fr);padding:0 0 0 34px;row-gap:40px}
+    .sx-months::before,.sx-months::after{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}
+    .sx-months::after{transform-origin:top}
+    html.js .sx-months:not(.is-in)::after{scale:1 0}
+    .sx-months > li::before,.sx-months > li::after{top:2px;left:-34px}
+    .sx-cmp-row{grid-template-columns:minmax(0,1fr)}
+    .sx-cmp-head{display:none}
+    .sx-cmp-row > span + span{border-left:0;border-top:1px dashed var(--sx-line)}
+    .sx-cmp-row > span[data-l]::before{content:attr(data-l);display:block;font:700 12px var(--sx-f);color:var(--ac);margin-bottom:4px}
+    .sx-cmp-k{padding-bottom:6px!important;background:var(--sx-panel)}
+    .sx-frames{aspect-ratio:auto;display:flex;flex-direction:column;gap:16px}
+    .sx-frame{position:relative;width:100%;rotate:0deg!important;translate:none!important}
+    .sx-proofbar{grid-template-columns:minmax(0,1fr)}
+    .sx-ai-picks li{grid-template-columns:18px 54px minmax(0,1fr)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sx *,.sx *::before,.sx *::after{transition:none!important;animation:none!important}
+  }
+</style>
+
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Hero: one orchestrated sequence. The prompt types, the search runs, the picks and sources land, the callouts pin.
+  document.querySelectorAll<HTMLElement>('[data-sx-hero]').forEach((hero) => {
+    const steps = ['s-search', 's-marks', 's-picks', 's-src', 's-call1', 's-call2', 's-call3'];
+    const type = hero.querySelector<HTMLElement>('.sx-type');
+    if (still || !type) { hero.classList.add(...steps); return; }
+    const text = type.dataset.text || '';
+    type.textContent = '';
+    type.classList.add('is-typing');
+    let i = 0;
+    const at = (ms: number, cls: string) => window.setTimeout(() => hero.classList.add(cls), ms);
+    const tick = () => {
+      i += 1;
+      type.textContent = text.slice(0, i);
+      if (i < text.length) { window.setTimeout(tick, 26); return; }
+      type.classList.remove('is-typing');
+      at(250, 's-search'); at(700, 's-marks'); at(1500, 's-picks'); at(2200, 's-src');
+      at(2700, 's-call1'); at(2950, 's-call2'); at(3200, 's-call3');
+    };
+    window.setTimeout(tick, 650);
+  });
+
+  // Sections: mark each [data-sx-in] block once it is a third in view; CSS runs the draw-ins from that class.
+  const blocks = document.querySelectorAll<HTMLElement>('[data-sx-in]');
+  if (still || !('IntersectionObserver' in window)) {
+    blocks.forEach((b) => b.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
+    }, { threshold: 0.3 });
+    blocks.forEach((b) => io.observe(b));
+  }
+
+  // Site inspector: eyes track the pointer while the comparison is on screen, plus a blink every few seconds.
+  document.querySelectorAll<SVGSVGElement>('[data-sx-buddy]').forEach((svg) => {
+    if (still) return;
+    const eyes = svg.querySelector<SVGGElement>('[data-sx-eyes]');
+    if (!eyes) return;
+    let visible = false, raf = 0, px = 0, py = 0;
+    const look = () => {
+      raf = 0;
+      const r = svg.getBoundingClientRect();
+      const cx = r.left + r.width * 0.5, cy = r.top + r.height * 0.56;
+      const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(d / 260, 1);
+      eyes.style.translate = `${(dx / d) * 2.8 * k}px ${(dy / d) * 2.2 * k}px`;
+    };
+    if (matchMedia('(pointer: fine)').matches) {
+      window.addEventListener('pointermove', (e) => { if (!visible) return; px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
+    }
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(svg);
+    const blink = () => {
+      if (visible) { svg.classList.add('is-blink'); window.setTimeout(() => svg.classList.remove('is-blink'), 140); }
+      window.setTimeout(blink, 2600 + Math.random() * 2800);
+    };
+    window.setTimeout(blink, 1800);
+  });
+</script>

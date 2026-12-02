@@ -62,7 +62,7 @@ Domain:        seoshivam.pro
 ### Fonts
 | Role | Family | Notes |
 |---|---|---|
-| Display / hero headings | `Instrument Serif` | italic for animated gradient accents |
+| Display / hero headings | `Bricolage Grotesque` (400 to 800, opsz) | Switched from Instrument Serif in Dec 2026 on Shivam's instruction. Headings 700, tracking about -.045em. The face has NO italic: never set italic on display text, and every `--fd` rule carries `font-synthesis-style:none` so no fake slant appears. Gradient accents stay, upright |
 | UI / body / nav / buttons | `Syne` (400–800) | tracking `-0.01em` to `-0.025em` on headings |
 | Labels / mono / code / tags | `JetBrains Mono` (400–500) | uppercase + 0.12–0.22em letter-spacing for eyebrow stamps |
 
@@ -92,15 +92,15 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
 <span class="iccl-1">seo</span><span class="iccl-2">shivam</span><span class="iccl-3">.pro</span>
 ```
 - `iccl-1` → white 800
-- `iccl-2` → italic Instrument Serif with **animated gradient** (`gradShift` 8s linear infinite, `background-size: 300%`)
+- `iccl-2` → upright Bricolage Grotesque with **animated gradient** (`gradShift` 8s linear infinite, `background-size: 300%`). OG image generators (`src/lib/og-cover.ts`, `src/pages/og/*.ts`) still draw Instrument Serif from `src/og-fonts/` until a Bricolage TTF is bundled there
 - `iccl-3` → muted, smaller
 
 ### The H2 recipe (used site-wide for section headings)
 ```html
 <h2 class="sec-h">Statement first line<br><em class="grad-anim">italic gradient continuation.</em></h2>
 ```
-- White first line + italic blue-gradient continuation
-- `clamp(34px, 5.2vw, 68px)`, weight 400, letter-spacing `-.022em`, line-height `.96`
+- White first line + upright blue-gradient continuation (Bricolage, no italic)
+- `clamp(34px, 5.2vw, 68px)`, weight 700, letter-spacing `-.045em`, line-height `.98`
 - The `em` uses `linear-gradient(110deg, ac → 7BAEFF → ac2 → 7BAEFF → ac)` at 300% size with `gradShift 8s` animation
 
 ### Eyebrow / hair label
@@ -135,6 +135,7 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
    - 1.88K clicks · 110K impressions · 1.7% CTR · 10.1 avg position (Health Tech US, 3 months)
    - 463K active users · 552K sessions · 747K views · 157 realtime active (Logistics SaaS GA4, 90 days)
    - 20+ AI engine citations tracked for one Health Tech client
+   - NVOCC · USA (Apr to Nov 2026): 5 → 130 organic leads/month (client-reported) · 4.0 → 12.5 Google clicks/day · position 13.5 → 9.8 · Google AI features clicks 17 → 665 (last 6 mo vs prior 6) · Copilot citations 1.3K → 42.1K, avg cited pages 1 → 12
    - <22 hr fastest article-to-rank from launch
    - 100% schema-validated on launch
 
@@ -151,7 +152,8 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
 | `/services/aeo` | `src/pages/services/aeo.astro` | ✅ Built | Hero, what-is-AEO, deliverables, **CitationShowcase** (4-engine tabbed AI Overview demo), proof, FAQ, ContactCta |
 | `/services/seo` | `src/pages/services/seo.astro` | ✅ Built | Hero, compound growth, what-included, **GscDashboard + AudienceWidget** (Logistics platform 11K clicks + Logistics SaaS 463K users), proof trio, FAQ, ContactCta |
 | `/services/web-design` | `src/pages/services/web-design.astro` | ✅ Built | Hero, comparison, platforms, included, **PortfolioGallery** (browser-mockup design showcase), FAQ, ContactCta |
-| `/work` | `src/pages/work.astro` | ✅ Built | Hero summary, **GscDashboard featured** (Logistics platform), **AudienceWidget** (GA4 Logistics SaaS), 3 case studies, **"8 more wins" ledger** (NDA-summarized engagements), ContactCta, Footer |
+| `/work` | `src/pages/work.astro` | ✅ Built | Hero summary, **GscDashboard featured** (Logistics platform), **AudienceWidget** (GA4 Logistics SaaS), 6 case studies (Case 06 = **NVOCC · USA**, added Dec 2026), **verified wins ledger** (only results backed by GSC/Bing screenshots or client reports: Scaffolding UK, Auto Auction + Export USA, Local Business AU + DE. The old 8 unverifiable entries were removed Dec 2026), ContactCta, Footer |
+| `/industries/seo-for-contractors` | `src/pages/industries/seo-for-contractors.astro` | ✅ Built (Dec 2026, not yet pushed until Shivam OKs) | Approved title + meta in `content-plan/pages/02-seo-for-contractors.md`. Hero = real ChatGPT answer (2 Dec 2026, roofer names hidden, cited domains verbatim), short answer, UK scaffolding proof, live AI test, 6 checks, leaks, residential/commercial tabs, 90 days, trades marquee, fit + questions, FaqIndex, ContactBrief. Styles prefixed `sfc-`, accent tints via `color-mix(var(--ac))` so light mode follows the theme |
 | `/contact` | `src/pages/contact.astro` | ✅ Built | Full contact form (uses ContactCta) |
 | `/insights` | `src/pages/insights/index.astro` | ✅ Built | Editorial masthead, animated H1, stat counters, category tabs (with counts) + live search input, featured cover (matches blog-cover style), 3-column post grid with mini-covers, newsletter card |
 | `/insights/[slug]` | `src/pages/insights/[slug].astro` | ✅ Built | Breadcrumb, meta strip, H1, **TL;DR lead** (citable for AI), byline + share, **CSS-rendered cover** (no image needed), **3-column layout** (sticky TOC / prose / sticky author+lead form), full prose styles (drop cap, gradient pull-quote, brand-bar H2, syntax-highlighted code with chrome bar + Show more, FAQ `<details>` accordion, image figures, **tables wrapped for horizontal scroll** via `rehype-wrap-tables`, internal link styling + preview card), inline mid-CTA, **AI Summarise grid** (6 engines with prefilled prompts), related-3 cards |
@@ -185,6 +187,7 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
 | `AudienceWidget.astro` | `src/components/` | GA4-style audience widget. 4 metric tiles + 90-day chart + realtime card with country breakdown | `property`, `industry`, `range`, `activeUsers`, `sessions`, `views`, `newUsers`, `realtime`, `countries[]`, `id` |
 | `PortfolioGallery.astro` | `src/components/` | Browser-mockup design showcase. URL bar shows industry+region (no real domains). Supports image OR CSS-rendered placeholder. | `items[]` (slug, label, industry, region, platform, year, deliverable, image?, accent?), `eyebrow`, `heading`, `headingEm`, `deck`, `id` |
 | `CitationShowcase.astro` | `src/components/` | 4-engine tabbed AI citation demo (ChatGPT/Perplexity/Google AIO/Claude) with engine-tinted brand colors | `engines[]`, `eyebrow`, `heading`, `headingEm`, `deck`, `brand`, `id` |
+| `FaqIndex.astro` | `src/components/` | Editorial FAQ index (sticky heading + rolling counter + accordion), extracted from /services/website-redesign. Emits FAQPage JSON-LD from the same array (FAQ rich results ended May 2026; markup kept because it mirrors visible text). Uses `--acl` with a `#7BAEFF` fallback | `id`, `heading`, `headingEm`, `faqs[]`, `askHref`, `emitSchema` |
 | `FaqBlock.astro` | `src/components/` | Reusable FAQ accordion + auto-emits FAQPage JSON-LD schema | `faqs[]` (q, a), `eyebrow`, `heading`, `headingEm`, `deck`, `id`, `emitSchema` |
 
 ---
