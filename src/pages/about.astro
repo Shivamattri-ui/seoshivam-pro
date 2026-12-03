@@ -2425,21 +2425,7 @@ if(fqText){
   fqObs.observe(fqText);
 }
 
-// ── Nav scroll behaviour ──
-const nav=document.getElementById('mainNav');
-let last=0,tick=false;
-window.addEventListener('scroll',()=>{
-  if(!tick){
-    requestAnimationFrame(()=>{
-      const sy=window.scrollY;
-      nav?.classList.toggle('sc',sy>40);
-      if(sy>last&&sy>200) nav?.classList.add('hidden');
-      else nav?.classList.remove('hidden');
-      last=sy;tick=false;
-    });
-    tick=true;
-  }
-},{passive:true});
+// Nav scroll behaviour lives in Nav.astro (with hysteresis); no copy here.
 
 // ── Count-up animation for any [data-target] or [data-bl-target] ──
 (function(){

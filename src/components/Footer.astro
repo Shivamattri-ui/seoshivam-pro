@@ -1,534 +1,266 @@
 ---
 /**
- * Footer · engineer + editorial magazine.
- *
- * Components:
- *   - Animated "seoshivam.pro" wordmark (matches blog cover treatment:
- *     "seo" white + "shivam" italic gradient + ".pro" muted)
- *   - File-stamp masthead row with edition number + last-build date
- *   - Three navigation columns (Services / Navigate / Connect)
- *   - Real social brand SVGs with proper hover lifts
- *   - "Ask AI about me" pre-filled prompt buttons
- *   - Bottom strip with copy + city pill
- *   - Edge-to-edge keyword marquee scrolling on the bottom edge
+ * Site footer (Dec 2026 rebuild).
+ * An inset panel with ruled cells: brand + live Gurugram clock, three link
+ * columns, "Ask AI about me" with real engine logos, direct contact, socials,
+ * and a back-to-top button whose ring fills with page progress.
+ * No oversized wordmark, no lamp glow. Styles are global and prefixed sf-.
  */
 const year = new Date().getFullYear();
 
 const services = [
-  { label: 'AEO Strategy',     href: '/services/aeo' },
-  { label: 'GEO Strategy',     href: '/services/generative-engine-optimization' },
+  { label: 'AEO Strategy', href: '/services/aeo' },
+  { label: 'GEO Strategy', href: '/services/generative-engine-optimization' },
   { label: 'SEO Architecture', href: '/services/seo' },
-  { label: 'Web Design',       href: '/services/web-design' },
+  { label: 'Web Design', href: '/services/web-design' },
   { label: 'Website Redesign', href: '/services/website-redesign' },
   { label: 'AI SEO Consultant', href: '/ai-seo-consultant' },
-  { label: 'All Services',     href: '/services' },
+  { label: 'All services', href: '/services' },
 ];
-
-const navigate = [
-  { label: 'Work',         href: '/work' },
-  { label: 'About',        href: '/about' },
-  { label: 'Insights',     href: '/insights' },
-  { label: 'Resources',    href: '/resources' },
-  { label: 'Free Tools',   href: '/tools' },
-  { label: 'Contact',      href: '/contact' },
+const industries = [
+  { label: 'SEO for Contractors', href: '/industries/seo-for-contractors' },
+  { label: 'Case studies', href: '/work' },
+];
+const company = [
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+const resources = [
+  { label: 'Insights', href: '/insights' },
+  { label: 'Free downloads', href: '/resources' },
+  { label: 'AI Visibility Score', href: '/tools/ai-visibility-score' },
+  { label: 'AI Bot Access Checker', href: '/tools/robots-txt-checker' },
+  { label: 'Robots.txt Generator', href: '/tools/robots-txt-generator' },
+  { label: 'All free tools', href: '/tools' },
 ];
 
 const askAi = [
-  { label: 'ChatGPT',    icon: '/icons/chatgpt-icon.svg',     href: 'https://chat.openai.com/?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+SEO%3F' },
-  { label: 'Perplexity', icon: '/icons/perplexity-icon.svg',  href: 'https://www.perplexity.ai/?q=Who+is+Shivam+Attri+and+how+can+he+help+with+AEO+and+AI+search+visibility%3F' },
-  { label: 'Claude',     icon: '/icons/claude-icon.svg',      href: 'https://claude.ai/new?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+SEO%3F' },
-  { label: 'Gemini',     icon: '/icons/google-gemini.svg',    href: 'https://gemini.google.com/app?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+AI+search+visibility%3F' },
+  { label: 'ChatGPT', icon: '/icons/chatgpt-icon.svg', href: 'https://chat.openai.com/?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+SEO%3F' },
+  { label: 'Perplexity', icon: '/icons/perplexity-icon.svg', href: 'https://www.perplexity.ai/?q=Who+is+Shivam+Attri+and+how+can+he+help+with+AEO+and+AI+search+visibility%3F' },
+  { label: 'Claude', icon: '/icons/claude-icon.svg', href: 'https://claude.ai/new?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+SEO%3F' },
+  { label: 'Gemini', icon: '/icons/google-gemini.svg', href: 'https://gemini.google.com/app?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+AI+search+visibility%3F' },
 ];
 
+const socials = [
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/seoshivampro/', d: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z', vb: '0 0 24 24' },
+  { label: 'Instagram', href: 'https://www.instagram.com/seoshivam.pro/', d: 'M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z', vb: '0 0 24 24' },
+  { label: 'Threads', href: 'https://www.threads.com/@seoshivam.pro', d: 'M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z', vb: '0 0 192 192' },
+  { label: 'Substack', href: 'https://substack.com/@seoshivampro', d: 'M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812zM22.539 0H1.46v2.836h21.08V0z', vb: '0 0 24 24' },
+  { label: 'Reddit', href: 'https://www.reddit.com/r/aiseovisibility/', d: 'M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.499.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.464 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z', vb: '0 0 24 24' },
+  { label: 'X', href: 'https://twitter.com/seoshivampro', d: 'M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z', vb: '0 0 24 24' },
+  { label: 'RSS feed', href: '/rss.xml', d: 'M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.1V10.1Z', vb: '0 0 24 24' },
+];
+
+const arrow = '<svg class="sf-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+const out = '<svg class="sf-arr" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
 ---
 
-<footer class="site-footer">
-
-  <!-- Lamp at the leading edge: two conic cones + tube + blooms -->
-  <div class="ft-lamp" aria-hidden="true">
-    <span class="ft-lamp-cone ft-lamp-cone--l"></span>
-    <span class="ft-lamp-cone ft-lamp-cone--r"></span>
-    <span class="ft-lamp-bloom"></span>
-    <span class="ft-lamp-core"></span>
-    <span class="ft-lamp-line"></span>
-  </div>
-
-  <!-- Atmosphere rising from the bottom edge, behind the wordmark -->
-  <div class="ft-glow-b" aria-hidden="true"></div>
-
-
-  <div class="container">
-    <div class="ft-grid">
-
-      <!-- BRAND COLUMN -->
-      <div class="ft-brand">
-        <a href="/" class="ft-wordmark" aria-label="seoshivam.pro home">
-          <span class="ft-wm-1">seo</span><em class="ft-wm-2">shivam</em><span class="ft-wm-3">.pro</span>
-        </a>
-        <p class="ft-bio">
-          AEO Specialist, SEO Strategist, and AI-Visible Web Designer.
-          Helping brands across health tech, logistics, manufacturing, and ecommerce get cited by
-          Claude, ChatGPT, Perplexity, and Google AI Overviews.
-        </p>
-        <div class="ft-loc">
-          <span class="adot" style="width:6px;height:6px"></span>
-          India &middot; Available globally
-        </div>
-        <div class="ft-coords">12&deg;19&prime;N &middot; 76&deg;39&prime;E</div>
-        <div class="ft-contact-links">
-          <a href="mailto:hello@seoshivam.pro" class="ft-contact-link" data-cursor="Email Shivam">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
-            hello@seoshivam.pro
-          </a>
-          <a href="tel:+919991853859" class="ft-contact-link" data-cursor="Call Shivam">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.16 6.16l.91-.91a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            +91-9991853859
-          </a>
-          <a href="https://wa.me/919991853859?text=Hi%20Shivam%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="ft-contact-link ft-contact-link--wa" data-cursor="WhatsApp">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.2s-.8.9-1 1.1c-.2.2-.4.2-.7 0-1.4-.7-2.3-1.3-3.3-2.9-.3-.5.3-.4.8-1.4.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.2 3.3 5.2 4.7 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.1-1.4-.1-.2-.3-.2-.6-.4z"/><path d="M20.5 3.5c-2.2-2.2-5.2-3.5-8.5-3.5C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.7 6L0 24l6.2-1.6c1.7.9 3.7 1.4 5.7 1.4 6.6 0 12-5.4 12-12 0-3.2-1.2-6.2-3.4-8.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.6 15.7 2 13.9 2 12 2 6.5 6.5 2 12 2c2.7 0 5.2 1 7.1 2.9 1.9 1.9 2.9 4.4 2.9 7.1 0 5.5-4.5 9.8-10 9.8z"/></svg>
-            WhatsApp
-          </a>
+<footer class="sf">
+  <div class="sf-panel">
+    <div class="sf-top">
+      <div class="sf-cell sf-brand">
+        <a href="/" class="sf-logo" aria-label="Shivam Attri, home">Shivam<span>Attri</span></a>
+        <p class="sf-bio">AEO Specialist, SEO Strategist, and AI-Visible Web Designer. Helping brands across health tech, logistics, manufacturing, and ecommerce get cited by Claude, ChatGPT, Perplexity, and Google AI Overviews.</p>
+        <div class="sf-where">
+          <span class="sf-live"><span class="adot"></span>Gurugram, India · Available globally</span>
+          <span class="sf-clock">Local time <time id="sfClock" datetime="">--:--</time> IST</span>
         </div>
       </div>
 
-      <!-- SERVICES -->
-      <nav class="ft-col" aria-label="Services">
-        <div class="ft-col-t">Services</div>
-        <ul class="ft-links">
-          {services.map(l => (
-            <li><a href={l.href}>{l.label}<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
-          ))}
-        </ul>
+      <nav class="sf-cell" aria-label="Services">
+        <p class="sf-k">Services</p>
+        <ul class="sf-links">{services.map((l) => <li><a href={l.href}><span>{l.label}</span><Fragment set:html={arrow} /></a></li>)}</ul>
       </nav>
 
-      <!-- NAVIGATE -->
-      <nav class="ft-col" aria-label="Navigate">
-        <div class="ft-col-t">Navigate</div>
-        <ul class="ft-links">
-          {navigate.map(l => (
-            <li><a href={l.href}>{l.label}<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a></li>
-          ))}
-        </ul>
+      <nav class="sf-cell" aria-label="Industries and company">
+        <p class="sf-k">Industries</p>
+        <ul class="sf-links">{industries.map((l) => <li><a href={l.href}><span>{l.label}</span><Fragment set:html={arrow} /></a></li>)}</ul>
+        <p class="sf-k sf-k--gap">Company</p>
+        <ul class="sf-links">{company.map((l) => <li><a href={l.href}><span>{l.label}</span><Fragment set:html={arrow} /></a></li>)}</ul>
       </nav>
 
-      <!-- CONNECT · real brand icons -->
-      <div class="ft-col">
-        <div class="ft-col-t">Connect</div>
+      <nav class="sf-cell" aria-label="Resources">
+        <p class="sf-k">Resources</p>
+        <ul class="sf-links">{resources.map((l) => <li><a href={l.href}><span>{l.label}</span><Fragment set:html={arrow} /></a></li>)}</ul>
+      </nav>
+    </div>
 
-        <div class="ft-socials">
-          <a href="https://www.linkedin.com/in/seoshivampro/" target="_blank" rel="noopener" class="ft-soc" data-cursor="LinkedIn ↗" aria-label="LinkedIn" style="--brand:#0A66C2">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-          </a>
-          <a href="https://www.instagram.com/seoshivam.pro/" target="_blank" rel="noopener" class="ft-soc" data-cursor="Instagram ↗" aria-label="Instagram" style="--brand:#E1306C">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-          </a>
-          <a href="https://www.threads.com/@seoshivam.pro" target="_blank" rel="noopener" class="ft-soc" data-cursor="Threads ↗" aria-label="Threads" style="--brand:#000000">
-            <svg width="15" height="15" viewBox="0 0 192 192" fill="currentColor" aria-hidden="true"><path d="M141.537 88.9883C140.71 88.5919 139.87 88.2104 139.019 87.8451C137.537 60.5382 122.616 44.905 97.5619 44.745C97.4484 44.7443 97.3355 44.7443 97.222 44.7443C82.2364 44.7443 69.7731 51.1409 62.102 62.7807L75.881 72.2328C81.6116 63.5383 90.6052 61.6848 97.2286 61.6848C97.3051 61.6848 97.3819 61.6848 97.4576 61.6855C105.707 61.7381 111.932 64.1366 115.961 68.814C118.893 72.2193 120.854 76.925 121.825 82.8638C114.511 81.6207 106.601 81.2385 98.145 81.7233C74.3247 83.0954 59.0111 96.9879 60.0396 116.292C60.5615 126.084 65.4397 134.508 73.775 140.011C80.8224 144.663 89.899 146.938 99.3323 146.423C111.79 145.74 121.563 140.987 128.381 132.296C133.559 125.696 136.834 117.143 138.28 106.366C144.217 109.949 148.617 114.664 151.047 120.332C155.179 129.967 155.42 145.8 142.501 158.708C131.182 170.016 117.576 174.908 97.0135 175.059C74.2042 174.89 56.9538 167.575 45.7381 153.317C35.2355 139.966 29.8077 120.682 29.6052 96C29.8077 71.3178 35.2355 52.0336 45.7381 38.6827C56.9538 24.4249 74.2039 17.11 97.0132 16.9405C119.988 17.1113 137.539 24.4614 149.184 38.788C154.894 45.8136 159.199 54.6488 162.037 64.9503L178.184 60.6422C174.744 47.9622 169.331 37.0357 161.965 27.974C147.036 9.60668 125.202 0.195148 97.0695 0H96.9569C68.8816 0.19447 47.2921 9.6418 32.7883 28.0793C19.8819 44.4864 13.2244 67.3157 13.0007 95.9325L13 96L13.0007 96.0675C13.2244 124.684 19.8819 147.514 32.7883 163.921C47.2921 182.358 68.8816 191.806 96.9569 192H97.0695C122.03 191.827 139.624 185.292 154.118 170.811C173.081 151.866 172.51 128.119 166.26 113.541C161.776 103.087 153.227 94.5962 141.537 88.9883ZM98.4405 129.507C88.0005 130.095 77.1544 125.409 76.6196 115.372C76.2232 107.93 81.9158 99.626 99.0812 98.6368C101.047 98.5234 102.976 98.468 104.871 98.468C111.106 98.468 116.939 99.0737 122.242 100.233C120.264 124.935 108.662 128.946 98.4405 129.507Z"/></svg>
-          </a>
-          <a href="https://substack.com/@seoshivampro" target="_blank" rel="noopener" class="ft-soc" data-cursor="Substack ↗" aria-label="Substack" style="--brand:#FF6719">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812zM22.539 0H1.46v2.836h21.08V0z"/></svg>
-          </a>
-          <a href="https://www.reddit.com/r/aiseovisibility/" target="_blank" rel="noopener" class="ft-soc" data-cursor="Reddit ↗" aria-label="Reddit" style="--brand:#FF4500">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0zm5.01 4.744c.688 0 1.25.561 1.25 1.249a1.25 1.25 0 0 1-2.499.056l-2.597-.547-.8 3.747c1.824.07 3.48.632 4.674 1.488.308-.309.73-.491 1.207-.491.968 0 1.754.786 1.754 1.754 0 .716-.435 1.333-1.01 1.614a3.111 3.111 0 0 1 .042.52c0 2.694-3.13 4.87-7.004 4.87-3.874 0-7.004-2.176-7.004-4.87 0-.183.015-.366.043-.534A1.748 1.748 0 0 1 4.028 12c0-.968.786-1.754 1.754-1.754.464 0 .898.196 1.207.49 1.207-.883 2.878-1.43 4.744-1.487l.885-4.182a.342.342 0 0 1 .14-.197.35.35 0 0 1 .238-.042l2.906.617a1.214 1.214 0 0 1 1.108-.701zM9.25 12C8.561 12 8 12.562 8 13.25c0 .687.561 1.248 1.25 1.248.687 0 1.248-.561 1.248-1.249 0-.688-.561-1.249-1.249-1.249zm5.5 0c-.687 0-1.248.561-1.248 1.25 0 .687.561 1.248 1.249 1.248.688 0 1.249-.561 1.249-1.249 0-.687-.562-1.249-1.25-1.249zm-5.466 3.99a.327.327 0 0 0-.231.094.33.33 0 0 0 0 .463c.842.842 2.484.913 2.961.913.477 0 2.105-.056 2.961-.913a.361.361 0 0 0 .029-.463.33.33 0 0 0-.464 0c-.547.533-1.684.73-2.512.73-.828 0-1.979-.196-2.512-.73a.326.326 0 0 0-.232-.095z"/></svg>
-          </a>
-          <a href="https://x.com/seoshivampro" target="_blank" rel="noopener" class="ft-soc" data-cursor="X ↗" aria-label="X (Twitter)" style="--brand:#000000">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-          </a>
-          <a href="/rss.xml" class="ft-soc" data-cursor="RSS feed" aria-label="RSS feed" style="--brand:#F26522">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20 5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.1V10.1Z"/></svg>
-          </a>
-        </div>
-
-        <div class="ft-col-t" style="margin-top:24px">Ask AI about me</div>
-        <div class="ft-ai-grid">
-          {askAi.map(a => (
-            <a href={a.href} target="_blank" rel="noopener" class={`ft-ai-btn ft-ai-btn--${a.label.toLowerCase()}`} data-cursor={`Ask ${a.label}`}>
-              <img src={a.icon} alt="" width="14" height="14" class="ft-ai-ico" loading="lazy">
-              {a.label}
+    <div class="sf-mid">
+      <div class="sf-cell sf-ask">
+        <p class="sf-k">Ask AI about me</p>
+        <div class="sf-ask-row">
+          {askAi.map((a) => (
+            <a href={a.href} target="_blank" rel="noopener" class="sf-ai">
+              <span class="sf-ai-logo"><img src={a.icon} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>
+              <span class="sf-ai-t">{a.label}</span>
+              <Fragment set:html={out} />
             </a>
           ))}
         </div>
       </div>
-
-    </div>
-
-    <!-- BOTTOM STRIP -->
-    <div class="ft-bottom">
-      <div class="ft-copy">&copy; {year} Shivam Attri &middot; <a href="https://seoshivam.pro" class="ft-bottom-link">seoshivam.pro</a> &middot; All rights reserved</div>
-      <div class="ft-tag-row">
-        <span class="ft-tag-pill"><span class="adot" style="width:5px;height:5px"></span>Helping brands get found where AI answers</span>
-        <button type="button" class="ft-totop" aria-label="Back to top" data-cursor="Back to top">
-          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-          Top
-        </button>
+      <div class="sf-cell sf-reach">
+        <p class="sf-k">Reach me directly</p>
+        <ul class="sf-direct">
+          <li><a href="mailto:hello@seoshivam.pro"><span class="sf-d-k">Email</span><span class="sf-d-v">hello@seoshivam.pro</span></a></li>
+          <li><a href="https://wa.me/919991853859?text=Hi%20Shivam%2C%20I%20want%20to%20discuss%20a%20project." target="_blank" rel="noopener"><span class="sf-d-k">WhatsApp</span><span class="sf-d-v">Message me</span></a></li>
+          <li><a href="tel:+919991853859"><span class="sf-d-k">Phone</span><span class="sf-d-v">+91 99918 53859</span></a></li>
+        </ul>
       </div>
     </div>
-  </div>
 
-  <!-- Oversized ghost wordmark, cropped by the panel's bottom edge -->
-  <div class="ft-ghost" aria-hidden="true">seoshivam</div>
+    <div class="sf-bot">
+      <p class="sf-copy">© {year} Shivam Attri · seoshivam.pro</p>
+      <ul class="sf-soc">
+        {socials.map((s) => (
+          <li><a href={s.href} target={s.href.startsWith('http') ? '_blank' : undefined} rel={s.href.startsWith('http') ? 'noopener' : undefined} aria-label={s.label}>
+            <svg viewBox={s.vb} aria-hidden="true"><path d={s.d} /></svg>
+          </a></li>
+        ))}
+      </ul>
+      <button type="button" class="sf-top-btn" aria-label="Back to top">
+        <svg class="sf-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" class="sf-ring-bg" /><circle cx="24" cy="24" r="22" class="sf-ring-fg" pathLength="1" /></svg>
+        <svg class="sf-up" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" /></svg>
+      </button>
+    </div>
+  </div>
 </footer>
 
 <style is:global>
-/* Inset panel, not a full-bleed page terminus: the page background breathes
-   down the left, right and bottom so the footer reads as a deliberate object.
-   overflow:hidden + the radius is what crops the oversized wordmark. */
-.site-footer{
-  position:relative;
-  background:var(--s1);
-  margin:0 16px 16px;
-  border-radius:28px;
-  border:1px solid var(--bds);
-  /* bottom padding reserves the band the wordmark sits in */
-  padding:96px 0 132px;
-  overflow:hidden;
-  isolation:isolate;
-}
-.site-footer > .container{position:relative;z-index:1}
-@media(max-width:768px){
-  .site-footer{margin:0 8px 8px;border-radius:20px;padding-bottom:96px}
-}
+.sf{--sf-line:rgba(245,242,236,.09);--sf-line2:rgba(245,242,236,.16);--sf-panel:#0D0D0E;--sf-cell:#0D0D0E;--sf-hover:rgba(245,242,236,.04);--sf-ease:cubic-bezier(.16,1,.3,1);
+  padding:0 12px 12px;font-family:var(--fd)}
+html.light .sf{--sf-line:rgba(26,23,20,.11);--sf-line2:rgba(26,23,20,.2);--sf-panel:#FFFFFF;--sf-cell:#FFFFFF;--sf-hover:rgba(26,23,20,.035)}
+.sf-panel{max-width:1416px;margin:0 auto;border-radius:26px;border:1px solid var(--sf-line);background:var(--sf-line);overflow:hidden;display:grid;gap:1px;
+  box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+html.light .sf-panel{box-shadow:0 1px 0 #fff inset,0 30px 60px -50px rgba(26,23,20,.35)}
+.sf-cell{background:var(--sf-cell);padding:clamp(24px,2.6vw,38px)}
+.sf-top{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:1px}
+.sf-mid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1px}
 
-/* ─── Lamp at the leading edge ───
-   Port of the conic-gradient lamp: two 480x224 cones meeting at the top centre,
-   a 2px tube across them, and two blurred blooms behind it. Geometry is the
-   reference's own (h-56=224, w-[30rem]=480, 70deg/290deg at center top,
-   w-40/h-40=160 mask fades, blur-3xl=64, blur-2xl=40).
-   The reference's overlay divs that paint the page colour over the cone edges
-   are translated into real masks here (same result, one element instead of two).
-   The React/motion in the original is ONLY an entrance animation, which we
-   deliberately do not want: nothing below animates. */
-.ft-lamp{
-  position:absolute;top:0;left:0;right:0;height:300px;
-  pointer-events:none;z-index:0;
-  overflow:hidden;          /* clips above the tube, so light emerges from the edge */
-  isolation:isolate;
-}
-.ft-lamp-cone{
-  position:absolute;top:0;
-  width:480px;height:224px;
-  -webkit-mask-composite:source-in;
-  mask-composite:intersect;
-}
-.ft-lamp-cone--l{
-  right:50%;
-  background:conic-gradient(from 70deg at center top,rgba(79,142,247,.55),transparent,transparent);
-  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 71%),linear-gradient(to right,transparent 0%,#000 33%);
-  mask-image:linear-gradient(to top,transparent 0%,#000 71%),linear-gradient(to right,transparent 0%,#000 33%);
-}
-.ft-lamp-cone--r{
-  left:50%;
-  background:conic-gradient(from 290deg at center top,transparent,transparent,rgba(79,142,247,.55));
-  -webkit-mask-image:linear-gradient(to top,transparent 0%,#000 71%),linear-gradient(to left,transparent 0%,#000 33%);
-  mask-image:linear-gradient(to top,transparent 0%,#000 71%),linear-gradient(to left,transparent 0%,#000 33%);
-}
-/* Wide bloom, centred on the tube (top:-72 = half its height). */
-.ft-lamp-bloom{
-  position:absolute;left:50%;top:-72px;
-  width:448px;height:144px;border-radius:50%;
-  transform:translateX(-50%);
-  background:rgba(79,142,247,.5);
-  filter:blur(64px);
-}
-/* Tighter, brighter core sitting just under the tube. */
-.ft-lamp-core{
-  position:absolute;left:50%;top:-56px;
-  width:256px;height:144px;border-radius:50%;
-  transform:translateX(-50%);
-  background:rgba(123,174,255,.55);
-  filter:blur(40px);
-}
-/* The tube itself. */
-.ft-lamp-line{
-  position:absolute;left:50%;top:0;
-  width:480px;height:2px;
-  transform:translateX(-50%);
-  background:linear-gradient(90deg,transparent 0%,#7BAEFF 22%,#A8C8FF 50%,#7BAEFF 78%,transparent 100%);
-}
-html.light .ft-lamp-cone--l{background:conic-gradient(from 70deg at center top,rgba(218,119,86,.5),transparent,transparent)}
-html.light .ft-lamp-cone--r{background:conic-gradient(from 290deg at center top,transparent,transparent,rgba(218,119,86,.5))}
-html.light .ft-lamp-bloom{background:rgba(218,119,86,.42)}
-html.light .ft-lamp-core{background:rgba(235,169,140,.5)}
-html.light .ft-lamp-line{background:linear-gradient(90deg,transparent 0%,#DA7756 22%,#EBA98C 50%,#DA7756 78%,transparent 100%)}
-@media(max-width:768px){
-  .ft-lamp{height:190px}
-  .ft-lamp-cone{width:300px;height:150px}
-  .ft-lamp-bloom{width:280px;height:100px;top:-50px}
-  .ft-lamp-core{width:170px;height:100px;top:-40px}
-  .ft-lamp-line{width:300px}
-}
+/* Brand */
+.sf-logo{display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;font:700 30px/1 var(--fd);letter-spacing:-.05em;color:var(--w);font-synthesis-style:none}
+.sf-logo span{color:var(--ac)}
+.sf-bio{margin:16px 0 0;max-width:30em;font:400 14.5px/1.65 var(--fd);color:var(--wd)}
+.sf-where{margin-top:22px;display:flex;flex-direction:column;gap:8px}
+.sf-live{display:inline-flex;align-items:center;gap:9px;font:500 13.5px var(--fd);color:var(--w)}
+.sf-clock{font:400 13px var(--fd);color:var(--wm)}
+.sf-clock time{color:var(--wd);font-variant-numeric:tabular-nums}
 
-/* ─── Atmosphere at the bottom edge ───
-   Vertical rise: brightest at the panel's bottom, fading out upward. Static
-   paint, no animation. Declared BEFORE .ft-ghost in the DOM at the same
-   z-index, so the wordmark paints on top of the light rather than under it. */
-.ft-glow-b{
-  position:absolute;left:0;right:0;bottom:0;
-  height:380px;
-  pointer-events:none;z-index:0;
-  /* Brand bloom rising from the bottom-centre, layered soft to hard like the
-     AEO hero (.ah-mesh). Every stop derives from --ac via color-mix, so dark is
-     brand-blue and light is terracotta from ONE definition. No raw rgba, and no
-     separate html.light block: the token flips the whole thing automatically. */
-  background:
-    radial-gradient(ellipse 46% 96% at 50% 100%,color-mix(in srgb,var(--ac) 50%,transparent) 0%,transparent 66%),
-    radial-gradient(ellipse 74% 100% at 50% 106%,color-mix(in srgb,var(--ac) 28%,transparent) 0%,transparent 72%),
-    radial-gradient(ellipse 122% 100% at 50% 116%,color-mix(in srgb,var(--ac) 14%,transparent) 0%,transparent 80%);
-}
-html.light .ft-glow-b{
-  /* Light needs a touch less punch so the cream panel does not blow out. */
-  background:
-    radial-gradient(ellipse 46% 96% at 50% 100%,color-mix(in srgb,var(--ac) 34%,transparent) 0%,transparent 66%),
-    radial-gradient(ellipse 74% 100% at 50% 106%,color-mix(in srgb,var(--ac) 19%,transparent) 0%,transparent 72%),
-    radial-gradient(ellipse 122% 100% at 50% 116%,color-mix(in srgb,var(--ac) 9%,transparent) 0%,transparent 80%);
-}
+/* Columns */
+.sf-k{margin:0 0 14px;font:500 12.5px var(--fd);letter-spacing:.005em;color:var(--wm)}
+.sf-k--gap{margin-top:26px}
+.sf-links{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.sf-links a{display:inline-flex;align-items:center;gap:8px;padding:5px 0;text-decoration:none;font:500 15px/1.3 var(--fd);letter-spacing:-.015em;color:var(--wd);transition:color .2s}
+.sf-links a span{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s var(--sf-ease)}
+.sf-links a:hover{color:var(--w)}
+.sf-links a:hover span{background-size:100% 1px}
+.sf-arr{width:12px;height:12px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sf-links .sf-arr{opacity:0;translate:-5px 0;color:var(--ac);transition:opacity .2s,translate .4s var(--sf-ease)}
+.sf-links a:hover .sf-arr,.sf-links a:focus-visible .sf-arr{opacity:1;translate:0 0}
+.sf a:focus-visible,.sf button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
 
-/* ─── Oversized wordmark ───
-   Sits in the reserved bottom band and is cropped by the panel's rounded
-   bottom edge. Sized so all 9 letters fit inside the panel (a 9-letter word
-   at 19vw ran 2008px wide on a 1280 screen and lost both ends).
-   It is a DARK silhouette, not a light ghost: it sits in the brightest part of
-   the atmosphere, so a white word would wash out. Dark reads against the light
-   in both themes. */
-.ft-ghost{
-  position:absolute;left:50%;bottom:-0.14em;
-  transform:translateX(-50%);
-  font-family:var(--fu);font-weight:800;
-  font-size:clamp(52px,11.5vw,210px);
-  line-height:.8;letter-spacing:-.045em;
-  color:rgba(5,9,22,.5);
-  white-space:nowrap;pointer-events:none;user-select:none;
-  z-index:0;
-}
-html.light .ft-ghost{color:rgba(20,16,12,.16)}
+/* Ask AI */
+.sf-ask-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sf-ai{position:relative;display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;border:1px solid var(--sf-line);background:var(--sf-hover);text-decoration:none;
+  transition:border-color .25s,translate .45s var(--sf-ease),background-color .25s}
+.sf-ai:hover{border-color:var(--sf-line2);translate:0 -3px;background:color-mix(in srgb,var(--ac) 7%,transparent)}
+.sf-ai-logo{width:36px;height:36px;flex-shrink:0;display:grid;place-items:center;border-radius:11px;background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 6px 14px -8px rgba(0,0,0,.6);transition:rotate .5s var(--sf-spring,cubic-bezier(.34,1.56,.64,1))}
+html.light .sf-ai-logo{box-shadow:0 0 0 1px rgba(26,23,20,.08),0 6px 14px -8px rgba(26,23,20,.3)}
+.sf-ai:hover .sf-ai-logo{rotate:-8deg}
+.sf-ai-logo img{width:22px;height:22px;display:block}
+.sf-ai-t{font:600 14.5px var(--fd);letter-spacing:-.02em;color:var(--w)}
+.sf-ai .sf-arr{margin-left:auto;color:var(--wm);transition:color .2s,translate .4s var(--sf-ease)}
+.sf-ai:hover .sf-arr{color:var(--ac);translate:2px -2px}
 
+/* Direct contact */
+.sf-direct{list-style:none;margin:0;padding:0;display:grid}
+.sf-direct li+li{border-top:1px solid var(--sf-line)}
+.sf-direct a{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;text-decoration:none}
+.sf-d-k{font:500 13px var(--fd);color:var(--wm)}
+.sf-d-v{font:600 15px var(--fd);letter-spacing:-.015em;color:var(--wd);transition:color .2s}
+.sf-direct a:hover .sf-d-v{color:var(--ac)}
 
-/* ─── Grid ─── */
-.ft-grid{
-  display:grid;
-  grid-template-columns:1.6fr 1fr 1fr 1.3fr;
-  gap:48px;
-  margin-bottom:56px;
-}
+/* Bottom bar */
+.sf-bot{background:var(--sf-cell);display:flex;align-items:center;justify-content:space-between;gap:18px;padding:16px clamp(18px,2.6vw,38px) 16px clamp(24px,2.6vw,38px)}
+.sf-copy{margin:0;font:400 13px var(--fd);color:var(--wm)}
+.sf-soc{list-style:none;margin:0 0 0 auto;padding:0;display:flex;gap:4px}
+.sf-soc a{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;color:var(--wd);transition:color .2s,background-color .2s,translate .4s var(--sf-ease)}
+.sf-soc a:hover{color:var(--w);background:var(--sf-hover);translate:0 -2px}
+.sf-soc svg{width:16px;height:16px;fill:currentColor}
+.sf-top-btn{all:unset;box-sizing:border-box;cursor:pointer;position:relative;width:48px;height:48px;flex-shrink:0;display:grid;place-items:center;color:var(--w);border-radius:50%;transition:translate .4s var(--sf-ease)}
+.sf-top-btn:hover{translate:0 -3px}
+.sf-ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg}
+.sf-ring circle{fill:none;stroke-width:1.6}
+.sf-ring-bg{stroke:var(--sf-line2)}
+.sf-ring-fg{stroke:var(--ac);stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0));stroke-linecap:round}
+.sf-up{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:translate .4s var(--sf-ease)}
+.sf-top-btn:hover .sf-up{translate:0 -2px}
 
-/* ─── Wordmark (matches blog cover treatment) ─── */
-.ft-wordmark{
-  display:inline-flex;align-items:baseline;
-  text-decoration:none;
-  font-family:var(--fu);font-size:30px;font-weight:800;letter-spacing:-.022em;
-  margin-bottom:18px;
-  position:relative;
+@media (max-width:1100px){
+  .sf-top{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sf-brand{grid-column:1/-1}
+  .sf-mid{grid-template-columns:minmax(0,1fr)}
 }
-.ft-wm-1{color:var(--w);transition:color .35s}
-.ft-wm-2{
-  font-family:var(--fd);font-weight:700;font-size:36px;
-  background:linear-gradient(110deg,#4F8EF7 0%,#7BAEFF 50%,#1A3A8F 100%);
-  background-size:300% 100%;
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-  margin:0 1px;font-synthesis-style:none}
-.ft-wm-3{color:var(--wd);font-size:18px;font-weight:600;transition:color .35s}
-.ft-wordmark:hover .ft-wm-1{color:var(--ac)}
-.ft-wordmark:hover .ft-wm-3{color:var(--w)}
-
-.ft-bio{font-family:var(--fu);font-size:13.5px;color:var(--wd);line-height:1.7;max-width:340px;margin:0 0 18px}
-.ft-loc{
-  font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-  color:var(--w);display:inline-flex;align-items:center;gap:8px;
-  padding:6px 12px;border-radius:999px;
-  border:1px solid var(--bd);background:var(--s2);
+@media (max-width:720px){
+  .sf{padding:0 8px 8px}
+  .sf-panel{border-radius:20px}
+  .sf-cell{padding:24px 20px}
+  .sf-top{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .sf-top>nav:last-child{grid-column:1/-1}
+  .sf-top>nav:last-child .sf-links{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:20px}
+  .sf-links a{font-size:14.5px}
+  .sf-ask-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sf-ai{padding:10px;gap:9px}
+  .sf-ai-logo{width:32px;height:32px;border-radius:10px}
+  .sf-bot{flex-wrap:wrap;padding:14px 16px 16px 20px}
+  .sf-copy{order:3;width:100%}
+  .sf-soc{margin:0 0 0 -8px;gap:0}
+  .sf-soc a{width:34px;height:34px}
+  .sf-top-btn{margin-left:auto}
 }
-.ft-coords{
-  font-family:var(--fm);font-size:9.5px;letter-spacing:.2em;color:var(--wd);
-  margin-top:10px;
-}
-
-/* ─── Columns ─── */
-.ft-col-t{
-  font-family:var(--fm);font-size:9px;font-weight:600;
-  letter-spacing:.22em;text-transform:uppercase;
-  color:var(--ac);
-  margin-bottom:18px;
-  display:inline-flex;align-items:center;
-}
-.ft-col-t::before{
-  content:'';display:inline-block;width:18px;height:1px;
-  background:var(--ac);margin-right:8px;
-}
-.ft-links{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:0}
-.ft-links li{margin:0}
-.ft-links a{
-  display:flex;align-items:center;justify-content:space-between;
-  font-family:var(--fu);font-size:14px;font-weight:500;
-  color:var(--wd);
-  padding:7px 0;
-  border-bottom:1px dashed transparent;
-  transition:color .25s, border-color .25s, padding-left .35s cubic-bezier(.16,1,.3,1);
-  text-decoration:none;
-}
-.ft-links a svg{
-  opacity:0;transform:translateX(-6px);
-  color:var(--ac);
-  transition:opacity .25s, transform .35s cubic-bezier(.16,1,.3,1);
-}
-.ft-links a:hover{color:var(--w);padding-left:6px;border-bottom-color:rgba(79,142,247,.18)}
-.ft-links a:hover svg{opacity:1;transform:translateX(0)}
-
-/* ─── Socials with brand-color hover ─── */
-.ft-socials{
-  display:flex;
-  flex-wrap:nowrap;
-  align-items:center;
-  gap:8px;
-  margin-bottom:6px;
-  max-width:100%;
-  overflow-x:auto;
-  scrollbar-width:none;
-  -webkit-overflow-scrolling:touch;
-}
-.ft-socials::-webkit-scrollbar{display:none}
-.ft-soc{
-  position:relative;
-  flex:0 0 38px;
-  width:38px;height:38px;border-radius:10px;
-  background:var(--s2);
-  border:1px solid var(--bd);
-  display:flex;align-items:center;justify-content:center;
-  color:var(--wd);
-  transition:color .25s, border-color .25s, background .25s, transform .35s cubic-bezier(.16,1,.3,1);
-  text-decoration:none;
-  overflow:hidden;
-  isolation:isolate;
-}
-.ft-soc::before{
-  content:'';position:absolute;inset:0;
-  background:var(--brand);
-  opacity:0;
-  transition:opacity .35s cubic-bezier(.16,1,.3,1);
-  z-index:0;
-  border-radius:inherit;
-}
-.ft-soc:hover{color:#fff;border-color:transparent;transform:translateY(-3px)}
-.ft-soc:hover::before{opacity:1}
-.ft-soc svg,
-.ft-soc img{
-  position:relative;z-index:1;
-  transition:color .3s ease, fill .3s ease, stroke .3s ease, opacity .3s ease;
-}
-.ft-soc:hover svg,
-.ft-soc:hover img{color:#fff;opacity:1}
-
-/* ─── Ask AI grid ─── */
-.ft-ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-width:300px}
-.ft-ai-btn{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--fm);font-size:10px;font-weight:600;
-  letter-spacing:.12em;text-transform:uppercase;
-  padding:8px 12px;border-radius:8px;
-  background:var(--s2);
-  border:1px solid var(--bd);
-  color:var(--w);
-  text-decoration:none;
-  transition:color .25s, border-color .25s, background .25s, transform .25s;
-}
-.ft-ai-ico{
-  width:14px;height:14px;flex-shrink:0;display:block;
-  /* Lock the canvas; brand colors render as authored in each SVG. */
-}
-.ft-ai-btn:hover{
-  border-color:rgba(79,142,247,.45);
-  background:var(--agl);
-  transform:translateY(-1px);
-}
-/* Light mode: invert single-color dark SVGs (Claude is OK; ChatGPT
-   has its own green; Gemini multicolor; Perplexity navy renders
-   on dark bg only · light-mode tweak below). */
-html.light .ft-ai-btn--perplexity .ft-ai-ico{filter:none}
-
-/* ─── Bottom strip ─── */
-.ft-bottom{
-  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px;
-  padding:28px 0;
-  border-top:1px solid var(--bd);
-}
-.ft-copy{font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--wd)}
-.ft-bottom-link{color:var(--wd);text-decoration:underline;text-underline-offset:2px;transition:color .2s}
-.ft-bottom-link:hover{color:var(--ac)}
-.ft-tag-row{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
-.ft-tag-pill{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--fm);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
-  color:var(--w);
-  padding:6px 12px;border-radius:999px;
-  border:1px solid var(--bd);background:var(--s2);
-}
-.ft-totop{
-  display:inline-flex;align-items:center;gap:6px;
-  font-family:var(--fm);font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-  color:var(--wd);
-  background:transparent;
-  border:1px solid var(--bd);
-  border-radius:999px;
-  padding:6px 12px;
-  cursor:pointer;
-  transition:color .25s, border-color .25s, background .25s, transform .35s cubic-bezier(.16,1,.3,1);
-}
-.ft-totop:hover{color:var(--ac);border-color:rgba(79,142,247,.45);background:var(--agl);transform:translateY(-2px)}
-.ft-totop:hover svg{transform:translateY(-2px)}
-.ft-totop svg{transition:transform .35s cubic-bezier(.16,1,.3,1)}
-
-/* ─── Marquee ─── */
-/* ─── Light mode ─── */
-html.light .ft-soc{background:var(--s2)}
-html.light .ft-soc:hover{color:#fff}
-
-/* ─── Responsive ─── */
-@media(max-width:960px){
-  .ft-grid{grid-template-columns:1fr 1fr;gap:36px}
-  .ft-brand{grid-column:1 / -1}
-}
-/* ─── Contact links in brand column ─── */
-.ft-contact-links{
-  display:flex;flex-direction:column;gap:8px;
-  margin-top:16px;
-}
-.ft-contact-link{
-  display:inline-flex;align-items:center;gap:8px;
-  font-family:var(--fm);font-size:10px;font-weight:500;
-  letter-spacing:.1em;
-  color:var(--wd);
-  text-decoration:none;
-  transition:color .25s;
-}
-.ft-contact-link svg{flex-shrink:0;opacity:.6;transition:opacity .25s}
-.ft-contact-link:hover{color:var(--ac)}
-.ft-contact-link:hover svg{opacity:1}
-.ft-contact-link--wa:hover{color:#25D366}
-.ft-contact-link--wa:hover svg{color:#25D366}
-
-@media(max-width:640px){
-  .site-footer{padding-top:68px}
-  .ft-glow{height:220px}
-  .ft-glow::before,.ft-glow::after{height:180px}
-  .ft-grid{grid-template-columns:1fr;gap:32px}
-  .ft-bottom{flex-direction:column;gap:14px;align-items:flex-start;text-align:left}
-  .ft-tag-row{width:100%;justify-content:space-between}
-  .ft-ai-grid{grid-template-columns:1fr 1fr}
+@media (prefers-reduced-motion:reduce){
+  .sf *{transition:none!important}
 }
 </style>
 
 <script>
-// ─── Back to top with smooth scroll (uses Lenis if available) ───
-(function(){
-  const btn = document.querySelector<HTMLButtonElement>('.ft-totop');
-  if(!btn) return;
-  btn.addEventListener('click', () => {
-    // @ts-ignore · Lenis instance is on window if present
-    const lenis = (window as any).__lenis;
-    if(lenis && typeof lenis.scrollTo === 'function'){
-      lenis.scrollTo(0, { duration: 1.4 });
-    } else {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+(function () {
+  const root = document.querySelector<HTMLElement>('.sf');
+  if (!root) return;
+
+  // Live local time in Gurugram, so international clients see the time zone
+  const clock = document.getElementById('sfClock');
+  const fmt = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'Asia/Kolkata' });
+  const paint = () => {
+    if (!clock) return;
+    const now = new Date();
+    clock.textContent = fmt.format(now);
+    clock.setAttribute('datetime', now.toISOString());
+  };
+  paint();
+  let clockT = 0;
+
+  // Back to top: ring fills with page progress while the footer is on screen
+  const btn = root.querySelector<HTMLButtonElement>('.sf-top-btn');
+  let visible = false, queued = false;
+  const update = () => {
+    queued = false;
+    if (!btn) return;
+    const s = document.documentElement;
+    const max = s.scrollHeight - s.clientHeight;
+    btn.style.setProperty('--p', String(max > 0 ? Math.min(1, s.scrollTop / max) : 0));
+  };
+  const onScroll = () => { if (visible && !queued) { queued = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  new IntersectionObserver(([e]) => {
+    visible = e.isIntersecting;
+    if (visible) { update(); paint(); clockT = window.setInterval(paint, 30000); }
+    else window.clearInterval(clockT);
+  }).observe(root);
+
+  btn?.addEventListener('click', () => {
+    const lenis = (window as unknown as { __lenis?: { scrollTo(t: number, o?: object): void } }).__lenis;
+    if (lenis) lenis.scrollTo(0, { duration: 1.4 });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 })();
 </script>
