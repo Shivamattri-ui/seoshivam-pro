@@ -1,7 +1,7 @@
 ---
 title: "How to Hire an AI SEO Expert in 2026 (Without Wasting Budget)"
-seoTitle: "How to Hire an AI SEO Expert in 2026 (Without Wasting Budget)"
-description: "Hiring an AI SEO expert in 2026? See what they really do, what to ask, real costs, and the red flags to avoid, then book your free AI visibility audit today."
+seoTitle: "Where to Hire an AI SEO Expert in 2026 (and What It Costs)"
+description: "Every agency sells AI SEO now. Few can show where they get cited. Where to hire an AI SEO expert in 2026, what each option costs, and the red flags that burn budget."
 pubDate: 2026-08-09
 category: "aeo"
 readTime: "10 min"

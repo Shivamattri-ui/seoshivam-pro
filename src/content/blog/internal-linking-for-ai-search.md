@@ -1,7 +1,7 @@
 ---
 title: "Internal Linking for AI Search: The Growth Lever You Already Own"
-seoTitle: "Internal Linking for AI Search: Get Crawled, Indexed, Cited"
-description: "You buy links and publish more posts while your own pages sit unlinked. Internal linking is how you get crawled, indexed, and cited by AI, and most brands skip it."
+seoTitle: "AI Internal Linking: My Rules and the Free Claude Skill"
+description: "Your best pages sit unlinked while you buy backlinks. AI internal linking fixes that: the rules I follow, how crawl budget works, and a free Claude skill to map it."
 pubDate: 2026-08-15
 category: "ai-search"
 readTime: "8 min"
