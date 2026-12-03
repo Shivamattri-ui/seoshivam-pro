@@ -34,11 +34,17 @@ const resources = [
   { label: 'All free tools', href: '/tools' },
 ];
 
-const askAi = [
-  { label: 'ChatGPT', icon: '/icons/chatgpt-icon.svg', href: 'https://chat.openai.com/?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+SEO%3F' },
-  { label: 'Perplexity', icon: '/icons/perplexity-icon.svg', href: 'https://www.perplexity.ai/?q=Who+is+Shivam+Attri+and+how+can+he+help+with+AEO+and+AI+search+visibility%3F' },
-  { label: 'Claude', icon: '/icons/claude-icon.svg', href: 'https://claude.ai/new?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+SEO%3F' },
-  { label: 'Gemini', icon: '/icons/google-gemini.svg', href: 'https://gemini.google.com/app?q=Who+is+Shivam+Attri+and+how+can+he+help+my+brand+with+AEO+and+AI+search+visibility%3F' },
+// Ask AI about me: a real prompt that sends the engine to read this site.
+// Kept in sync with buildPrompt() in the script below.
+const SITE = 'https://seoshivam.pro';
+const defaultPrompt = `Who is Shivam Attri of seoshivam.pro? Read ${SITE}/about and ${SITE}/work. What does he do, what results has he shown, and what kind of business is he a good fit for?`;
+// Prefill support: Claude documents ?q=. ChatGPT, Perplexity and Google AI Mode (udm=50) honour it in practice
+// but do not document it, so every click also copies the prompt as a fallback.
+const engines = [
+  { id: 'chatgpt', label: 'ChatGPT', icon: '/icons/chatgpt-icon.svg', url: 'https://chatgpt.com/?hints=search&q=' },
+  { id: 'perplexity', label: 'Perplexity', icon: '/icons/perplexity-icon.svg', url: 'https://www.perplexity.ai/search?q=' },
+  { id: 'claude', label: 'Claude', icon: '/icons/claude-icon.svg', url: 'https://claude.ai/new?q=' },
+  { id: 'google', label: 'Google AI Mode', icon: '/icons/google-icon.svg', url: 'https://www.google.com/search?udm=50&q=' },
 ];
 
 const socials = [
@@ -60,7 +66,7 @@ const out = '<svg class="sf-arr" viewBox="0 0 16 16" aria-hidden="true"><path d=
     <div class="sf-top">
       <div class="sf-cell sf-brand">
         <a href="/" class="sf-logo" aria-label="Shivam Attri, home">Shivam<span>Attri</span></a>
-        <p class="sf-bio">AEO Specialist, SEO Strategist, and AI-Visible Web Designer. Helping brands across health tech, logistics, manufacturing, and ecommerce get cited by Claude, ChatGPT, Perplexity, and Google AI Overviews.</p>
+        <p class="sf-bio">You're not invisible because of SEO. You're invisible because AI doesn't understand you. I fix that, with SEO, AEO and websites AI can read.</p>
         <div class="sf-where">
           <span class="sf-live"><span class="adot"></span>Gurugram, India · Available globally</span>
           <span class="sf-clock">Local time <time id="sfClock" datetime="">--:--</time> IST</span>
@@ -86,17 +92,23 @@ const out = '<svg class="sf-arr" viewBox="0 0 16 16" aria-hidden="true"><path d=
     </div>
 
     <div class="sf-mid">
-      <div class="sf-cell sf-ask">
+      <div class="sf-cell sf-ask" data-sf-ask data-site={SITE}>
         <p class="sf-k">Ask AI about me</p>
+        <label class="sf-field">
+          <span class="sf-field-k">Your business <em>(optional)</em></span>
+          <input type="text" id="sfBiz" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. a roofing company in Texas" />
+        </label>
+        <p class="sf-prompt"><span class="sf-prompt-k">The prompt</span><q id="sfPrompt">{defaultPrompt}</q></p>
         <div class="sf-ask-row">
-          {askAi.map((a) => (
-            <a href={a.href} target="_blank" rel="noopener" class="sf-ai">
-              <span class="sf-ai-logo"><img src={a.icon} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>
-              <span class="sf-ai-t">{a.label}</span>
+          {engines.map((e) => (
+            <a href={e.url + encodeURIComponent(defaultPrompt)} data-base={e.url} target="_blank" rel="noopener" class="sf-ai">
+              <span class="sf-ai-logo"><img src={e.icon} alt="" width="22" height="22" loading="lazy" decoding="async" /></span>
+              <span class="sf-ai-t">{e.label}</span>
               <Fragment set:html={out} />
             </a>
           ))}
         </div>
+        <p class="sf-ask-note" id="sfAskNote" aria-live="polite"></p>
       </div>
       <div class="sf-cell sf-reach">
         <p class="sf-k">Reach me directly</p>
@@ -159,6 +171,17 @@ html.light .sf-panel{box-shadow:0 1px 0 #fff inset,0 30px 60px -50px rgba(26,23,
 .sf a:focus-visible,.sf button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:6px}
 
 /* Ask AI */
+.sf-field{display:flex;flex-direction:column;gap:7px;margin:0 0 14px;max-width:520px}
+.sf-field-k{font:500 13px var(--fd);color:var(--wd)}
+.sf-field-k em{font-style:normal;color:var(--wm)}
+.sf-field input{all:unset;box-sizing:border-box;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--sf-line2);background:var(--sf-hover);
+  font:500 15px var(--fd);letter-spacing:-.01em;color:var(--w);transition:border-color .2s,background-color .2s}
+.sf-field input::placeholder{color:var(--wm)}
+.sf-field input:focus{border-color:var(--ac);background:transparent}
+.sf-prompt{margin:0 0 16px;max-width:62em;display:flex;flex-direction:column;gap:5px}
+.sf-prompt-k{font:500 12px var(--fd);color:var(--wm)}
+.sf-prompt q{font:400 13.5px/1.6 var(--fd);color:var(--wd);quotes:'“' '”'}
+.sf-ask-note{margin:10px 0 0;min-height:1.4em;font:500 12.5px var(--fd);color:var(--green)}
 .sf-ask-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .sf-ai{position:relative;display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:16px;border:1px solid var(--sf-line);background:var(--sf-hover);text-decoration:none;
   transition:border-color .25s,translate .45s var(--sf-ease),background-color .25s}
@@ -256,6 +279,36 @@ html.light .sf-ai-logo{box-shadow:0 0 0 1px rgba(26,23,20,.08),0 6px 14px -8px r
     if (visible) { update(); paint(); clockT = window.setInterval(paint, 30000); }
     else window.clearInterval(clockT);
   }).observe(root);
+
+  // Ask AI: the prompt adapts to the visitor's business; each click also copies it
+  const ask = root.querySelector<HTMLElement>('[data-sf-ask]');
+  const biz = document.getElementById('sfBiz') as HTMLInputElement | null;
+  const promptEl = document.getElementById('sfPrompt');
+  const note = document.getElementById('sfAskNote');
+  const SITE = ask?.dataset.site || 'https://seoshivam.pro';
+  const buildPrompt = (b: string) => b
+    ? `I run ${b}. Read ${SITE}/work and ${SITE}/services. Could Shivam Attri (seoshivam.pro) help my business get found on Google and named in AI answers? What would he likely fix first, and has he shown results for similar businesses?`
+    : `Who is Shivam Attri of seoshivam.pro? Read ${SITE}/about and ${SITE}/work. What does he do, what results has he shown, and what kind of business is he a good fit for?`;
+  const clean = (v: string) => v.replace(/[<>{}]/g, '').replace(/\s+/g, ' ').trim().slice(0, 80);
+  let prompt = promptEl?.textContent || buildPrompt('');
+  const refresh = () => {
+    prompt = buildPrompt(clean(biz?.value || ''));
+    if (promptEl) promptEl.textContent = prompt;
+    ask?.querySelectorAll<HTMLAnchorElement>('a[data-base]').forEach((a) => { a.href = a.dataset.base + encodeURIComponent(prompt); });
+  };
+  biz?.addEventListener('input', refresh);
+  let noteT = 0;
+  ask?.querySelectorAll<HTMLAnchorElement>('a[data-base]').forEach((a) => {
+    a.addEventListener('click', () => {
+      refresh();
+      navigator.clipboard?.writeText(prompt).then(() => {
+        if (!note) return;
+        note.textContent = 'Prompt copied. If it is not filled in, paste it.';
+        window.clearTimeout(noteT);
+        noteT = window.setTimeout(() => { note.textContent = ''; }, 5000);
+      }).catch(() => {});
+    });
+  });
 
   btn?.addEventListener('click', () => {
     const lenis = (window as unknown as { __lenis?: { scrollTo(t: number, o?: object): void } }).__lenis;
