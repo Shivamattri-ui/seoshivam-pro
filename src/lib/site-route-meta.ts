@@ -32,7 +32,7 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
   '/about': {
     title: 'Shivam Attri · International AEO Expert and AI SEO Specialist | seoshivampro',
     description:
-      'International AEO specialist based in India. 7+ years, 30+ brands, US · UK · EU · AU · IN. 16x click growth in 30 days. 60+ AI citations tracked. Entity schema, answer-first content, 6-engine citation growth.',
+      'International AEO specialist based in India. 7+ years, 30+ brands, US · UK · EU · AU · IN. 5 to 130 organic leads a month for a US freight carrier. 60+ AI citations tracked. Entity schema, answer-first content, 6-engine citation growth.',
   },
 
   // ─── Contact ─────────────────────────────────────────────────────────────────

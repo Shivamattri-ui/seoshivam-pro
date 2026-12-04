@@ -56,8 +56,8 @@ const cases: Case[] = [
     sheet: { when: 'April to November 2026', impact: [['5 → 130', 'Organic form leads a month'], ['13.5 → 9.8', 'Average Google position'], ['17 → 665', 'Clicks from Google AI features, last 6 months vs the 6 before'], ['1.3K → 42.1K', 'Microsoft Copilot citations']], changed: ['End-to-end SEO, AEO and GEO', 'A rebuild into an AI-visible website'], shots: [S.nvoccPerf, S.nvoccCopilot, S.nvoccAi], link: { href: '/services/website-redesign', text: 'How the website rebuild works' } } },
   { id: 'saas-australia', icon: 'app', label: 'SaaS platform', market: 'Australia', big: '9x', unit: 'organic clicks', sub: '240 to 2,200 a month in 6 months. Google’s AI answers now send it thousands of clicks.', svc: ['seo', 'ai', 'site'], thumb: S.auAi,
     sheet: { when: 'A 6-month engagement, AI data for the last 6 months', impact: [['240 → 2,200', 'Organic clicks a month'], ['4K → 142K', 'Google impressions a month'], ['15 → 70+', 'Organic form leads a month'], ['4.45K', 'Clicks from Google AI features, last 6 months'], ['136K', 'Google AI features impressions, last 6 months']], changed: ['A full website revamp', 'Entity-first and knowledge-base content', 'Topic clusters', 'Content repurposing across channels', 'Basic backlinks and PR'], shots: [S.auAi], link: { href: '/services/aeo', text: 'Answer engine optimization' } } },
-  { id: 'logistics-india', icon: 'route', label: 'Logistics SaaS', market: 'India', big: '16x', unit: 'organic clicks', sub: '63 to 1,010 a month, within 30 days.', svc: ['seo', 'site'], numerals: ['63', '1,010'],
-    sheet: { when: '30 days', impact: [['63 → 1,010', 'Organic clicks a month']], changed: ['Entity-first content', 'A website rebuild', 'A mobile-first design'], link: { href: '/services/seo', text: 'SEO services' } } },
+  { id: 'logistics-saas', icon: 'route', label: 'Logistics SaaS', market: 'US, Europe and Canada', big: '30+', unit: 'organic form leads a month', sub: 'Up from zero in 12 months, with Google clicks up 50% on the same 3 months a year earlier.', svc: ['seo', 'site'], numerals: ['0', '30+'],
+    sheet: { when: 'December 2025 to November 2026', impact: [['0 → 30+', 'Organic form leads a month'], ['288 → 433', 'Google clicks, same 3 months a year apart'], ['1.1% → 2.4%', 'Click-through rate, same windows'], ['18 → 16.2', 'Average Google position, same windows']], changed: ['Entity-first content', 'A website rebuild', 'A mobile-first design'], link: { href: '/services/seo', text: 'SEO services' } } },
   { id: 'logistics-usa', icon: 'truck', label: 'Logistics tech SaaS', market: 'USA', big: '8x', unit: 'organic form leads', sub: '20 to 160+ a month in 7 months, as visitors grew from 1,019 to 8,500.', svc: ['seo', 'ai'], numerals: ['20', '160+'],
     sheet: { when: '7 months', impact: [['20 → 160+', 'Organic form leads a month'], ['1,019 → 8,500', 'Organic visitors a month']], changed: ['Entity-first content', 'A schema rebuild', 'A full content revamp', 'Topic clusters', 'Content repurposing across channels', 'Basic backlinks'], link: { href: '/services/generative-engine-optimization', text: 'Generative engine optimization' } } },
   { id: 'scaffolding', icon: 'scaffold', label: 'Scaffolding company', market: 'UK', big: '20x', unit: 'organic form leads', sub: '2 to 40+ a month, with 9.3K Copilot citations in 3 months.', svc: ['seo', 'ai'], thumb: S.scafCopilot,
@@ -72,7 +72,7 @@ const cases: Case[] = [
 const ticker = [
   ['26x organic form leads', 'US ocean freight carrier'],
   ['42.1K Copilot citations', 'US ocean freight carrier'],
-  ['16x organic clicks in 30 days', 'Indian logistics SaaS'],
+  ['0 to 30+ organic form leads a month', 'Logistics SaaS'],
   ['4.45K clicks from Google AI answers', 'Australian SaaS platform'],
   ['20x organic form leads', 'UK scaffolding company'],
   ['881K Google impressions', 'US medical center'],
@@ -107,10 +107,10 @@ const vitals = [['0.8s', 'First contentful paint'], ['0.8s', 'Largest contentful
 
 const faqs = [
   { q: 'Do you have AI SEO results in my industry?', a: 'Freight and logistics, SaaS, health care, auto export, construction trades and local services are all on this page. If yours isn’t, the work is the same: make the site easy for Google and AI engines to read, then get mentioned on the sites they trust. Name your industry in the brief and I’ll show you where you stand today.' },
-  { q: 'How long does AI SEO take to show results?', a: 'It depends on where the site starts. The Indian logistics SaaS grew organic clicks 16x within 30 days. The UK scaffolding company’s AI numbers came in 3 months. The bigger lead gains here took 6 to 8 months. Google’s own advice is that no one can guarantee a #1 ranking, so be careful with anyone who promises a date.' },
+  { q: 'How long does AI SEO take to show results?', a: 'It depends on where the site starts. The UK scaffolding company’s AI numbers came in 3 months. The bigger lead gains here took 6 to 12 months. Google’s own advice is that no one can guarantee a #1 ranking, so be careful with anyone who promises a date.' },
   { q: 'Do AI citations turn into leads?', a: 'They tend to move together. For the US ocean freight carrier, Microsoft Copilot citations rose from 1.3K to 42.1K over the same months organic form leads went from 5 to 130 a month. That is why the reports track leads, not only rankings.' },
   { q: 'What do you change on a site?', a: 'Whatever is holding it back, in order. Across these results that meant entity-first content, schema rebuilds, internal linking, topic clusters, full website rebuilds, and getting mentioned on the sites AI engines read. The audit sets the order.' },
-  { q: 'Will a website redesign hurt my rankings?', a: 'It can, when URLs, redirects and schema get lost in the move. The freight carrier, the Indian logistics SaaS and the Australian SaaS platform were all rebuilt as part of their work, and all grew afterwards. Every rebuild starts with a full URL map.' },
+  { q: 'Will a website redesign hurt my rankings?', a: 'It can, when URLs, redirects and schema get lost in the move. The freight carrier, the logistics SaaS and the Australian SaaS platform were all rebuilt as part of their work, and all grew afterwards. Every rebuild starts with a full URL map.' },
   { q: 'How do you report results?', a: 'Monthly, from Google Search Console, Bing Webmaster Tools and your form data. You see clicks, AI citations and leads, not a page of rankings.' },
 ];
 

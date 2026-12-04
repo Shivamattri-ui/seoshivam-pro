@@ -130,7 +130,7 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
    - 40+ international clients
    - 30+ brands across 4 continents
    - 7+ years compounding (since 2018, AEO since 2022)
-   - 16× click growth in 30 days (Logistics SaaS, India: 63 → 1,010 organic clicks)
+   - Logistics SaaS · US, EU, Canada (Dec 2025 to Nov 2026): 0 → 30+ organic form leads/month (HubSpot) · Google clicks 288 → 433, CTR 1.1% → 2.4%, position 18 → 16.2 (same 3 months, a year apart). The old "16× / 63 → 1,010 in 30 days" claim is WITHDRAWN: never use it
    - 11K clicks · 346K impressions · 3.2% CTR · 11.3 avg position (Logistics Platform, 3 months)
    - 1.88K clicks · 110K impressions · 1.7% CTR · 10.1 avg position (Health Tech US, 3 months)
    - 463K active users · 552K sessions · 747K views · 157 realtime active (Logistics SaaS GA4, 90 days)
@@ -147,7 +147,7 @@ CSS vars: `--fd` (display), `--fu` (ui), `--fm` (mono). Always use these — nev
 | Route | File | Status | Notes |
 |---|---|---|---|
 | `/` | `src/pages/index.astro` | ✅ Built | Hero (Operator's Editorial), manifesto spread, case file tabs, **services: two sticky stacks** (01–03 core + 04–06 scale/ops), each card paired with an interactive right preview (AIO, SERP, platform tabs, Ads dashboard, programmatic URL tabs, n8n flow), process timeline, about teaser, **My tools** 2-col stack list (left = brand stack, right = tool cards), FAQ accordion, lead magnet, testimonials marquee, ContactCta, Footer |
-| `/about` | `src/pages/about.astro` | ✅ Built | Hero, **dossier** (sticky portrait + count-up stat list, 16×/7+/30+/20+ data-bl-target), origin story essay (drop cap, pull quote, integrated horizontal timeline, 20-tag stack strip), **manifesto rows** (3 sticky-num rows, replaces card grid), founder quote (word-unblur), **build log** (150+ + 50+ headline, platform bars, 6-country geo split, terminal `deploy_to_index.log`), testimonials marquee, ContactCta, Footer |
+| `/about` | `src/pages/about.astro` | ✅ Built | Hero, **dossier** (sticky portrait + count-up stat list, 130/7+/30+/20+ data-bl-target), origin story essay (drop cap, pull quote, integrated horizontal timeline, 20-tag stack strip), **manifesto rows** (3 sticky-num rows, replaces card grid), founder quote (word-unblur), **build log** (150+ + 50+ headline, platform bars, 6-country geo split, terminal `deploy_to_index.log`), testimonials marquee, ContactCta, Footer |
 | `/services` (hub) | `src/pages/services/index.astro` | ✅ Built | Tabbed 6-service overview, ContactCta |
 | `/services/aeo` | `src/pages/services/aeo.astro` | ✅ Built | Hero, what-is-AEO, deliverables, **CitationShowcase** (4-engine tabbed AI Overview demo), proof, FAQ, ContactCta |
 | `/services/seo` | `src/pages/services/seo.astro` | ✅ Built | Hero, compound growth, what-included, **GscDashboard + AudienceWidget** (Logistics platform 11K clicks + Logistics SaaS 463K users), proof trio, FAQ, ContactCta |
