@@ -772,3 +772,17 @@ html.light .site-link-tip{background:var(--s1);border-color:rgba(218,119,86,.22)
 /* Display face is Bricolage Grotesque (Dec 2026). It has no italic, so emphasis inside display text stays upright
    instead of a synthetic slant. Body text (Syne) keeps its em styling. */
 :where(h1,h2,h3,h4,.grad-anim,.iccl-2) em,.grad-anim{font-style:normal}
+
+/* Solid ink buttons (.hb / .hb-ink), from the Dec 2026 homepage. Global because the brief modal (Layout.astro)
+   opens on every page. No gradients, no glow, no arrow glyphs. Loaded before page CSS, so section overrides still win. */
+.hb { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent;
+  font-family: var(--fu); font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease; }
+.hb:active { transform: translateY(1px); }
+.hb:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+.hb[disabled] { cursor: progress; opacity: .7; }
+.hb-ink { background: var(--w); color: var(--bg); }
+.hb-ink:hover { background: color-mix(in srgb, var(--w) 84%, var(--bg)); }
+.hb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hb img { width: 18px; height: 18px; }
+@media (prefers-reduced-motion: reduce) { .hb { transition: none; } }

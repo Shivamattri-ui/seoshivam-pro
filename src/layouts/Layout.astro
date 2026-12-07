@@ -1,6 +1,8 @@
 ---
 import '../styles/global.css';
 import SiteLinkPreview from '../components/SiteLinkPreview.astro';
+import BriefModal from '../components/home/BriefModal.astro';
+import Guide from '../components/home/Guide.astro';
 import { ogImageForPath, ogAltForPath } from '../lib/og-pages';
 interface Props {
   title: string;
@@ -288,6 +290,10 @@ const finalSchema = schema || defaultSchema;
   <SiteLinkPreview />
   <!-- Page content -->
   <slot />
+
+  <!-- Sitewide: the brief form modal (every [data-open-brief] opens it) and the corner guide -->
+  <BriefModal />
+  <Guide />
 
   <!-- Google Analytics 4 · loaded after page is fully interactive so it
        never blocks FCP, LCP, or TBT. requestIdleCallback fires once the

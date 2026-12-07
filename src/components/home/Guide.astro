@@ -7,19 +7,28 @@
  * check my website (#site-check), am I in ChatGPT (#ai-test), get a price (the brief modal).
  * The small × on a line stops the lines for the rest of the visit (sessionStorage).
  * Lines are decorative (aria-hidden); the dock button and its panel carry the meaning.
- * Sits inside main.sx so it can use the --sx-* colours. Shown only once its script runs.
+ * Rendered on every page by Layout.astro (Dec 2026). Colours use --sx-* with plain fallbacks, so it works outside main.sx.
+ * On the homepage the lines follow its sections and the options scroll in place; elsewhere there is one idle
+ * line plus a FAQ line, and the first two options link to the homepage tools. Shown only once its script runs.
  */
-const lines = [
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const home = path === '/';
+const homeLines = [
   { at: 'top', idle: true, text: 'Try the card: type your business name and see it come up first.' },
   { at: 'ai-test', text: 'Try it with your own business. It opens the real AI tool.' },
   { at: 'websites', text: 'Old website? A redesign goes live in 10 working days.' },
   { at: 'results', text: 'Want numbers like these? Tell me what you sell.' },
   { at: 'faq', text: 'Question not here? Ask me. I reply within one working day.' },
 ];
+const pageLines = [
+  { at: 'top', idle: true, text: 'Need a hand? Tap my photo for three quick options.' },
+  { at: 'faq', sel: '.fq', text: 'Question not here? Ask me. I reply within one working day.' },
+];
+const lines = home ? homeLines : pageLines;
 const options = [
-  { href: '#site-check', focus: '[data-wc-input]', title: 'Check my website', sub: 'See what Google and AI crawlers get', icon: 'M3 4.5h18v12H3zM8 20.5h8M12 16.5v4' },
-  { href: '#ai-test', focus: '[data-ait-what]', title: 'Am I in ChatGPT?', sub: 'Ask four AI tools about your business', icon: 'M20.5 11.5a8 8 0 01-11.7 7.1L4 19.8l1.2-4.4A8 8 0 1120.5 11.5zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01' },
-  { href: '#contact', brief: '', title: 'Get a price', sub: "Tell me what you need. I'll send a price.", icon: 'M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01' },
+  { href: home ? '#site-check' : '/#site-check', focus: home ? '[data-wc-input]' : undefined, title: 'Check my website', sub: 'See what Google and AI crawlers get', icon: 'M3 4.5h18v12H3zM8 20.5h8M12 16.5v4' },
+  { href: home ? '#ai-test' : '/#ai-test', focus: home ? '[data-ait-what]' : undefined, title: 'Am I in ChatGPT?', sub: 'Ask four AI tools about your business', icon: 'M20.5 11.5a8 8 0 01-11.7 7.1L4 19.8l1.2-4.4A8 8 0 1120.5 11.5zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01' },
+  { href: home ? '#contact' : '/contact', brief: '', title: 'Get a price', sub: "Tell me what you need. I'll send a price.", icon: 'M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01' },
 ];
 const avatar = '/images/shivam-attri-guide-96.webp';
 const avatarSet = '/images/shivam-attri-guide-96.webp 1x, /images/shivam-attri-guide-192.webp 2x';
@@ -139,7 +148,7 @@ const avatarSet = '/images/shivam-attri-guide-96.webp 1x, /images/shivam-attri-g
 </style>
 
 <script>
-  type Line = { at: string; text: string; idle?: boolean };
+  type Line = { at: string; text: string; idle?: boolean; sel?: string };
   const root = document.querySelector<HTMLElement>('[data-gd]');
   if (root) setupGuide(root);
 
@@ -210,7 +219,7 @@ const avatarSet = '/images/shivam-attri-guide-96.webp 1x, /images/shivam-attri-g
 
     // a section's line comes when that section sits in the middle of the screen and the visitor stays there
     const targets = lines
-      .map((l) => ({ line: l, el: document.getElementById(l.at) }))
+      .map((l) => ({ line: l, el: document.getElementById(l.at) || (l.sel ? document.querySelector<HTMLElement>(l.sel) : null) || (l.idle ? document.body : null) }))
       .filter((t): t is { line: Line; el: HTMLElement } => !!t.el);
     const current = new Set<Element>();
     const band = new IntersectionObserver((entries) => {
@@ -221,7 +230,7 @@ const avatarSet = '/images/shivam-attri-guide-96.webp 1x, /images/shivam-attri-g
         window.setTimeout(() => { if (current.has(t.el)) speak(t.line); }, 1200);
       });
     }, { rootMargin: '-45% 0px -45% 0px' });
-    targets.forEach((t) => band.observe(t.el));
+    targets.forEach((t) => { if (!t.line.idle) band.observe(t.el); });
 
     // the hero's line: only if the visitor is still at the top after a while
     const idle = targets.find((t) => t.line.idle);
@@ -230,7 +239,7 @@ const avatarSet = '/images/shivam-attri-guide-96.webp 1x, /images/shivam-attri-g
     }, 9000);
 
     // out of the way of the contact form and the footer
-    const blocks = [document.getElementById('contact'), document.querySelector('footer')].filter((x): x is HTMLElement => !!x);
+    const blocks = [...document.querySelectorAll<HTMLElement>('#contact, #cta, .ccta, .brf, footer')];
     const seen = new Set<Element>();
     const io = new IntersectionObserver((entries) => {
       entries.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });

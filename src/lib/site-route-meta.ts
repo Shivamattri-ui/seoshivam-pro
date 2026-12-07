@@ -132,6 +132,12 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
     description:
       'A UK scaffolding firm went from 2 to 40+ leads a month, and Copilot cited its pages 9.3K times in 3 months. SEO for contractors, built for Google and AI answers.',
   },
+  '/industries/logistics-marketing': {
+    // Title 61 chars and description 160 chars, both locked by Shivam 2026-12-08. Buyer intent only: no case study in the meta.
+    title: 'Logistics Marketing for Forwarders, NVOCCs and Logistics SaaS',
+    description:
+      'Logistics marketing for forwarders, NVOCCs and logistics software: SEO, AEO and AI-visible websites that turn shippers and software buyers into qualified leads.',
+  },
 
   '/services/website-redesign': {
     // Title 57 chars. Description 160 chars, keyword first, ends on the CTA.

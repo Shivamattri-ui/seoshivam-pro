@@ -4,17 +4,7 @@
    Each section component keeps its own rules with the hm- prefix.
    ───────────────────────────────────────────────────────────── */
 
-/* Buttons: solid ink. No gradients, no glow, no arrow glyphs. */
-.hb { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent;
-  font-family: var(--fu); font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer;
-  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease; }
-.hb:active { transform: translateY(1px); }
-.hb:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
-.hb[disabled] { cursor: progress; opacity: .7; }
-.hb-ink { background: var(--w); color: var(--bg); }
-.hb-ink:hover { background: color-mix(in srgb, var(--w) 84%, var(--bg)); }
-.hb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.hb img { width: 18px; height: 18px; }
+/* Buttons (.hb / .hb-ink) live in global.css: the brief modal opens on every page (Dec 2026). */
 
 /* Page rhythm */
 .hm .sx-sec { scroll-margin-top: 0; }
@@ -75,7 +65,7 @@ html.light .hm .sx-h2 > span, html.light .hm .fq--sans .fq-h2s span, html.light 
 
 
 @media (prefers-reduced-motion: reduce) {
-  .hb, .hm-tab { transition: none; }
+  .hm-tab { transition: none; }
   .hm-panel.is-in { animation: none; }
 }
 

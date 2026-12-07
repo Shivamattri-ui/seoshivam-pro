@@ -8,18 +8,28 @@
  * reply is written by Shivam. Decorative (aria-hidden): the form carries all the meaning.
  */
 import BriefForm from './BriefForm.astro';
+
+// Defaults are the homepage copy. Other pages (e.g. /industries/logistics-marketing) pass their own heading and source.
+interface Props { heading?: string; headingEm?: string; deck?: string; source?: string; formId?: string }
+const {
+  heading = "Tell me what's not working.",
+  headingEm = "You'll hear back within one working day.",
+  deck = "You get a straight answer on what to fix first. Sometimes it's a new website. Sometimes it's one page.",
+  source = 'homepage-brief',
+  formId = 'hm-brief',
+} = Astro.props;
 ---
 
 <section class="sx-sec hm-screen hm-contact" id="contact" aria-labelledby="hm-contact-h" data-contact>
   <div class="sx-wrap">
     <div class="sx-head">
-      <h2 class="sx-h2" id="hm-contact-h">Tell me what's not working.<br><span>You'll hear back within one working day.</span></h2>
-      <p>You get a straight answer on what to fix first. Sometimes it's a new website. Sometimes it's one page.</p>
+      <h2 class="sx-h2" id="hm-contact-h">{heading}<br><span>{headingEm}</span></h2>
+      <p>{deck}</p>
     </div>
 
     <div class="hm-contact-grid">
       <div class="hm-contact-card">
-        <BriefForm id="hm-brief" source="homepage-brief" />
+        <BriefForm id={formId} source={source} />
       </div>
 
       <div class="ct-mail" aria-hidden="true" data-ct-mail>

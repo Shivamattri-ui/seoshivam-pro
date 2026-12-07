@@ -6,6 +6,10 @@
  * Buttons are real links to #contact, so without JS they scroll to the inline form.
  */
 import BriefForm from './BriefForm.astro';
+
+// Rendered once per page by Layout.astro. lead_source: homepage-modal on the homepage, modal:<path> elsewhere.
+const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const source = path === '/' ? 'homepage-modal' : `modal:${path}`;
 ---
 
 <dialog class="bm" id="brief-modal" aria-labelledby="bm-h" data-bm>
@@ -16,7 +20,7 @@ import BriefForm from './BriefForm.astro';
         <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
       </button>
     </div>
-    <BriefForm id="bm-form" source="homepage-modal" />
+    <BriefForm id="bm-form" source={source} />
   </div>
 </dialog>
 

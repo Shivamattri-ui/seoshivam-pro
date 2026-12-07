@@ -27,8 +27,6 @@ import About from '../components/home/About.astro';
 import Voices from '../components/home/Voices.astro';
 import Insights from '../components/home/Insights.astro';
 import Contact from '../components/home/Contact.astro';
-import BriefModal from '../components/home/BriefModal.astro';
-import Guide from '../components/home/Guide.astro';
 
 const meta = SITE_ROUTE_META['/'];
 
@@ -73,10 +71,8 @@ const faqs = [
     <Insights />
     <FaqIndex id="faq" sans heading="Questions before" headingEm="you hire." faqs={faqs} askHref="#contact" replyNote="You'll hear back within one working day." />
     <Contact />
-    <Guide />
   </main>
 
-  <BriefModal />
   <Footer />
 </Layout>
 

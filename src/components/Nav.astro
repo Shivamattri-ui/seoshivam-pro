@@ -148,10 +148,15 @@ const pvFig = (key: string, on = false) => {
               <span class="hd-link-t">SEO for Contractors<Fragment set:html={arrow} /></span>
               <span class="hd-link-d">For roofers, builders and remodelers who want to be named in AI answers</span>
             </a>
+            <a href="/industries/logistics-marketing" class="hd-link hd-link--feat" data-pv-key="redesign" style="--i:1" aria-current={path === '/industries/logistics-marketing' ? 'page' : undefined}>
+              <Fragment set:html={ico('ship')} />
+              <span class="hd-link-t">Logistics Marketing<Fragment set:html={arrow} /></span>
+              <span class="hd-link-d">For forwarders, NVOCCs, 3PLs and logistics software teams</span>
+            </a>
             <p class="hd-p-k hd-p-k--gap">Results by industry</p>
             <ul class="hd-mini">
               {resultsBy.map((r, i) => (
-                <li style={`--i:${i + 1}`}><a href="/work" class="hd-mini-a" data-pv-key={r.pv}><Fragment set:html={ico(r.k)} />{r.label}<Fragment set:html={arrow} /></a></li>
+                <li style={`--i:${i + 2}`}><a href="/work" class="hd-mini-a" data-pv-key={r.pv}><Fragment set:html={ico(r.k)} />{r.label}<Fragment set:html={arrow} /></a></li>
               ))}
             </ul>
           </div>
@@ -214,6 +219,7 @@ const pvFig = (key: string, on = false) => {
       <button type="button" class="hd-acc-b" aria-expanded={section === 'industries' ? 'true' : 'false'}>Industries<span class="hd-plus" aria-hidden="true"></span></button>
       <div class="hd-acc-p"><ul>
         <li><a href="/industries/seo-for-contractors" class="hd-sl"><Fragment set:html={ico('house')} /><span><b>SEO for Contractors</b><small>Roofers, builders and remodelers</small></span></a></li>
+        <li><a href="/industries/logistics-marketing" class="hd-sl"><Fragment set:html={ico('ship')} /><span><b>Logistics Marketing</b><small>Forwarders, NVOCCs, 3PLs, freight software</small></span></a></li>
         <li><a href="/work" class="hd-sl hd-sl--all">Results by industry<Fragment set:html={arrow} /></a></li>
       </ul></div>
     </div>
