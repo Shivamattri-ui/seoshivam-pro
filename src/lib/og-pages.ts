@@ -3,9 +3,10 @@
  *
  * Before Dec 2026 every page except blog posts and /ai-seo-consultant fell back to the homepage card,
  * so a shared service page previewed as the homepage. Each route below gets its own card from
- * /og/page/<slug>.png (src/pages/og/page/[slug].png.ts); the homepage card is /og-image.png
- * (src/pages/og-image.png.ts). Layout.astro picks the card from the current path; a page's own
- * ogImage prop still wins.
+ * /og/page/<slug>.png (src/pages/og/page/[slug].png.ts). The homepage card is served at the descriptive
+ * OG_HOME_IMAGE URL; /og-image.png (same card) stays as the fallback for pages without their own card and
+ * for old shares. Layout.astro picks the card and its alt text from the current path; a page's own
+ * ogImage / ogImageAlt props still win. Alt text describes what the card shows, never just the page title.
  *
  * Copy rules: every number is a documented result (CLAUDE.md section 5 / project_client_stats memory).
  * No em-dashes. Visuals are illustrations of the page's subject; only the contractor card shows a real
@@ -26,6 +27,13 @@ export const OG_HOME: CardInput = {
   sub: '2 → 40+ leads a month from search, for a UK scaffolding company.',
   visual: { kind: 'answer', title: 'AI answer', prompt: 'Who should we hire for this?', rows: [], sources: ['yourbrand.com', 'g2.com', 'reddit.com'], hi: 0, call: { t: 'Your name in the answer', s: 'ChatGPT, Google AI, Perplexity' } },
 };
+
+/** Descriptive URL for the homepage card (src/pages/og/shivam-attri-aeo-geo-seo-consultant.png.ts). */
+export const OG_HOME_IMAGE = '/og/shivam-attri-aeo-geo-seo-consultant.png';
+
+/** Alt text for the homepage card, approved by Shivam (Dec 2026). Pages that fall back to that card use it too. */
+export const OG_HOME_ALT =
+  'Shivam Attri, international AEO, GEO and SEO consultant. Headline: When buyers ask AI who to hire, your name should come up. Result: from 2 to 40+ leads a month from search for a UK scaffolding company. An AI answer window lists yourbrand.com among its sources.';
 
 export const OG_PAGES: Record<string, OgPage> = {
   'ai-seo-consultant': { route: '/ai-seo-consultant', label: 'AI SEO consultant', title: 'Your buyers ask AI before they ask Google.', sub: 'I make sure both find you. AEO, GEO and SEO from one operator.', visual: { kind: 'portrait', chips: ['7+ years in search', '30+ brands', '4 continents'] } },
@@ -49,9 +57,21 @@ export const OG_PAGES: Record<string, OgPage> = {
 
 const BY_ROUTE = new Map(Object.entries(OG_PAGES).map(([slug, p]) => [p.route, slug]));
 
-/** The generated card for a path, or undefined if the page has none (Layout then uses the homepage card). */
+const cleanPath = (pathname: string) => (pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname);
+
+/** The generated card for a path, or undefined if the page has none (Layout then uses /og-image.png, the homepage card). */
 export function ogImageForPath(pathname: string): string | undefined {
-  const clean = pathname.length > 1 ? pathname.replace(/\/+$/, '') : pathname;
+  const clean = cleanPath(pathname);
+  if (clean === '/') return OG_HOME_IMAGE;
   const slug = BY_ROUTE.get(clean);
   return slug ? `/og/page/${slug}.png` : undefined;
+}
+
+/** Alt text describing the card a path gets. Pages without their own card show the homepage card, so they get its alt. */
+export function ogAltForPath(pathname: string): string {
+  const slug = BY_ROUTE.get(cleanPath(pathname));
+  if (!slug) return OG_HOME_ALT;
+  const { label, title, sub } = OG_PAGES[slug];
+  const end = /[.?!]$/.test(title) ? '' : '.';
+  return `${label} card from Shivam Attri. ${title}${end} ${sub.replace(/\s*→\s*/g, ' to ')}`;
 }

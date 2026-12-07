@@ -2,6 +2,8 @@
 export type RouteMeta = {
   title: string;
   description: string;
+  /** Social title for og:title and twitter:title, when it should differ from the search title. */
+  ogTitle?: string;
 };
 
 /** Blog post title suffix: unchanged, applied via blogLayoutTitle(). */
@@ -18,6 +20,7 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
     title: 'International AEO, GEO & SEO Consultant - Shivam Attri',
     description:
       'Get recommended when buyers ask ChatGPT, Google or Perplexity who to hire. AEO, GEO and SEO for brands in the US, UK, EU and Australia. Websites from $799.',
+    ogTitle: 'When buyers ask AI who to hire, your name should come up · Shivam Attri',
   },
 
   // ─── AI SEO Consultant (hire page) ───────────────────────────────────────────

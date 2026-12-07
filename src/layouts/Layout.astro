@@ -1,11 +1,12 @@
 ---
 import '../styles/global.css';
 import SiteLinkPreview from '../components/SiteLinkPreview.astro';
-import { ogImageForPath } from '../lib/og-pages';
+import { ogImageForPath, ogAltForPath } from '../lib/og-pages';
 interface Props {
   title: string;
   description: string;
   canonical?: string;
+  ogTitle?: string;
   ogImage?: string;
   ogImageAlt?: string;
   schema?: object;
@@ -15,16 +16,19 @@ const {
   title,
   description,
   canonical = Astro.url.href,
+  // Social title (og:title, twitter:title). Falls back to the search title.
+  ogTitle,
   // PNG, not SVG: no social crawler renders an SVG og:image (and Discover
-  // ignores it). Generated at build time by src/pages/og-image.png.ts.
+  // ignores it). Cards are generated at build time (src/lib/og-pages.ts).
   ogImage: ogImageProp,
   ogImageAlt,
   schema,
 } = Astro.props;
 
-// Descriptive alt for the social/Discover preview image. Falls back to the
-// page title so the og:image is never missing alt text.
-const ogAltText = ogImageAlt || title;
+const socialTitle = ogTitle || title;
+// Alt for the social/Discover preview image: describes what the card shows. A page that passes
+// its own image without alt falls back to its title so the og:image is never missing alt text.
+const ogAltText = ogImageAlt || (ogImageProp ? title : ogAltForPath(Astro.url.pathname));
 
 // Resolve OG image to absolute URL (social platforms require it)
 const siteOrigin = 'https://seoshivam.pro';
@@ -217,7 +221,7 @@ const finalSchema = schema || defaultSchema;
   <meta name="bingbot" content="index, follow">
 
   <!-- Open Graph -->
-  <meta property="og:title" content={title}>
+  <meta property="og:title" content={socialTitle}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
   <meta property="og:type" content="website">
@@ -234,7 +238,7 @@ const finalSchema = schema || defaultSchema;
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@seoshivampro">
   <meta name="twitter:creator" content="@seoshivampro">
-  <meta name="twitter:title" content={title}>
+  <meta name="twitter:title" content={socialTitle}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={ogImageAbsolute}>
   <meta name="twitter:image:alt" content={ogAltText}>
