@@ -1,0 +1,337 @@
+---
+/**
+ * Homepage section 4: websites, one screen. Two offers ($799 and $999) behind one switch,
+ * never side by side like a pricing table. Copy: content plan v4 (approved 2026-12-05);
+ * the main points of each offer show, the rest open under "Everything included".
+ *
+ * One browser, two stories:
+ *  - AI-visible: a crawler line reads the page and marks what it finds; the "built on"
+ *    badge cycles through the platforms, because the offer is platform-neutral.
+ *  - AI-managed: the three approved asks are typed into an AI bar, and the site changes.
+ * The site in the browser is a made-up "Your Company", not a client.
+ */
+const platforms = [
+  { name: 'WordPress', src: '/icons/wordpress-icon-alt.svg' },
+  { name: 'Webflow', src: '/icons/webflow-icon.svg' },
+  { name: 'Astro', src: '/icons/astro-icon.svg' },
+  { name: 'Framer', src: '/icons/framer.svg' },
+  { name: 'Next.js', src: 'https://cdn.simpleicons.org/nextdotjs' },
+];
+const visibleMain: [string, string][] = [
+  ['Your platform:', 'WordPress, Webflow, Astro, Framer, or custom code (Next.js). On Webflow: page design, a basic CMS setup and lead capture.'],
+  ['Designed for your brand,', 'not a template'],
+  ['Fast,', 'even on a slow phone'],
+  ['Nothing hidden behind scripts.', 'Your services, prices and proof are in the page itself, so Google and AI crawlers see the whole offer.'],
+  ['Up to 6 pages.', 'A redesign goes live in 10 working days, a new site in 2 weeks.'],
+];
+const visibleMore: [string, string][] = [
+  ['AI crawlers let in:', "ChatGPT, Claude and Perplexity's crawlers can visit"],
+  ['Set up for Google:', 'titles, descriptions, sitemap, Search Console'],
+  ['Forms that reach your inbox', ''],
+  ['Redesign?', "Every old URL is redirected, so you keep the rankings you've earned"],
+];
+const managedMain: [string, string][] = [
+  ['Change it by asking.', '"Add a page for our new service." "Update the prices." "Publish this blog post." Ask Claude, ChatGPT, Cursor, Antigravity, OpenCode or any AI coding tool, and it makes the change. Your team can do it, or I can.'],
+  ['A rulebook for the AI.', 'Your colours, fonts, tone of voice and page rules, written into the project. Every AI edit stays on brand.'],
+  ['No monthly plugin fees, no plugin updates, no security patches to chase.', ''],
+];
+const managedMore: [string, string][] = [
+  ['Check before it goes live.', "Each change gets a private preview link. You approve it, then it's published. If something looks wrong, go back to the last version in one click."],
+  ['A blog that runs itself.', "Write a post in plain text. The site builds the page, the image people see when it's shared, and adds it to your sitemap."],
+  ['Bing knows the same day.', "New pages are sent to Bing as soon as they go live. Bing's index feeds Microsoft Copilot."],
+  ['Forms with spam protection,', 'sent straight to your inbox and CRM. No form plugin.'],
+  ['Handover:', 'a recorded walkthrough, plus a live session where we make your first changes together'],
+  ['30 days of help after launch', ''],
+];
+const asks = ['Update the prices.', 'Add a page for our new service.', 'Publish this blog post.'];
+---
+
+<section class="sx-sec hm-screen hm-web" id="websites" aria-labelledby="hm-web-h" data-web data-asks={JSON.stringify(asks)}>
+  <div class="sx-wrap">
+    <div class="sx-head">
+      <h2 class="sx-h2" id="hm-web-h">Websites that bring in enquiries.<br><span>Two ways to start.</span></h2>
+    </div>
+
+    <div class="hm-web-grid" data-hm-tabs>
+      <div class="hm-web-copy">
+        <div class="wb-switch" role="tablist" aria-label="Website offers">
+          <button class="wb-sw" role="tab" type="button" id="wb-t-vis" aria-controls="wb-p-vis" aria-selected="true" tabindex="0">AI-visible website</button>
+          <button class="wb-sw" role="tab" type="button" id="wb-t-man" aria-controls="wb-p-man" aria-selected="false" tabindex="-1">AI-managed website</button>
+          <i class="wb-sw-ind" aria-hidden="true"></i>
+        </div>
+
+        <div class="hm-panel wb-panel" role="tabpanel" id="wb-p-vis" aria-labelledby="wb-t-vis" data-mode="vis">
+          <p class="wb-from">Starts at <b>$799</b></p>
+          <p class="wb-lede">A fast, good-looking website that Google and AI tools can find and understand.</p>
+          <ul class="wb-list">{visibleMain.map(([b, t]) => <li><b>{b}</b>{t && ` ${t}`}</li>)}</ul>
+          <details class="wb-more"><summary>Everything included</summary><ul class="wb-list">{visibleMore.map(([b, t]) => <li><b>{b}</b>{t && ` ${t}`}</li>)}</ul></details>
+          <div class="wb-foot">
+            <a class="hb hb-ink" href="#contact" data-open-brief="new-website">Tell me about your business</a>
+            <p>Domain and hosting not included. More on <a class="hm-link" href="/services/website-redesign">website redesign</a> and <a class="hm-link" href="/services/web-design">web design</a>.</p>
+          </div>
+        </div>
+
+        <div class="hm-panel wb-panel" role="tabpanel" id="wb-p-man" aria-labelledby="wb-t-man" data-mode="man" hidden>
+          <p class="wb-from">Starts at <b>$999</b></p>
+          <p class="wb-lede">A website you run by asking AI. No CMS, no plugins, no developer on call. This website runs on the same setup.</p>
+          <p class="wb-plus">Everything in the $799 site, built on Astro, plus:</p>
+          <ul class="wb-list">{managedMain.map(([b, t]) => <li><b>{b}</b>{t && ` ${t}`}</li>)}</ul>
+          <details class="wb-more"><summary>Everything included</summary><ul class="wb-list">{managedMore.map(([b, t]) => <li><b>{b}</b>{t && ` ${t}`}</li>)}</ul></details>
+          <div class="wb-foot">
+            <a class="hb hb-ink" href="#contact" data-open-brief="ai-managed">Tell me about your business</a>
+            <p>Domain and hosting not included.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="hm-web-vis" aria-hidden="true">
+        <div class="wb-browser" data-wb data-mode="vis">
+          <div class="wb-chrome">
+            <span class="wb-dots"><i></i><i></i><i></i></span>
+            <span class="wb-url"><svg viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" /><path d="M5.5 7V5.2a2.5 2.5 0 0 1 5 0V7" /></svg>yourcompany.com</span>
+            <span class="wb-deploy" data-wb-deploy><i></i><span data-wb-deploy-t>Preview ready</span></span>
+          </div>
+          <div class="wb-page">
+            <nav class="wb-nav"><b>Your Company</b><span>Services</span><span>Pricing</span><span class="wb-new" data-wb-newpage>Cloud backup</span><span>About</span><em>Contact</em></nav>
+            <div class="wb-hero" data-tag="Services">
+              <p class="wb-h">Managed IT support for growing offices</p>
+              <span class="wb-ln" style="--lw:84%"></span><span class="wb-ln" style="--lw:62%"></span>
+              <em class="wb-cta">Get a quote</em>
+            </div>
+            <div class="wb-tiles">
+              <div class="wb-tile" data-tag="Prices"><b>Helpdesk</b><span class="wb-price">From <s data-wb-old>£49</s><ins data-wb-new>£45</ins> / user</span></div>
+              <div class="wb-tile"><b>Cybersecurity</b><span class="wb-ln" style="--lw:70%"></span></div>
+              <div class="wb-tile"><b>Cloud</b><span class="wb-ln" style="--lw:56%"></span></div>
+            </div>
+            <div class="wb-proof" data-tag="Proof"><span class="wb-stars">★★★★★</span><span class="wb-ln" style="--lw:46%"></span></div>
+            <div class="wb-post" data-wb-post><i></i><div><b>How to choose an IT support company</b><span class="wb-ln" style="--lw:70%"></span></div></div>
+
+            <!-- AI-visible: the crawler line -->
+            <div class="wb-beam" data-wb-beam></div>
+            <!-- AI-managed: the AI bar -->
+            <div class="wb-ask"><svg viewBox="0 0 20 20"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z" /></svg><span data-wb-ask></span><i class="wb-send"><svg viewBox="0 0 16 16"><path d="M8 13V3M3.5 7.5L8 3l4.5 4.5" /></svg></i></div>
+          </div>
+        </div>
+        <div class="wb-built" data-wb-built>
+          <span class="wb-built-logos">
+            {platforms.map((p, i) => (
+              <span class={`wb-pl${i === 0 ? ' is-on' : ''}`} data-wb-pl><img src={p.src} width="20" height="20" alt="" loading="lazy" decoding="async" />{p.name}</span>
+            ))}
+          </span>
+          <p>I design and build websites on WordPress, Webflow, Framer, Astro and custom code like Next.js. You pick the platform that fits how your team works, or I recommend one.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hm-web-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+
+  .wb-switch { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); margin-bottom: clamp(14px, 2.4vh, 22px); }
+  .wb-sw { position: relative; z-index: 1; height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--wd); font: 700 14.5px var(--fu); letter-spacing: -.01em; cursor: pointer; transition: color .25s ease; }
+  .wb-sw[aria-selected="true"] { color: var(--bg); }
+  .wb-sw:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .wb-sw-ind { position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 10px; background: var(--w); transition: transform .45s cubic-bezier(.65,0,.35,1); }
+  .wb-switch:has(.wb-sw:nth-child(2)[aria-selected="true"]) .wb-sw-ind { transform: translateX(100%); }
+
+  .wb-from { margin: 0 0 8px; font: 500 15px var(--fd); color: var(--wd); }
+  .wb-from b { color: var(--w); font-weight: 700; }
+  .wb-lede { margin: 0 0 12px; font: 700 clamp(19px, 1.7vw, 24px)/1.3 var(--fd); letter-spacing: -.03em; color: var(--w); }
+  .wb-plus { margin: 0 0 10px; font: 600 14.5px/1.5 var(--fd); color: var(--wd); }
+  .wb-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .wb-list li { position: relative; padding-left: 22px; font: 400 14.5px/1.5 var(--fd); color: var(--wd); }
+  .wb-list li b { color: var(--w); font-weight: 600; }
+  .wb-list li::before { content: ''; position: absolute; left: 2px; top: .56em; width: 8px; height: 8px; border-radius: 2px; background: var(--ac); transform: rotate(45deg); }
+  .wb-more { margin-top: 12px; }
+  .wb-more summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; font: 600 14px var(--fd); color: var(--w); text-decoration: underline; text-decoration-color: var(--sx-line-2); text-underline-offset: 4px; }
+  .wb-more summary::-webkit-details-marker { display: none; }
+  .wb-more summary::after { content: '+'; font: 500 16px var(--fu); color: var(--wd); }
+  .wb-more[open] summary::after { content: '−'; }
+  .wb-more .wb-list { margin-top: 12px; }
+  .wb-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: clamp(14px, 2.4vh, 22px); padding-top: clamp(14px, 2.4vh, 18px); border-top: 1px solid var(--sx-line); }
+  .wb-foot p { margin: 0; flex: 1 1 11em; font: 400 13.5px/1.55 var(--fd); color: var(--wm); }
+
+  /* The browser and the made-up client site inside it (light site in both themes, like a real page) */
+  .hm-web-vis { position: relative; perspective: 1800px; }
+  .wb-browser { --site: #FBFAF6; --site-ink: #13201A; --site-mute: #6B7570; --site-line: #E3E1DA; --site-ac: #1F6B4F;
+    position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--sx-line-2); background: var(--sx-panel-2);
+    box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 60px 110px -50px rgba(0,0,0,.95); transform: rotateY(-7deg) rotateX(3deg); transform-origin: left center; transition: transform .8s cubic-bezier(.16,1,.3,1); }
+  html.light .wb-browser { background: #EDEAE3; box-shadow: 0 2px 4px rgba(26,23,20,.06), 0 50px 90px -48px rgba(26,23,20,.45); }
+  .hm-web-vis:hover .wb-browser { transform: rotateY(-3deg) rotateX(1deg); }
+  .wb-chrome { display: flex; align-items: center; gap: 14px; height: 42px; padding: 0 14px; border-bottom: 1px solid var(--sx-line); }
+  .wb-dots { display: inline-flex; gap: 6px; } .wb-dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--sx-line-2); }
+  .wb-url { flex: 1; display: flex; align-items: center; gap: 8px; max-width: 280px; height: 26px; padding: 0 12px; border-radius: 13px; background: color-mix(in srgb, var(--w) 6%, transparent); font: 500 12.5px var(--fu); color: var(--wd); }
+  .wb-url svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.4; }
+  .wb-deploy { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 26px; padding: 0 12px; border-radius: 13px; font: 600 12px var(--fu); color: var(--w);
+    background: color-mix(in srgb, var(--w) 8%, transparent); opacity: 0; transform: translateY(-6px); transition: opacity .3s ease, transform .3s ease; }
+  .wb-deploy i { width: 8px; height: 8px; border-radius: 50%; background: #F5A524; }
+  .wb-deploy.is-on { opacity: 1; transform: none; }
+  .wb-deploy.is-live i { background: #22C55E; box-shadow: 0 0 0 3px rgba(34,197,94,.22); }
+
+  .wb-page { position: relative; padding: 18px 22px 22px; background: var(--site); color: var(--site-ink); min-height: clamp(330px, 48vh, 440px); overflow: hidden; }
+  .wb-nav { display: flex; align-items: center; gap: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--site-line); font: 500 12px var(--fu); color: var(--site-mute); }
+  .wb-nav b { margin-right: auto; font: 800 14px var(--fd); color: var(--site-ink); letter-spacing: -.02em; }
+  .wb-nav em { font-style: normal; padding: 6px 12px; border-radius: 8px; background: var(--site-ink); color: var(--site); font-weight: 700; }
+  .wb-new { display: none; color: var(--site-ac); font-weight: 700; }
+  .wb-hero { position: relative; padding: 22px 0 18px; }
+  .wb-h { margin: 0 0 12px; max-width: 15em; font: 800 clamp(20px, 2.1vw, 28px)/1.08 var(--fd); letter-spacing: -.04em; color: var(--site-ink); }
+  .wb-ln { display: block; height: 7px; width: var(--lw); border-radius: 4px; background: #E2E0D8; margin-bottom: 8px; }
+  .wb-cta { display: inline-block; margin-top: 8px; padding: 8px 14px; border-radius: 8px; background: var(--site-ac); color: #fff; font: 700 12px var(--fu); font-style: normal; }
+  .wb-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .wb-tile { position: relative; display: grid; gap: 8px; padding: 12px; border-radius: 10px; border: 1px solid var(--site-line); background: #fff; }
+  .wb-tile b { font: 700 12.5px var(--fd); color: var(--site-ink); }
+  .wb-price { font: 600 12px var(--fu); color: var(--site-mute); }
+  .wb-price s { text-decoration: none; color: var(--site-ink); font-weight: 800; }
+  .wb-price ins { display: none; text-decoration: none; color: var(--site-ac); font-weight: 800; }
+  .wb-proof { position: relative; display: flex; align-items: center; gap: 10px; margin-top: 14px; }
+  .wb-stars { color: #E0A92E; font-size: 12px; letter-spacing: .1em; }
+  .wb-proof .wb-ln { margin: 0; flex: 0 0 var(--lw); }
+  .wb-post { display: none; gap: 10px; align-items: center; margin-top: 12px; padding: 10px; border-radius: 10px; border: 1px solid var(--site-line); background: #fff; }
+  .wb-post i { width: 54px; height: 38px; border-radius: 6px; background: linear-gradient(135deg, #CFE3D8, #1F6B4F); flex: none; }
+  .wb-post div { display: grid; gap: 6px; flex: 1; }
+  .wb-post b { font: 700 12.5px var(--fd); color: var(--site-ink); }
+
+  /* the change the AI just made glows for a moment */
+  .wb-flash { animation: wbFlash 1.6s ease; }
+  @keyframes wbFlash { 0%, 100% { box-shadow: 0 0 0 0 rgba(31,107,79,0); } 25% { box-shadow: 0 0 0 4px rgba(31,107,79,.35); } }
+
+  /* AI-visible: the crawler line and the tags it leaves */
+  .wb-beam { position: absolute; left: 0; right: 0; top: 0; height: 64px; pointer-events: none; opacity: 0;
+    background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ac) 22%, transparent) 70%, var(--ac) 100%); }
+  .wb-browser[data-mode="vis"] .wb-beam.is-run { opacity: 1; animation: wbBeam 3.2s cubic-bezier(.45,0,.55,1) forwards; }
+  @keyframes wbBeam { from { transform: translateY(-70px); } to { transform: translateY(460px); opacity: .2; } }
+  .wb-page [data-tag]::after { content: attr(data-tag); position: absolute; right: 6px; top: 6px; padding: 3px 8px; border-radius: 6px; background: var(--ac); color: #fff; font: 700 10.5px var(--fu); letter-spacing: .01em;
+    opacity: 0; transform: translateY(4px) scale(.96); transition: opacity .3s ease, transform .3s ease; pointer-events: none; }
+  .wb-page [data-tag].is-read { outline: 2px solid color-mix(in srgb, var(--ac) 70%, transparent); outline-offset: 3px; border-radius: 8px; }
+  .wb-page [data-tag].is-read::after { opacity: 1; transform: none; }
+  .wb-hero[data-tag]::after { top: 18px; }
+
+  /* AI-managed: the ask bar */
+  .wb-ask { position: absolute; left: 50%; bottom: 16px; display: flex; align-items: center; gap: 10px; width: min(86%, 440px); height: 46px; padding: 0 8px 0 14px; border-radius: 23px; transform: translate(-50%, 140%);
+    background: #13151A; color: #F5F2EC; font: 500 13.5px var(--fu); box-shadow: 0 18px 40px -14px rgba(0,0,0,.6); transition: transform .5s cubic-bezier(.16,1,.3,1); }
+  .wb-ask svg { width: 16px; height: 16px; fill: #8FB6FF; flex: none; }
+  .wb-ask span { flex: 1; white-space: nowrap; overflow: hidden; }
+  .wb-ask span::after { content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #8FB6FF; animation: wbCaret 1s steps(1) infinite; }
+  .wb-send { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: #F5F2EC; }
+  .wb-send svg { width: 14px; height: 14px; fill: none; stroke: #13151A; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .wb-browser[data-mode="man"] .wb-ask { transform: translate(-50%, 0); }
+  @keyframes wbCaret { 50% { opacity: 0; } }
+
+  .wb-built { display: flex; align-items: center; gap: 16px; margin-top: 20px; }
+  .wb-built p { margin: 0; max-width: 40em; font: 400 13.5px/1.55 var(--fd); color: var(--wd); }
+  .wb-built-logos { flex: none; min-width: 128px; }
+  .wb-built-logos { position: relative; display: inline-grid; }
+  .wb-pl { grid-area: 1 / 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 8px; border-radius: 10px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); color: var(--w); font: 700 13.5px var(--fu);
+    opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+  .wb-pl.is-on { opacity: 1; transform: none; }
+  .wb-pl img { width: 20px; height: 20px; }
+  html:not(.light) .wb-pl img[src*="wordpress"], html:not(.light) .wb-pl img[src*="framer"], html:not(.light) .wb-pl img[src*="nextdotjs"] { filter: invert(1); }
+  .hm-web[data-active="man"] .wb-built { visibility: hidden; }
+
+  @media (max-width: 1023px) {
+    .hm-web-grid { grid-template-columns: minmax(0, 1fr); }
+    .hm-web-vis { order: -1; }
+    .wb-browser { transform: none; }
+  }
+  @media (max-width: 560px) {
+    .wb-tiles { grid-template-columns: 1fr 1fr; }
+    .wb-tile:nth-child(3) { display: none; }
+    .wb-nav span:not(.wb-new) { display: none; }
+    .wb-foot .hb { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wb-browser, .wb-ask, .wb-pl, .wb-deploy, .wb-sw-ind { transition: none; }
+    .wb-beam { display: none; }
+  }
+</style>
+
+<script>
+  import '../../scripts/home-tabs';
+
+  const web = document.querySelector<HTMLElement>('[data-web]');
+  if (web) setupWeb(web);
+
+  function setupWeb(web: HTMLElement) {
+    const browser = web.querySelector<HTMLElement>('[data-wb]')!;
+    const tabsRoot = web.querySelector<HTMLElement>('[data-hm-tabs]')!;
+    const beam = browser.querySelector<HTMLElement>('[data-wb-beam]')!;
+    const tags = [...browser.querySelectorAll<HTMLElement>('[data-tag]')];
+    const pls = [...web.querySelectorAll<HTMLElement>('[data-wb-pl]')];
+    const askEl = browser.querySelector<HTMLElement>('[data-wb-ask]')!;
+    const deploy = browser.querySelector<HTMLElement>('[data-wb-deploy]')!;
+    const deployT = browser.querySelector<HTMLElement>('[data-wb-deploy-t]')!;
+    const oldP = browser.querySelector<HTMLElement>('[data-wb-old]')!;
+    const newP = browser.querySelector<HTMLElement>('[data-wb-new]')!;
+    const newPage = browser.querySelector<HTMLElement>('[data-wb-newpage]')!;
+    const post = browser.querySelector<HTMLElement>('[data-wb-post]')!;
+    const asks: string[] = JSON.parse(web.dataset.asks || '[]');
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let mode: 'vis' | 'man' = 'vis';
+    let timers: number[] = [];
+    let seen = false;
+    const later = (fn: () => void, ms: number) => timers.push(window.setTimeout(fn, ms));
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+
+    const resetSite = () => {
+      oldP.style.display = ''; newP.style.display = 'none';
+      newPage.style.display = 'none'; post.style.display = 'none';
+      deploy.classList.remove('is-on', 'is-live');
+      askEl.textContent = '';
+      tags.forEach((t) => t.classList.remove('is-read'));
+    };
+
+    // AI-visible: the crawler line passes and marks what is in the HTML; platforms cycle
+    let pl = 0;
+    const runVis = () => {
+      tags.forEach((t) => t.classList.remove('is-read'));
+      beam.classList.remove('is-run'); void beam.offsetWidth; beam.classList.add('is-run');
+      [700, 1500, 2300].forEach((ms, i) => later(() => tags[i]?.classList.add('is-read'), reduce ? 0 : ms));
+      later(() => { pls[pl].classList.remove('is-on'); pl = (pl + 1) % pls.length; pls[pl].classList.add('is-on'); }, 2600);
+      later(runVis, 5200);
+    };
+
+    // AI-managed: type an ask, the preview builds, the change lands, it goes live
+    let a = 0;
+    const apply = (i: number) => {
+      const el = i === 0 ? newP : i === 1 ? newPage : post;
+      if (i === 0) { oldP.style.display = 'none'; newP.style.display = 'inline'; }
+      else el.style.display = i === 1 ? 'inline' : 'flex';
+      const flashEl = i === 0 ? newP.closest('.wb-tile')! : el;
+      flashEl.classList.remove('wb-flash'); void (flashEl as HTMLElement).offsetWidth; flashEl.classList.add('wb-flash');
+    };
+    const runMan = () => {
+      const i = a % asks.length;
+      if (i === 0) resetSite();
+      const text = asks[i];
+      askEl.textContent = '';
+      deploy.classList.remove('is-on', 'is-live');
+      const speed = reduce ? 0 : 42;
+      [...text].forEach((ch, n) => later(() => { askEl.textContent += ch; }, 300 + n * speed));
+      const typed = 300 + text.length * speed;
+      later(() => { deployT.textContent = 'Building preview'; deploy.classList.add('is-on'); }, typed + 400);
+      later(() => { deployT.textContent = 'Preview ready'; apply(i); }, typed + 1400);
+      later(() => { deployT.textContent = 'Live'; deploy.classList.add('is-live'); }, typed + 2500);
+      later(() => { a++; runMan(); }, typed + 4000);
+    };
+
+    const start = () => {
+      clear();
+      browser.dataset.mode = mode;
+      web.dataset.active = mode;
+      resetSite();
+      if (mode === 'vis') runVis(); else { a = 0; runMan(); }
+    };
+
+    tabsRoot.addEventListener('hm:tab', (e: Event) => {
+      const tab = (e as CustomEvent).detail as HTMLElement;
+      mode = tab.id === 'wb-t-man' ? 'man' : 'vis';
+      if (seen) start();
+    });
+    new IntersectionObserver(([en]) => {
+      seen = en.isIntersecting;
+      if (seen) start(); else clear();
+    }, { threshold: .35 }).observe(browser);
+  }
+</script>

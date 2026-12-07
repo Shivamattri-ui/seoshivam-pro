@@ -1,0 +1,327 @@
+---
+/**
+ * Homepage section 1. Copy is LOCKED (content plan v4): kicker, H1, deck, buttons, proof line.
+ * The second half of the H1 carries the brand gradient (blue in dark, the accent in light).
+ *
+ * Right: Shivam's photo on a studio backdrop (seamless paper lit from the upper left, his shadow
+ * cast on it, film grain over paper and photo, the waist falling into shadow: navy in dark mode,
+ * orange in light mode; nothing moves), and in front of it a live AI
+ * answer. A buyer asks an AI engine who to hire, the answer lists three businesses and the
+ * visitor's own business comes first. Visitors can type their business name to see it there;
+ * "Make this real" opens the brief with that name filled in (data-brief-biz, read by BriefModal).
+ * The answer is an illustration: the other businesses are blank lines, never names.
+ *
+ * Photo: waist-up crop of the cutout at native pixels (public/images/shivam-attri-hero-*w,
+ * AVIF + WebP, 400/560/840; the 840 is a lanczos upscale for high-density screens).
+ * One static screen on desktop. No WebGL, no scroll scene.
+ */
+import { GBP_URL, GBP_RATING, GBP_REVIEWS } from '../../lib/home-links';
+
+const asks = [
+  { engine: 'ChatGPT', icon: '/icons/chatgpt-icon.svg', q: "Who's the best scaffolding company in Manchester?" },
+  { engine: 'Perplexity', icon: '/icons/perplexity-icon.svg', q: 'Which accounting firm do startups in Austin trust?' },
+  { engine: 'Google AI Mode', icon: '/icons/google-icon.svg', q: 'Best freight forwarder for shipping from Toronto to Germany?' },
+  { engine: 'Copilot', icon: '/icons/copilot-icon.svg', q: 'Which IT support company do small offices in Amsterdam use?' },
+];
+const img = (ext: string) => [400, 560, 840].map((w) => `/images/shivam-attri-hero-${w}w.${ext} ${w}w`).join(', ');
+const sizes = '(min-width: 1024px) 440px, 300px';
+---
+
+<section class="hm-hero" id="top" aria-labelledby="hm-h1">
+  <div class="sx-wrap hm-hero-wrap">
+    <div class="hm-hero-copy">
+      <h1 class="hm-h1" id="hm-h1">
+        <span class="hm-h1-k">International AEO, GEO &amp; SEO Consultant</span>
+        When buyers ask AI who to hire, <span class="hm-grad">your name should come up.</span>
+      </h1>
+      <p class="hm-hero-deck hm-in" style="--d:.15s">
+        I'm Shivam Attri. I help businesses show up on Google and get recommended by ChatGPT, Perplexity and Google's AI answers.
+        I also design and build websites that load fast and bring in enquiries.
+      </p>
+      <div class="hm-hero-act hm-in" style="--d:.3s">
+        <a class="hb hb-ink" href="#contact" data-open-brief="">Tell me about your business</a>
+        <a class="sx-textlink" href="#ai-test">See if AI recommends you</a>
+      </div>
+      <p class="hm-proof hm-in" style="--d:.45s">
+        <span><b>2 → 40+ leads a month</b> from search, for a UK scaffolding company</span>
+        <a class="hm-stars" href={GBP_URL} target="_blank" rel="noopener">
+          <span class="hm-stars-s" aria-hidden="true">★★★★★</span>
+          <span>{GBP_RATING} on Google · {GBP_REVIEWS} reviews</span>
+        </a>
+      </p>
+    </div>
+
+    <div class="hh-stage">
+      <div class="hh-panel">
+        <picture>
+          <source type="image/avif" srcset={img('avif')} sizes={sizes} />
+          <img class="hh-me" src="/images/shivam-attri-hero-560w.webp" srcset={img('webp')} sizes={sizes} width="560" height="800"
+            alt="Shivam Attri, AEO, GEO and SEO consultant, arms crossed, in a white polo" fetchpriority="high" decoding="async" />
+        </picture>
+      </div>
+
+      <div class="hh-card is-q is-a hm-in" style="--d:.35s" data-hh data-asks={JSON.stringify(asks)}>
+        <p class="sx-sr">Preview of an AI answer that recommends your business first.</p>
+        <div class="hh-bar" aria-hidden="true">
+          {asks.map((a, i) => (
+            <span class={`hh-e${i === 0 ? ' is-on' : ''}`} data-hh-e><img src={a.icon} width="16" height="16" alt="" /><b>{a.engine}</b></span>
+          ))}
+        </div>
+        <div class="hh-chat" aria-hidden="true">
+          <div class="hh-qrow"><p class="hh-q" data-hh-q>{asks[0].q}</p></div>
+          <div class="hh-a">
+            <span class="hh-think"><i></i><i></i><i></i></span>
+            <p class="hh-lead">Here are three good options:</p>
+            <ol class="hh-list">
+              <li class="hh-first" data-hh-first>
+                <span class="hh-n">1</span>
+                <span class="hh-biz"><b data-hh-name>Your business</b><small>Clear service pages, strong reviews, cited across the web</small></span>
+              </li>
+              <li><span class="hh-n">2</span><span class="hh-ln" style="--lw:66%"></span></li>
+              <li><span class="hh-n">3</span><span class="hh-ln" style="--lw:48%"></span></li>
+            </ol>
+          </div>
+        </div>
+        <div class="hh-try">
+          <label class="sx-sr" for="hh-name">Your business name</label>
+          <input class="hh-in" id="hh-name" type="text" placeholder="Your business name" maxlength="40" autocomplete="organization" enterkeyhint="done" data-hh-in />
+          <a class="hb hb-ink hh-go" href="#contact" data-open-brief="" data-hh-go>Make this real</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hm-hero { position: relative; isolation: isolate; }
+  .hm-hero-wrap { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); column-gap: clamp(28px, 4vw, 64px); align-items: center;
+    padding-top: clamp(112px, 15vh, 156px); padding-bottom: clamp(40px, 6vh, 72px); }
+  .hm-h1 { margin: 0 0 26px; font-family: var(--fd); font-synthesis-style: none; font-weight: 700; font-size: clamp(42px, min(5.2vw, 8.4vh), 80px); line-height: .98; letter-spacing: -.053em; color: var(--w); text-wrap: balance; }
+  /* light mode: a deeper run of the accent, so the H1 stays readable on cream at every point of the sweep */
+  html.light .hm .hm-h1 .hm-grad { background-image: linear-gradient(110deg, var(--ac) 0%, #E0865F 24%, #A9472A 50%, #E0865F 76%, var(--ac) 100%); }
+  .hm-h1-k { display: block; margin-bottom: 20px; font-size: clamp(14px, 1.1vw, 16px); font-weight: 600; line-height: 1.3; letter-spacing: -.01em; color: var(--wd); }
+  .hm-hero-deck { margin: 0 0 32px; max-width: 34em; font: 400 clamp(16px, 1.22vw, 19px)/1.62 var(--fd); color: var(--wd); }
+  .hm-hero-act { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+  .hm-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 34px 0 0; padding-top: 22px; border-top: 1px solid var(--sx-line); font: 400 15px/1.5 var(--fd); color: var(--wd); max-width: 600px; }
+  .hm-proof b { color: var(--w); font-weight: 700; }
+  .hm-stars { display: inline-flex; align-items: center; gap: 8px; color: var(--wd); text-decoration: none; transition: color .2s; }
+  .hm-stars:hover { color: var(--w); }
+  .hm-stars-s { color: #FBBC04; letter-spacing: .08em; font-size: 14px; }
+
+  /* Hero copy rises in once on load (the H1 and the photo stay put, they are the largest paints). */
+  .hm-in { animation: hmIn .9s var(--sx-ease, cubic-bezier(.16,1,.3,1)) var(--d, 0s) both; }
+  @keyframes hmIn { from { opacity: 0; transform: translateY(18px); } }
+
+  /* ── the stage: photo panel + AI answer ── */
+  .hh-stage { position: relative; height: clamp(520px, 76svh, 700px); }
+  /* Studio backdrop: seamless paper with a soft key light from the upper left, darker toward the
+     edges and the floor. Layers, back to front: paper (background), photo with its cast shadow,
+     ::before (the waist falls into shadow), ::after (film grain over paper and photo alike, so the
+     cutout sits in the same light). */
+  .hh-panel { --hh-x: 53%; position: absolute; top: 0; right: 0; bottom: 13%; width: 80%; border-radius: 30px; overflow: hidden; isolation: isolate;
+    background:
+      radial-gradient(125% 95% at 50% 38%, transparent 50%, rgba(2,6,20,.6) 100%),
+      radial-gradient(110% 80% at 14% 6%, rgba(126,170,255,.38) 0%, rgba(79,142,247,.14) 42%, transparent 78%),
+      linear-gradient(180deg, #18346F 0%, #102558 36%, #0B1B44 68%, #071331 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.05), 0 60px 110px -60px rgba(0,0,0,.95); }
+  html.light .hh-panel {
+    background:
+      radial-gradient(125% 95% at 50% 38%, transparent 48%, rgba(120,42,12,.3) 100%),
+      radial-gradient(110% 80% at 14% 6%, rgba(255,234,216,.85) 0%, rgba(252,196,158,.36) 42%, transparent 78%),
+      linear-gradient(180deg, #F2A77F 0%, #E68C5F 42%, #D5744A 72%, #BC5A35 100%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 50px 90px -50px rgba(120,50,20,.5); }
+  .hh-panel::before, .hh-panel::after { content: ''; position: absolute; inset: 0; pointer-events: none; }
+  .hh-panel::before { z-index: 2; background: linear-gradient(to top, rgba(4,10,28,.66) 0%, rgba(4,10,28,.2) 20%, transparent 38%); }
+  html.light .hh-panel::before { background: linear-gradient(to top, rgba(150,58,24,.34) 0%, rgba(150,58,24,.1) 20%, transparent 38%); }
+  .hh-panel::after { z-index: 3; opacity: .34; mix-blend-mode: soft-light;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .hh-panel picture { display: contents; }
+  .hh-me { position: absolute; z-index: 1; bottom: 0; left: var(--hh-x); height: 93%; width: auto; max-width: none; transform: translateX(-50%);
+    filter: drop-shadow(30px 8px 22px rgba(1,5,18,.72)); }
+  html.light .hh-me { filter: drop-shadow(30px 8px 22px rgba(110,36,8,.4)); }
+
+  .hh-card { position: absolute; left: 0; bottom: 0; z-index: 2; width: min(372px, 74%); box-sizing: border-box; padding: 12px 12px 12px; border-radius: 20px;
+    background: var(--s1); border: 1px solid var(--sx-line-2);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 2px 4px rgba(0,0,0,.3), 0 40px 80px -36px rgba(0,0,0,.9); }
+  html.light .hh-card { background: #fff; box-shadow: 0 2px 4px rgba(26,23,20,.06), 0 40px 80px -40px rgba(26,23,20,.45); }
+
+  .hh-bar { display: flex; gap: 6px; padding: 0 2px 10px; border-bottom: 1px solid var(--sx-line); }
+  .hh-e { display: inline-flex; align-items: center; height: 30px; padding: 0 7px; border-radius: 9px; border: 1px solid var(--sx-line);
+    transition: background-color .4s ease, border-color .4s ease; }
+  .hh-e img { width: 16px; height: 16px; opacity: .42; filter: grayscale(1); transition: opacity .4s ease, filter .4s ease; }
+  .hh-e b { max-width: 0; overflow: hidden; white-space: nowrap; font: 600 13px/1 var(--fu); letter-spacing: -.01em; color: var(--w);
+    transition: max-width .55s cubic-bezier(.16,1,.3,1), margin .55s cubic-bezier(.16,1,.3,1); }
+  .hh-e.is-on { border-color: var(--sx-line-2); background: color-mix(in srgb, var(--w) 6%, transparent); }
+  .hh-e.is-on img { opacity: 1; filter: none; }
+  .hh-e.is-on b { max-width: 9em; margin-left: 7px; }
+
+  .hh-chat { padding: 12px 2px 0; }
+  .hh-qrow { display: flex; justify-content: flex-end; align-items: flex-end; min-height: 62px; margin-bottom: 10px; }
+  .hh-q { margin: 0; max-width: 88%; padding: 9px 13px; border-radius: 16px 16px 4px 16px; background: color-mix(in srgb, var(--ac) 16%, var(--s2)); font: 500 14px/1.42 var(--fd); color: var(--w);
+    opacity: 0; transform: translateY(8px) scale(.97); transform-origin: 100% 100%; transition: opacity .3s ease, transform .5s cubic-bezier(.16,1,.3,1); }
+  html.light .hh-q { background: color-mix(in srgb, var(--ac) 12%, #F4F0EA); }
+
+  .hh-a { position: relative; }
+  .hh-think { position: absolute; left: 4px; top: 4px; display: flex; gap: 5px; opacity: 0; transition: opacity .2s ease; }
+  .hh-think i { width: 7px; height: 7px; border-radius: 50%; background: var(--wd); }
+  .hh-lead { margin: 0 0 8px 4px; font: 500 13.5px/1.4 var(--fd); color: var(--wd); }
+  .hh-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; }
+  .hh-list li { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 10px; min-height: 38px; padding: 6px 10px 6px 7px; border-radius: 12px; }
+  .hh-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; font: 700 12px/1 var(--fu); color: var(--wd); background: color-mix(in srgb, var(--w) 7%, transparent); }
+  .hh-ln { display: block; width: var(--lw); height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--w) 11%, transparent); }
+  .hh-first { position: relative; overflow: hidden; background: color-mix(in srgb, var(--ac) 13%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ac) 46%, transparent); }
+  .hh-first .hh-n { background: var(--ac); color: #fff; }
+  .hh-first::after { content: ''; position: absolute; inset: 0; pointer-events: none; transform: translateX(-101%);
+    background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, var(--ac) 32%, transparent) 50%, transparent 75%); }
+  .hh-first.is-sweep::after { animation: hhSweep 1.1s cubic-bezier(.65,0,.35,1); }
+  @keyframes hhSweep { to { transform: translateX(101%); } }
+  .hh-biz { display: grid; gap: 2px; min-width: 0; }
+  .hh-biz b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 700 16px/1.25 var(--fd); letter-spacing: -.02em; color: var(--w); }
+  .hh-biz small { font: 400 12.5px/1.35 var(--fd); color: var(--wd); }
+  .hh-lead, .hh-list li { opacity: 0; transform: translateY(6px); transition: opacity .35s ease, transform .5s cubic-bezier(.16,1,.3,1); }
+
+  /* states, set by the script: question asked, thinking, answered */
+  .hh-card.is-q .hh-q { opacity: 1; transform: none; }
+  .hh-card.is-think .hh-think { opacity: 1; }
+  .hh-card.is-think .hh-think i { animation: hhDot 1s ease-in-out infinite; }
+  .hh-card.is-think .hh-think i:nth-child(2) { animation-delay: .15s; }
+  .hh-card.is-think .hh-think i:nth-child(3) { animation-delay: .3s; }
+  @keyframes hhDot { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
+  .hh-card.is-a .hh-lead, .hh-card.is-a .hh-list li { opacity: 1; transform: none; }
+  .hh-card.is-a .hh-list li:nth-child(1) { transition-delay: .18s; }
+  .hh-card.is-a .hh-list li:nth-child(2) { transition-delay: .3s; }
+  .hh-card.is-a .hh-list li:nth-child(3) { transition-delay: .4s; }
+
+  .hh-try { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 5px; border-radius: 14px; border: 1px solid var(--sx-line-2); background: var(--bg); transition: border-color .2s ease; }
+  html.light .hh-try { background: #F8F6F2; }
+  .hh-try:focus-within { border-color: var(--ac); }
+  .hh-in { flex: 1; min-width: 0; height: 42px; padding: 0 10px; border: 0; background: transparent; font: 500 15px var(--fd); color: var(--w); outline: none; }
+  .hh-in::placeholder { color: var(--wm); }
+  .hh-go { height: 42px; padding: 0 16px; border-radius: 10px; font-size: 14px; }
+
+  /* desktop: one screen */
+  @media (min-width: 1024px) and (min-height: 620px) {
+    .hm-hero-wrap { min-height: 100svh; box-sizing: border-box; padding-top: clamp(84px, 11vh, 112px); padding-bottom: clamp(28px, 5vh, 56px); }
+  }
+  @media (min-width: 1024px) and (max-height: 840px) {
+    .hm-h1 { margin-bottom: 20px; }
+    .hm-h1-k { margin-bottom: 14px; }
+    .hm-hero-deck { margin-bottom: 24px; }
+    .hm-proof { margin-top: 24px; padding-top: 16px; }
+    .hh-qrow { min-height: 58px; }
+    .hh-biz small { display: none; }
+    .hh-list li { min-height: 34px; padding-block: 4px; }
+  }
+  @media (min-width: 1024px) and (max-height: 700px) {
+    .hh-lead { display: none; }
+    .hh-qrow { min-height: 54px; }
+  }
+
+  @media (max-width: 1023px) {
+    .hm-hero-wrap { grid-template-columns: minmax(0, 1fr); padding-top: clamp(92px, 13vh, 120px); padding-bottom: clamp(24px, 5vh, 48px); }
+    .hm-h1-k { margin-bottom: 14px; }
+    .hm-hero-deck { margin-bottom: 26px; }
+    .hm-proof { margin-top: 26px; padding-top: 18px; }
+    .hh-stage { display: grid; grid-template-columns: minmax(0, 1fr); height: auto; margin-top: 36px; }
+    .hh-panel { --hh-x: 50%; position: relative; inset: auto; width: 100%; height: clamp(380px, 106vw, 540px); border-radius: 26px; }
+    .hh-me { height: 96%; }
+    .hh-card { position: relative; left: auto; bottom: auto; width: auto; margin: -104px 10px 0; }
+    .hh-in { font-size: 16px; } /* 16px or iOS zooms the page on focus */
+  }
+  @media (min-width: 641px) and (max-width: 1023px) {
+    .hh-card { justify-self: center; width: min(440px, 84%); margin-inline: 0; }
+  }
+  @media (max-width: 640px) {
+    .hm-hero-act .hb { width: 100%; }
+  }
+  @media (max-width: 480px) {
+    .hh-go { padding: 0 12px; font-size: 13.5px; }
+    .hh-in { padding: 0 8px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-in { animation: none; }
+    .hh-e, .hh-e img, .hh-e b, .hh-q, .hh-lead, .hh-list li { transition: none; }
+    .hh-card.is-think .hh-think i { animation: none; }
+  }
+</style>
+
+<script>
+  type Ask = { engine: string; icon: string; q: string };
+  const card = document.querySelector<HTMLElement>('[data-hh]');
+  if (card) setupAsk(card);
+
+  function setupAsk(card: HTMLElement) {
+    const asks: Ask[] = JSON.parse(card.dataset.asks || '[]');
+    const tabs = [...card.querySelectorAll<HTMLElement>('[data-hh-e]')];
+    const q = card.querySelector<HTMLElement>('[data-hh-q]')!;
+    const first = card.querySelector<HTMLElement>('[data-hh-first]')!;
+    const name = card.querySelector<HTMLElement>('[data-hh-name]')!;
+    const input = card.querySelector<HTMLInputElement>('[data-hh-in]')!;
+    const go = card.querySelector<HTMLElement>('[data-hh-go]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fallback = name.textContent || '';
+
+    let i = 0, visible = false, holding = false, started = false;
+    let timers: number[] = [];
+    const clear = () => { timers.forEach(clearTimeout); timers = []; };
+    const at = (ms: number, fn: () => void) => { timers.push(window.setTimeout(fn, ms)); };
+    const state = (...on: string[]) => {
+      card.classList.remove('is-q', 'is-think', 'is-a');
+      on.forEach((c) => card.classList.add(c));
+    };
+    const replay = (el: HTMLElement, cls: string) => { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); };
+    const land = () => {
+      state('is-q', 'is-a');
+      if (reduce) return;
+      replay(first, 'is-sweep');
+    };
+    const show = (n: number) => {
+      i = n;
+      tabs.forEach((t, j) => t.classList.toggle('is-on', j === n));
+      q.textContent = asks[n].q;
+    };
+
+    // One round: the old answer fades, the next engine is asked, it thinks, it answers.
+    const round = (advance: boolean) => {
+      clear();
+      state();
+      const b = advance ? 420 : 120;
+      if (advance) at(b - 120, () => show((i + 1) % asks.length));
+      at(b, () => state('is-q'));
+      at(b + 760, () => state('is-q', 'is-think'));
+      at(b + 1900, land);
+      at(b + 1900 + 5600, () => { if (visible && !holding && !document.hidden) round(true); });
+    };
+    const pause = () => { clear(); state('is-q', 'is-a'); };
+
+    if (!reduce && asks.length > 1) {
+      new IntersectionObserver(([en]) => {
+        visible = en.isIntersecting;
+        if (!visible) { pause(); return; }
+        if (!holding) { round(started); started = true; }
+      }, { threshold: .3 }).observe(card);
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
+        else if (visible && !holding) round(true);
+      });
+    }
+
+    // The visitor's own name goes in at number one, and into the brief if they send one.
+    input.addEventListener('input', () => {
+      const v = input.value.replace(/\s+/g, ' ').trim();
+      name.textContent = v || fallback;
+      go.dataset.briefBiz = v;
+    });
+    input.addEventListener('focus', () => { holding = true; pause(); });
+    input.addEventListener('blur', () => {
+      holding = false;
+      if (!reduce && visible) at(3000, () => round(true));
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return;
+      e.preventDefault();
+      if (reduce) return;
+      round(false);
+    });
+  }
+</script>

@@ -1,0 +1,161 @@
+---
+/**
+ * Homepage: insights and resources, one screen, before the FAQ.
+ * Left: the five latest posts (newest first) as an index. Right: a preview of the post
+ * under the pointer or keyboard focus, drawn as the top of its article page (title, read
+ * time, date, the TL;DR or description), in HTML, so no cover images are loaded.
+ * Under it: the three free resources from /resources, each linking to its own form there.
+ */
+import { getCollection } from 'astro:content';
+
+const catLabels: Record<string, string> = { aeo: 'AEO', seo: 'SEO', 'ai-search': 'AI Search', 'web-design': 'Web Design' };
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+
+const posts = (await getCollection('blog'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 5)
+  .map((p) => ({
+    href: `/insights/${p.id}`,
+    title: p.data.title,
+    cat: catLabels[p.data.category] || p.data.category,
+    read: p.data.readTime,
+    date: fmt(p.data.updatedDate || p.data.pubDate),
+    lead: p.data.tldr || p.data.description,
+  }));
+
+const resources = [
+  { id: 'aeo-audit-80', title: '80-Point AEO Audit', type: 'PDF framework', icon: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01' },
+  { id: 'aeo-content-brief-notion', title: 'AEO Content Brief (Notion)', type: 'Notion template', icon: 'M4 6h16M4 12h16M4 18h7' },
+  { id: 'claude-skills-seo-pdf', title: 'Claude Skills for SEO and Content Production', type: 'PDF + prompts', icon: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253' },
+];
+---
+
+<section class="sx-sec hm-screen hm-ins" id="insights" aria-labelledby="hm-ins-h" data-ins>
+  <div class="sx-wrap">
+    <div class="sx-head">
+      <h2 class="sx-h2" id="hm-ins-h">Insights and resources.<br><span>Free to read, free to use.</span></h2>
+    </div>
+
+    <div class="hm-ins-grid">
+      <div class="hm-ins-list">
+        <ol class="in-posts">
+          {posts.map((p, i) => (
+            <li>
+              <a class={`in-post${i === 0 ? ' is-on' : ''}`} href={p.href} data-ins-i={i}>
+                <span class="in-cat">{p.cat}</span>
+                <span class="in-title">{p.title}</span>
+                <span class="in-meta">{p.read}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+        <a class="hm-link in-all" href="/insights">All insights</a>
+      </div>
+
+      <div class="hm-ins-side">
+        <div class="in-preview" aria-hidden="true" data-ins-preview>
+          {posts.map((p, i) => (
+            <div class={`in-page${i === 0 ? ' is-on' : ''}`} data-ins-page={i}>
+              <p class="in-page-crumb">Insights <i>/</i> {p.cat}</p>
+              <p class="in-page-h">{p.title}</p>
+              <p class="in-page-meta">{p.read} read <i></i> {p.date} <i></i> Shivam Attri</p>
+              <div class="in-page-tldr"><b>TL;DR</b><span>{p.lead}</span></div>
+              <span class="in-page-ln" style="--lw:96%"></span><span class="in-page-ln" style="--lw:88%"></span><span class="in-page-ln" style="--lw:64%"></span>
+            </div>
+          ))}
+        </div>
+
+        <div class="in-res">
+          <h3 class="in-res-h">Free resources</h3>
+          <ul class="in-res-list">
+            {resources.map((r) => (
+              <li>
+                <a class="in-res-row" href={`/resources#res-${r.id}`}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={r.icon} /></svg>
+                  <span class="in-res-t">{r.title}</span>
+                  <span class="in-res-k">{r.type}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hm-ins-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+
+  /* the index */
+  .in-posts { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sx-line); }
+  .in-posts li { border-bottom: 1px solid var(--sx-line); }
+  .in-post { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; align-items: baseline; gap: 18px; padding: clamp(14px, 2.3vh, 22px) 0; color: var(--wd); text-decoration: none; }
+  .in-cat { font: 600 13px var(--fu); color: var(--wm); transition: color .25s ease; }
+  .in-title { font: 700 clamp(18px, 1.55vw, 23px)/1.22 var(--fd); letter-spacing: -.03em; color: var(--wd); font-synthesis-style: none; transition: color .25s ease, transform .35s cubic-bezier(.16,1,.3,1); }
+  .in-meta { font: 500 13px var(--fu); color: var(--wm); white-space: nowrap; }
+  .in-post::before { content: ''; position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--w); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.65,0,.35,1); }
+  .in-post.is-on .in-title, .in-post:hover .in-title { color: var(--w); }
+  .in-post.is-on .in-title { transform: translateX(6px); }
+  .in-post.is-on .in-cat { color: var(--ac); }
+  .in-post.is-on::before { transform: scaleX(1); }
+  .in-post:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; border-radius: 6px; }
+  .in-all { display: inline-block; margin-top: 18px; font: 600 15px var(--fd); }
+
+  /* the preview: the top of the article page */
+  .hm-ins-side { display: grid; gap: clamp(20px, 3.4vh, 32px); }
+  .in-preview { position: relative; display: grid; perspective: 1400px; }
+  .in-page { grid-area: 1 / 1; padding: clamp(18px, 2.4vw, 28px); border-radius: 16px; background: var(--sx-panel); border: 1px solid var(--sx-line-2);
+    box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 44px 80px -44px rgba(0,0,0,.9);
+    opacity: 0; transform: rotateX(10deg) translateY(10px); transform-origin: 50% 0; transition: opacity .35s ease, transform .55s cubic-bezier(.16,1,.3,1); pointer-events: none; }
+  html.light .in-page { background: #fff; box-shadow: 0 2px 4px rgba(26,23,20,.06), 0 40px 70px -40px rgba(26,23,20,.4); }
+  .in-page.is-on { opacity: 1; transform: none; }
+  .in-page-crumb { margin: 0 0 12px; font: 500 12.5px var(--fu); color: var(--wm); }
+  .in-page-crumb i { font-style: normal; margin: 0 4px; }
+  .in-page-h { margin: 0 0 12px; font: 700 clamp(20px, 1.8vw, 26px)/1.15 var(--fd); letter-spacing: -.035em; color: var(--w); font-synthesis-style: none;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .in-page-meta { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; font: 500 12.5px var(--fu); color: var(--wd); }
+  .in-page-meta i { width: 3px; height: 3px; border-radius: 50%; background: currentColor; opacity: .6; }
+  .in-page-tldr { display: grid; gap: 6px; margin-bottom: 16px; padding: 12px 14px; border-radius: 10px; border-left: 2px solid var(--ac); background: color-mix(in srgb, var(--ac) 8%, transparent); }
+  .in-page-tldr b { font: 700 11.5px var(--fu); color: var(--ac); }
+  .in-page-tldr span { font: 400 13.5px/1.55 var(--fd); color: var(--w); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .in-page-ln { display: block; width: var(--lw); height: 7px; margin-top: 9px; border-radius: 4px; background: color-mix(in srgb, var(--w) 10%, transparent); }
+
+  /* resources */
+  .in-res-h { margin: 0 0 8px; font: 600 14px var(--fu); color: var(--wd); }
+  .in-res-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sx-line); }
+  .in-res-list li { border-bottom: 1px solid var(--sx-line); }
+  .in-res-row { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: 13px 0; color: var(--w); text-decoration: none; }
+  .in-res-row svg { width: 20px; height: 20px; fill: none; stroke: var(--wd); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s ease; }
+  .in-res-t { font: 600 15px/1.35 var(--fd); letter-spacing: -.015em; }
+  .in-res-k { font: 500 12.5px var(--fu); color: var(--wm); white-space: nowrap; }
+  .in-res-row:hover svg { stroke: var(--ac); }
+  .in-res-row:hover .in-res-t { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--sx-line-2); }
+  .in-res-row:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; border-radius: 6px; }
+
+  @media (max-width: 1023px) {
+    .hm-ins-grid { grid-template-columns: minmax(0, 1fr); }
+    .in-preview { display: none; }
+  }
+  @media (max-width: 560px) {
+    .in-post { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+    .in-meta { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { .in-page, .in-title, .in-post::before { transition: none; } }
+</style>
+
+<script>
+  const ins = document.querySelector<HTMLElement>('[data-ins]');
+  if (ins) {
+    const rows = [...ins.querySelectorAll<HTMLElement>('[data-ins-i]')];
+    const pages = [...ins.querySelectorAll<HTMLElement>('[data-ins-page]')];
+    const show = (i: number) => {
+      rows.forEach((r, j) => r.classList.toggle('is-on', j === i));
+      pages.forEach((p, j) => p.classList.toggle('is-on', j === i));
+    };
+    rows.forEach((r, i) => {
+      r.addEventListener('pointerenter', () => show(i));
+      r.addEventListener('focus', () => show(i));
+    });
+  }
+</script>

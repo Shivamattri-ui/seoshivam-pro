@@ -95,8 +95,8 @@ const pvFig = (key: string, on = false) => {
 <header class="hd" id="mainNav">
   <div class="hd-shell">
     <div class="hd-bar">
-      <a href="/" class="hd-logo" aria-label="Shivam Attri, home">
-        <span class="hd-logo-s" id="logoScramble">Shivam</span><span class="hd-logo-e">Attri</span>
+      <a href="/" class="hd-logo wm" aria-label="Shivam Attri, home">
+        <span class="wm-s" id="logoScramble">Shivam</span> <span class="wm-e">Attri</span>
       </a>
 
       <nav class="hd-nav" aria-label="Main">
@@ -115,7 +115,7 @@ const pvFig = (key: string, on = false) => {
           <svg class="hd-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
           <svg class="hd-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg>
         </button>
-        <a href="/contact" class="btn-p hd-cta">Work with me<Fragment set:html={arrow} /></a>
+        <a href="/contact" class="btn-p hd-cta">Work with me</a>
         <button type="button" class="hd-burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobMenu"><span></span><span></span></button>
       </div>
     </div>
@@ -226,7 +226,7 @@ const pvFig = (key: string, on = false) => {
     </div>
     <a href="/about" class="hd-sheet-a" style="--i:4" aria-current={section === 'about' ? 'page' : undefined}>About</a>
     <div class="hd-sheet-foot" style="--i:5">
-      <a href="/contact" class="btn-p hd-sheet-cta">Work with me<Fragment set:html={arrow} /></a>
+      <a href="/contact" class="btn-p hd-sheet-cta">Work with me</a>
       <p class="hd-sheet-note"><span class="adot"></span>Gurugram, India · Available globally</p>
     </div>
   </div>
@@ -246,9 +246,9 @@ html.light .hd,html.light .hd-sheet{--hd-line:rgba(26,23,20,.1);--hd-line2:rgba(
 .hd-shell{position:relative;max-width:1280px;margin:0 auto;padding:0 clamp(14px,2.4vw,32px)}
 
 .hd-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 auto;max-width:1240px;
-  padding:8px 0;border:1px solid transparent;border-radius:999px;background:transparent;
+  padding:8px 0;border:1px solid transparent;border-radius:17px;background:transparent;
   transition:max-width .7s var(--hd-ease),padding .5s var(--hd-ease),background-color .35s,border-color .35s,box-shadow .45s}
-.hd.sc .hd-bar,.hd.is-open .hd-bar{max-width:980px;padding:7px 7px 7px 22px;background:var(--hd-pill);border-color:var(--hd-line);box-shadow:var(--hd-shadow)}
+.hd.sc .hd-bar,.hd.is-open .hd-bar{max-width:980px;padding:7px 7px 7px 20px;background:var(--hd-pill);border-color:var(--hd-line);box-shadow:var(--hd-shadow)}
 /* Desktop only: frosted pill so page text never shows through. Phones keep the plain fill. */
 @media (hover:hover) and (pointer:fine) and (min-width:961px){
   .hd{--hd-pill:rgba(14,14,15,.82)}
@@ -263,14 +263,14 @@ html.light .hd,html.light .hd-sheet{--hd-line:rgba(26,23,20,.1);--hd-line2:rgba(
 .hd-list>li:nth-child(4){animation-delay:.2s}.hd-list>li:nth-child(5){animation-delay:.24s}.hd-list>.hd-glide{animation:none}.hd-right>*{animation-delay:.28s}
 
 /* ── Logo ── */
-.hd-logo{display:inline-flex;align-items:baseline;gap:5px;text-decoration:none;flex-shrink:0;font-family:var(--fd);font-weight:700;font-size:19px;letter-spacing:-.045em;line-height:1;font-synthesis-style:none}
-.hd-logo-s{color:var(--hd-ink);min-width:3.6em}
-.hd-logo-e{color:var(--ac)}
+/* name wordmark: shared .wm / .wm-s / .wm-e rules live in global.css (the footer uses them too) */
+.hd-logo{flex-shrink:0;font-size:21px;color:var(--hd-ink);border-radius:8px}
+.hd-logo:focus-visible{outline:2px solid var(--ac);outline-offset:6px}
 
 /* ── Nav items + gliding highlight ── */
 .hd-nav{position:relative;flex:1;display:flex;justify-content:center}
 .hd-list{position:relative;z-index:1;display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
-.hd-item{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:999px;
+.hd-item{all:unset;box-sizing:border-box;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;
   font:500 14.5px/1 var(--fd);letter-spacing:-.015em;color:var(--hd-dim);transition:color .2s}
 .hd-item:hover,.hd-item[aria-expanded="true"]{color:var(--hd-ink)}
 .hd-item[aria-current]{color:var(--hd-ink)}
@@ -278,13 +278,13 @@ html.light .hd,html.light .hd-sheet{--hd-line:rgba(26,23,20,.1);--hd-line2:rgba(
 .hd-item:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .hd-chev{width:10px;height:6px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.55;transition:rotate .35s var(--hd-ease)}
 .hd-item[aria-expanded="true"] .hd-chev{rotate:180deg;opacity:1}
-.hd-glide{position:absolute;z-index:-1;top:0;left:0;height:100%;width:var(--gw,0px);translate:var(--gx,0px) 0;border-radius:999px;background:var(--hd-hover);opacity:0;pointer-events:none;
+.hd-glide{position:absolute;z-index:-1;top:0;left:0;height:100%;width:var(--gw,0px);translate:var(--gx,0px) 0;border-radius:9px;background:var(--hd-hover);opacity:0;pointer-events:none;
   transition:translate .45s var(--hd-ease),width .45s var(--hd-ease),opacity .25s}
 .hd-nav.is-glide .hd-glide{opacity:1}
 
 /* ── Right side ── */
 .hd-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.hd-theme{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--hd-dim);border:1px solid var(--hd-line);transition:color .2s,border-color .2s,background-color .2s}
+.hd-theme{all:unset;box-sizing:border-box;cursor:pointer;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;color:var(--hd-dim);border:1px solid var(--hd-line);transition:color .2s,border-color .2s,background-color .2s}
 .hd-theme:hover{color:var(--hd-ink);border-color:var(--hd-line2);background:var(--hd-hover)}
 .hd-theme:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 .hd-theme svg{grid-area:1/1;width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:opacity .35s,rotate .5s var(--hd-ease),scale .5s var(--hd-ease)}
@@ -292,9 +292,17 @@ html.light .hd,html.light .hd-sheet{--hd-line:rgba(26,23,20,.1);--hd-line2:rgba(
 html.light .hd-moon{opacity:0;rotate:90deg;scale:.6}
 html.light .hd-sun{opacity:1;rotate:0deg;scale:1}
 .hd-theme.theme-switching{pointer-events:none}
-.hd-cta.btn-p{padding:11px 18px 11px 20px;font-family:var(--fd);font-size:14px;font-weight:600;letter-spacing:-.01em;gap:8px}
+/* Solid ink button, the same ink as the brand tile: cream in dark mode, near-black in light. No gradient, glow or arrow. */
+.hd-cta.btn-p,.hd-sheet-cta.btn-p{justify-content:center;height:38px;padding:0 17px;border-radius:10px;background:var(--hd-ink);color:var(--bg);
+  font:600 14px/1 var(--fd);letter-spacing:-.015em;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(0,0,0,.16),0 1px 2px rgba(0,0,0,.5),0 10px 20px -12px rgba(0,0,0,.8);
+  transition:background-color .2s,scale .15s}
+html.light .hd-cta.btn-p,html.light .hd-sheet-cta.btn-p{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(26,23,20,.32),0 10px 20px -12px rgba(26,23,20,.55)}
+.hd-cta.btn-p::before,.hd-sheet-cta.btn-p::before{display:none}
+.hd-cta.btn-p:hover,.hd-sheet-cta.btn-p:hover{opacity:1;transform:none;background:color-mix(in srgb,var(--hd-ink) 86%,var(--bg))}
+.hd-cta.btn-p:active,.hd-sheet-cta.btn-p:active{scale:.97}
+.hd-cta:focus-visible,.hd-sheet-cta:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .hd-arr{width:13px;height:13px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:translate .35s var(--hd-ease)}
-.hd-cta:hover .hd-arr{translate:3px 0}
 
 /* ── Shared dropdown ── */
 .hd-mega{position:absolute;left:0;right:0;top:100%;display:flex;justify-content:center;padding-top:10px;pointer-events:none}
@@ -376,7 +384,7 @@ html.light .hd-pv-note{box-shadow:0 14px 28px -14px rgba(26,23,20,.3)}
 .hd-post-t{font:600 14.5px/1.3 var(--fd);letter-spacing:-.02em;color:var(--hd-ink)}
 
 /* ── Burger + mobile sheet ── */
-.hd-burger{all:unset;box-sizing:border-box;cursor:pointer;display:none;position:relative;width:40px;height:40px;border-radius:50%;border:1px solid var(--hd-line)}
+.hd-burger{all:unset;box-sizing:border-box;cursor:pointer;display:none;position:relative;width:40px;height:40px;border-radius:10px;border:1px solid var(--hd-line)}
 .hd-burger span{position:absolute;left:12px;right:12px;height:1.6px;border-radius:2px;background:var(--hd-ink);transition:translate .45s var(--hd-ease),rotate .45s var(--hd-ease)}
 .hd-burger span:nth-child(1){top:15px}.hd-burger span:nth-child(2){top:22px}
 .hd-burger.open span:nth-child(1){translate:0 3.5px;rotate:45deg}
@@ -408,7 +416,7 @@ html.light .hd-pv-note{box-shadow:0 14px 28px -14px rgba(26,23,20,.3)}
 .hd-sl small{display:block;font:400 13px/1.4 var(--fd);color:var(--wd);margin-top:2px}
 .hd-sl--all{align-items:center;gap:8px;font:600 14.5px var(--fd);color:var(--ac);padding-top:12px}
 .hd-sheet-foot{margin-top:28px;display:flex;flex-direction:column;gap:16px}
-.hd-sheet-cta.btn-p{justify-content:center;width:100%;padding:16px 24px;font-family:var(--fd);font-size:16px;font-weight:600}
+.hd-sheet-cta.btn-p{width:100%;height:54px;border-radius:12px;font-size:16px}
 .hd-sheet-note{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font:500 13px var(--fd);color:var(--wd)}
 
 /* ── Breakpoints ── */
@@ -420,7 +428,7 @@ html.light .hd-pv-note{box-shadow:0 14px 28px -14px rgba(26,23,20,.3)}
   .hd-nav,.hd-cta,.hd-mega{display:none}
   .hd-burger{display:block}
   .hd-bar{padding:8px 0}
-  .hd.sc .hd-bar,.hd.sheet-open .hd-bar{padding:6px 6px 6px 18px;background:var(--hd-pill);border-color:var(--hd-line);box-shadow:var(--hd-shadow)}
+  .hd.sc .hd-bar,.hd.sheet-open .hd-bar{padding:6px 6px 6px 16px;background:var(--hd-pill);border-color:var(--hd-line);box-shadow:var(--hd-shadow)}
 }
 @media (prefers-reduced-motion:reduce){
   .hd *,.hd-sheet,.hd-sheet *{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}
@@ -621,6 +629,10 @@ const logoEl = document.getElementById('logoScramble');
 const ORIG = 'Shivam';
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz';
 function scramble(el: HTMLElement, text: string) {
+  if (el.dataset.busy) return;
+  el.dataset.busy = '1';
+  // lock the width so random letters never push "Attri" around
+  el.style.width = `${el.getBoundingClientRect().width}px`;
   let f = 0;
   const id = setInterval(() => {
     el.textContent = text.split('').map((c, i) => {
@@ -629,10 +641,10 @@ function scramble(el: HTMLElement, text: string) {
       return CHARS[Math.floor(Math.random() * CHARS.length)];
     }).join('');
     f++;
-    if (f >= 20) { clearInterval(id); el.textContent = text; }
+    if (f >= 20) { clearInterval(id); el.textContent = text; el.style.width = ''; delete el.dataset.busy; }
   }, 28);
 }
-logoEl?.parentElement?.addEventListener('mouseenter', () => { if (logoEl) scramble(logoEl, ORIG); });
+logoEl?.closest('a')?.addEventListener('mouseenter', () => { if (logoEl) scramble(logoEl, ORIG); });
 
 // ── Theme toggle ──────────────────────────────────────────────
 // The Layout inline boot script in <head> is the single source of truth

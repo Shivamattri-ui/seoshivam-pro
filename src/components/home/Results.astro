@@ -1,0 +1,285 @@
+---
+/**
+ * Homepage: client results, one screen. Real screenshots only.
+ * Leads are HubSpot form leads (never "client-reported"); no counting phrases.
+ *
+ * Left: the heading and the cases as a vertical list. The open case advances on its own
+ * (a line fills under it) until the visitor picks one. Right: the open case. The lead
+ * number counts up, and its screenshots sit as a deck: the front one is big enough to
+ * read, the one behind swaps forward on a timer or a click, and any of them opens full
+ * size. Screenshots show the tool and the dates, so the text does not repeat them.
+ */
+const cases = [
+  {
+    id: 'frt', tab: 'Ocean freight company · USA', from: 5, to: 130, suffix: '',
+    metrics: ['Google AI clicks 17 → 665', 'Copilot citations 1.3K → 42.1K', 'Average Google position 13.5 → 9.8'],
+    did: 'SEO, AEO and GEO, plus a full website rebuild', link: null,
+    shots: [
+      { src: '/proof/nvocc-usa-google-ai.jpg', w: 1400, h: 709, alt: 'Search Console Generative AI features report for a US ocean freight company: 665 clicks against 17 in the previous 6 months' },
+      { src: '/proof/nvocc-usa-copilot.jpg', w: 1400, h: 682, alt: 'Bing Webmaster Tools AI Performance report for the same company: 42.1K Copilot citations' },
+    ],
+  },
+  {
+    id: 'plat', tab: 'Software platform · Australia', from: 15, to: 70, suffix: '+',
+    metrics: ['Organic clicks 240 → 2,200 a month', "4.45K clicks from Google's AI answers"],
+    did: 'A new website, content around the topics their buyers search, and PR', link: null,
+    shots: [
+      { src: '/proof/platform-au-google-ai.jpg', w: 1400, h: 612, alt: 'Search Console Generative AI features report for a software platform in Australia: 4.45K clicks' },
+    ],
+  },
+  {
+    id: 'scaf', tab: 'Scaffolding company · UK', from: 2, to: 40, suffix: '+',
+    metrics: ['9.3K Copilot citations', '21.1K Google AI impressions'],
+    did: 'SEO and AEO', link: { t: 'SEO for contractors', href: '/industries/seo-for-contractors' },
+    shots: [
+      { src: '/proof/scaffolding-uk-copilot.jpg', w: 1300, h: 800, alt: 'Bing Webmaster Tools AI Performance report for a UK scaffolding company: 9.3K Copilot citations' },
+      { src: '/proof/scaffolding-uk-google-ai.jpg', w: 1300, h: 800, alt: 'Search Console Generative AI features report for the same company: 21.1K impressions' },
+    ],
+  },
+];
+---
+
+<section class="sx-sec hm-screen hm-res" id="results" aria-labelledby="hm-res-h" data-res>
+  <div class="sx-wrap hm-res-grid" data-hm-tabs>
+    <div class="hm-res-side">
+      <h2 class="sx-h2" id="hm-res-h">Leads, not just traffic.<br><span>From Google and AI answers.</span></h2>
+
+      <div class="hm-res-list" role="tablist" aria-label="Client results" aria-orientation="vertical">
+        {cases.map((c, i) => (
+          <button class="hm-res-tab" role="tab" type="button" id={`hm-res-t-${c.id}`} aria-controls={`hm-res-p-${c.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>
+            <span class="hm-res-tab-k">{c.tab}</span>
+            <span class="hm-res-tab-v">{c.from} → {c.to}{c.suffix} <small>leads a month</small></span>
+            <i class="hm-res-tab-bar" aria-hidden="true"><i></i></i>
+          </button>
+        ))}
+      </div>
+
+      <p class="hm-res-more">More <a class="hm-link" href="/work">AI SEO case studies</a></p>
+    </div>
+
+    <div class="hm-res-main">
+      {cases.map((c, i) => (
+        <div class="hm-panel hm-res-p" role="tabpanel" id={`hm-res-p-${c.id}`} aria-labelledby={`hm-res-t-${c.id}`} hidden={i !== 0} tabindex="0">
+          <div class="hm-res-top">
+            <p class="hm-res-big">
+              <span>{c.from}</span><span class="hm-res-arrow" aria-label="to">→</span><span data-res-to={c.to} data-res-suffix={c.suffix}>{c.to}{c.suffix}</span>
+              <small>leads a month</small>
+            </p>
+            <ul class="hm-res-metrics">
+              {c.metrics.map((m) => <li>{m}</li>)}
+            </ul>
+          </div>
+
+          <div class={`hm-res-deck${c.shots.length > 1 ? ' is-pair' : ''}`} data-res-deck style={`--ar:${Math.max(...c.shots.map((s) => s.h / s.w)).toFixed(4)}`}>
+            {c.shots.map((s, j) => (
+              <figure class={`hm-res-shot ${j === 0 ? 'is-front' : 'is-back'}`} data-res-shot>
+                <img src={s.src} width={s.w} height={s.h} alt={s.alt} loading="lazy" decoding="async" />
+                <button class="hm-res-zoom" type="button" data-res-zoom aria-label={`Open full size: ${s.alt}`}>
+                  <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M12.6 12.6L17 17M8.5 6v5M6 8.5h5" /></svg>
+                </button>
+              </figure>
+            ))}
+          </div>
+
+          <p class="hm-res-did"><b>What I did:</b> {c.did}{c.link && <>. <a class="hm-link" href={c.link.href}>{c.link.t}</a></>}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <dialog class="hm-lb" data-res-lb aria-label="Screenshot, full size">
+    <img src="" alt="" data-res-lb-img />
+    <form method="dialog"><button class="hm-lb-x" type="submit" aria-label="Close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg></button></form>
+  </dialog>
+</section>
+
+<style is:global>
+  .hm-res-grid { display: grid; grid-template-columns: minmax(0, 4.4fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: stretch; }
+  .hm-res-side { display: flex; flex-direction: column; }
+  .hm .hm-res-side .sx-h2 { margin: 0 0 clamp(24px, 4.4vh, 44px); font-size: clamp(34px, min(3.6vw, 6.4vh), 56px); }
+
+  /* the cases, as a list */
+  .hm-res-list { display: grid; border-top: 1px solid var(--sx-line); }
+  .hm-res-tab { position: relative; display: grid; gap: 4px; padding: clamp(14px, 2.2vh, 20px) 0; border: 0; border-bottom: 1px solid var(--sx-line); background: none; text-align: left; cursor: pointer; color: var(--wm); }
+  .hm-res-tab-k { font: 600 15px/1.3 var(--fu); letter-spacing: -.01em; color: inherit; transition: color .25s ease; }
+  .hm-res-tab-v { font: 700 clamp(22px, 2vw, 28px)/1.1 var(--fd); letter-spacing: -.035em; color: inherit; font-variant-numeric: tabular-nums; transition: color .25s ease; }
+  .hm-res-tab-v small { font: 500 14px var(--fd); letter-spacing: 0; color: var(--wm); }
+  .hm-res-tab:hover { color: var(--wd); }
+  .hm-res-tab[aria-selected="true"] { color: var(--w); }
+  .hm-res-tab[aria-selected="true"] .hm-res-tab-v { color: var(--w); }
+  .hm-res-tab:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; border-radius: 6px; }
+  .hm-res-tab-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+  .hm-res-tab-bar i { position: absolute; inset: 0; background: var(--w); transform: scaleX(0); transform-origin: left; }
+  .hm-res-tab[aria-selected="true"] .hm-res-tab-bar i { transform: scaleX(1); }
+  .hm-res.is-auto .hm-res-tab[aria-selected="true"] .hm-res-tab-bar i { animation: resProg var(--res-dwell, 9s) linear both; }
+  .hm-res.is-auto.is-paused .hm-res-tab[aria-selected="true"] .hm-res-tab-bar i { animation-play-state: paused; }
+  @keyframes resProg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .hm-res-more { margin: auto 0 0; padding-top: 24px; font: 500 15px var(--fd); color: var(--wd); }
+
+  /* the open case */
+  .hm-res-main { position: relative; min-width: 0; display: grid; }
+  .hm-res-p { grid-area: 1 / 1; display: flex; flex-direction: column; min-height: 0; outline: none; }
+  .hm-res-p[hidden] { display: none; }
+  .hm-res-p:focus-visible { outline: 2px solid var(--ac); outline-offset: 8px; border-radius: 12px; }
+  .hm-res-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: end; padding-bottom: clamp(16px, 2.6vh, 24px); border-bottom: 1px solid var(--sx-line); }
+  .hm-res-big { display: grid; grid-template-columns: auto auto auto; align-items: baseline; column-gap: .14em; margin: 0; font: 700 clamp(60px, min(7vw, 12vh), 112px)/.86 var(--fd); letter-spacing: -.06em; color: var(--w); font-synthesis-style: none; font-variant-numeric: tabular-nums; }
+  .hm-res-big small { grid-column: 1 / -1; margin-top: 10px; font: 600 16px/1.2 var(--fd); letter-spacing: -.01em; color: var(--wd); }
+  .hm-res-arrow { color: var(--ac); font-weight: 500; font-size: .56em; }
+  .hm-res-metrics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; justify-self: end; }
+  .hm-res-metrics li { display: flex; align-items: center; gap: 10px; font: 500 15px/1.35 var(--fd); color: var(--w); }
+  .hm-res-metrics li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--ac); flex: none; }
+  .hm-res-did { margin: 0 0 auto; padding-top: clamp(12px, 2vh, 18px); font: 400 15px/1.55 var(--fd); color: var(--wd); }
+  .hm-res-did b { color: var(--w); font-weight: 600; }
+
+  /* the screenshot deck */
+  .hm-res-deck { position: relative; width: 100%; margin-top: auto; padding-top: clamp(18px, 3vh, 30px); perspective: 1800px; }
+  .hm-res-deck::before { content: ''; display: block; padding-top: calc(var(--ar) * 94% + 7%); }
+  .hm-res-shot { position: absolute; left: 0; bottom: 0; width: 94%; margin: 0; border-radius: 14px; overflow: hidden; background: #fff;
+    border: 1px solid var(--sx-line-2); box-shadow: 0 2px 4px rgba(0,0,0,.2), 0 50px 90px -40px rgba(0,0,0,.9);
+    transform-origin: 50% 100%; transition: transform .8s cubic-bezier(.65,0,.35,1), filter .8s ease, opacity .5s ease; }
+  html.light .hm-res-shot { box-shadow: 0 2px 4px rgba(26,23,20,.06), 0 44px 80px -40px rgba(26,23,20,.42); }
+  .hm-res-shot img { display: block; width: 100%; height: auto; }
+  .hm-res-deck:not(.is-pair) .hm-res-shot { width: 100%; transform-origin: 50% 100%; transform: rotateX(4deg); }
+  .hm-res-deck:not(.is-pair)::before { padding-top: calc(var(--ar) * 100% + 2%); }
+  .hm-res-deck.is-pair .hm-res-shot.is-front { z-index: 2; transform: none; }
+  .hm-res-deck.is-pair .hm-res-shot.is-back { z-index: 1; transform: translate3d(6.4%, -11%, -60px) rotateY(-4deg); filter: brightness(.82) saturate(.8); cursor: pointer; }
+  html.light .hm-res-deck.is-pair .hm-res-shot.is-back { filter: brightness(.94) saturate(.85); }
+  .hm-res-deck.is-pair .hm-res-shot.is-back:hover { transform: translate3d(6.4%, -13%, -40px) rotateY(-4deg); }
+  .hm-res-zoom { position: absolute; right: 12px; top: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 0; cursor: zoom-in;
+    background: rgba(17,17,17,.82); color: #F5F2EC; opacity: 0; transition: opacity .25s ease; }
+  .hm-res-zoom svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; }
+  .hm-res-shot.is-front .hm-res-zoom, .hm-res-deck:not(.is-pair) .hm-res-zoom { opacity: .9; }
+  .hm-res-zoom:hover, .hm-res-zoom:focus-visible { opacity: 1; }
+  .hm-res-zoom:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .hm-res-shot.is-back .hm-res-zoom { pointer-events: none; }
+  .hm-res-shot.is-front img, .hm-res-deck:not(.is-pair) .hm-res-shot img { cursor: zoom-in; }
+
+  /* a case opening: the deck deals in from the right */
+  .hm-res-p.is-in .hm-res-shot { animation: resDeal .9s cubic-bezier(.16,1,.3,1) both; }
+  .hm-res-p.is-in .hm-res-shot.is-back { animation-delay: .1s; }
+  @keyframes resDeal { from { opacity: 0; translate: 18% 6%; rotate: y -14deg; } to { opacity: 1; translate: 0 0; rotate: y 0deg; } }
+  .hm-res-p.is-in .hm-res-metrics li { animation: resUp .6s cubic-bezier(.16,1,.3,1) both; }
+  .hm-res-p.is-in .hm-res-metrics li:nth-child(2) { animation-delay: .08s; }
+  .hm-res-p.is-in .hm-res-metrics li:nth-child(3) { animation-delay: .16s; }
+  @keyframes resUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  /* full size view */
+  .hm-lb { width: min(94vw, 1400px); max-height: 92vh; padding: 0; border: 0; border-radius: 14px; background: #fff; overflow: auto; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+  .hm-lb::backdrop { background: rgba(8,8,8,.78); backdrop-filter: blur(4px); }
+  .hm-lb img { display: block; width: 100%; height: auto; }
+  .hm-lb form { position: absolute; top: 12px; right: 12px; margin: 0; }
+  .hm-lb-x { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 0; background: #111; color: #F5F2EC; cursor: pointer; }
+  .hm-lb-x svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .hm-lb-x:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+
+  @media (min-width: 1024px) {
+    .hm-res-deck { width: min(100%, calc((100svh - 330px) * 1.4)); }
+  }
+  @media (max-width: 1023px) {
+    .hm-res-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+    .hm-res-more { margin-top: 0; padding-top: 16px; }
+    .hm-res-top { grid-template-columns: minmax(0, 1fr); align-items: start; }
+    .hm-res-metrics { justify-self: start; }
+    .hm-res-deck { padding-top: 0; perspective: none; display: grid; gap: 14px; }
+    .hm-res-deck::before { display: none; }
+    .hm-res-shot, .hm-res-deck:not(.is-pair) .hm-res-shot { position: relative; width: 100%; top: auto; transform: none !important; filter: none !important; }
+    .hm-res-zoom { opacity: .9; pointer-events: auto !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hm-res-shot, .hm-res-tab-v, .hm-res-tab-k { transition: none; }
+    .hm-res-p.is-in .hm-res-shot, .hm-res-p.is-in .hm-res-metrics li { animation: none; }
+    .hm-res.is-auto .hm-res-tab[aria-selected="true"] .hm-res-tab-bar i { animation: none; }
+  }
+</style>
+
+<script>
+  import '../../scripts/home-tabs';
+
+  const res = document.querySelector<HTMLElement>('[data-res]');
+  if (res) setupResults(res);
+
+  function setupResults(res: HTMLElement) {
+    const root = res.querySelector<HTMLElement>('[data-hm-tabs]')!;
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const lb = res.querySelector<HTMLDialogElement>('[data-res-lb]')!;
+    const lbImg = res.querySelector<HTMLImageElement>('[data-res-lb-img]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desk = matchMedia('(min-width: 1024px)');
+    let swapT = 0, seen = false, userPicked = false;
+
+    // the lead number counts up when its case opens
+    const count = (panel: HTMLElement) => {
+      const el = panel.querySelector<HTMLElement>('[data-res-to]');
+      if (!el) return;
+      const to = Number(el.dataset.resTo), suffix = el.dataset.resSuffix || '';
+      if (reduce) { el.textContent = to + suffix; return; }
+      const t0 = performance.now(), dur = 1100;
+      const step = (t: number) => {
+        const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = Math.round(to * e) + (k === 1 ? suffix : '');
+        if (k < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    };
+
+    // the screenshot behind comes forward on a timer, or when clicked
+    const swap = (deck: HTMLElement) => {
+      const front = deck.querySelector<HTMLElement>('.is-front'), back = deck.querySelector<HTMLElement>('.is-back');
+      if (!front || !back) return;
+      front.classList.replace('is-front', 'is-back');
+      back.classList.replace('is-back', 'is-front');
+    };
+    const openPanel = () => res.querySelector<HTMLElement>('.hm-res-p:not([hidden])');
+    const loopSwap = () => {
+      clearInterval(swapT);
+      if (reduce || !desk.matches || !seen) return;
+      swapT = window.setInterval(() => { const d = openPanel()?.querySelector<HTMLElement>('.hm-res-deck.is-pair'); if (d) swap(d); }, 4500);
+    };
+
+    res.querySelectorAll<HTMLElement>('[data-res-deck]').forEach((deck) => {
+      deck.addEventListener('click', (e) => {
+        const shot = (e.target as HTMLElement).closest<HTMLElement>('[data-res-shot]');
+        if (!shot) return;
+        if (shot.classList.contains('is-back') && desk.matches) { swap(deck); loopSwap(); return; }
+        const img = shot.querySelector('img')!;
+        lbImg.src = img.currentSrc || img.src; lbImg.alt = img.alt;
+        (window as any).__lenis?.stop();
+        lb.showModal();
+      });
+    });
+    lb.addEventListener('close', () => (window as any).__lenis?.start());
+    lb.addEventListener('click', (e) => { if (e.target === lb) lb.close(); });
+
+    // the open case moves on by itself until the visitor picks one
+    const dwell = () => res.classList.toggle('is-auto', !reduce && !userPicked && seen);
+    res.addEventListener('animationend', (e) => {
+      if ((e as AnimationEvent).animationName !== 'resProg' || userPicked) return;
+      const i = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true');
+      tabs[(i + 1) % tabs.length].click();
+    });
+    tabs.forEach((t) => t.addEventListener('pointerdown', () => { userPicked = true; res.classList.remove('is-auto'); }));
+    tabs.forEach((t) => t.addEventListener('keydown', () => { userPicked = true; res.classList.remove('is-auto'); }));
+    const main = res.querySelector<HTMLElement>('.hm-res-main')!;
+    main.addEventListener('pointerenter', () => res.classList.add('is-paused'));
+    main.addEventListener('pointerleave', () => res.classList.remove('is-paused'));
+    main.addEventListener('focusin', () => res.classList.add('is-paused'));
+    main.addEventListener('focusout', () => res.classList.remove('is-paused'));
+
+    root.addEventListener('hm:tab', () => {
+      const p = openPanel();
+      if (p) count(p);
+      loopSwap();
+      // restart the progress line on the newly open case
+      if (res.classList.contains('is-auto')) { res.classList.remove('is-auto'); void res.offsetWidth; res.classList.add('is-auto'); }
+    });
+
+    new IntersectionObserver(([en]) => {
+      const was = seen;
+      seen = en.isIntersecting;
+      if (seen && !was) { const p = openPanel(); if (p) { p.classList.remove('is-in'); void p.offsetWidth; p.classList.add('is-in'); count(p); } }
+      dwell();
+      loopSwap();
+    }, { threshold: .4 }).observe(res);
+  }
+</script>

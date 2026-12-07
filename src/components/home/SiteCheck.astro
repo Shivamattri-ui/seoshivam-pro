@@ -1,0 +1,397 @@
+---
+/**
+ * Homepage "Old website?" live check, one screen. Only the visitor's site: no comparison
+ * with this one. Desktop visitors get Google's desktop test in a browser frame; phones get
+ * the mobile test in a phone frame. A switch flips the screen to what AI crawlers get
+ * (raw HTML text, plus which crawlers robots.txt lets in).
+ *
+ * Data: /api/site-check (part=basic: crawlers + raw text; part=speed&strategy=...: Google
+ * PageSpeed with its filmstrip). Before a check the screen shows a sample page being read,
+ * never an empty frame. Global styles, wc- prefix (states are set by JS).
+ */
+const bots = [
+  { id: 'GPTBot', icon: '/icons/chatgpt-icon.svg' },
+  { id: 'ClaudeBot', icon: '/icons/claude-icon.svg' },
+  { id: 'PerplexityBot', icon: '/icons/perplexity-icon.svg' },
+];
+---
+
+<section class="sx-sec hm-screen wc" id="site-check" aria-labelledby="wc-h" data-wc data-own="seoshivam.pro">
+  <div class="sx-wrap wc-grid">
+    <div class="wc-left">
+      <h2 class="sx-h2" id="wc-h">Old website?<br><span>See what Google and AI get.</span></h2>
+      <p class="wc-deck">Type your web address. Google loads your site on its own speed test, and you see the text AI crawlers get from the same page.</p>
+
+      <form class="wc-form" data-wc-form novalidate>
+        <label class="wc-field">
+          <span class="sx-sr">Your website address</span>
+          <span class="wc-pre" aria-hidden="true">https://</span>
+          <input name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="yourcompany.com" required maxlength="200" data-wc-input />
+        </label>
+        <button class="hb hb-ink" type="submit" data-wc-go>Check my site</button>
+      </form>
+      <p class="wc-err" role="alert" data-wc-err hidden></p>
+
+      <dl class="wc-stats" aria-live="polite">
+        <div><dt>Google speed score</dt><dd data-wc-score>–</dd></div>
+        <div><dt>Main content shows</dt><dd data-wc-lcp>–</dd></div>
+        <div><dt>Words AI crawlers get</dt><dd data-wc-words-stat>–</dd></div>
+        <div><dt>AI crawlers let in</dt><dd data-wc-bots-stat>–</dd></div>
+      </dl>
+
+      <div class="wc-verdict" data-wc-verdict hidden>
+        <p data-wc-verdict-text aria-live="polite"></p>
+        <a class="hb hb-ink" href="#contact" data-open-brief="new-website">Get a new website</a>
+        <span class="wc-price">Starts at $799</span>
+      </div>
+    </div>
+
+    <div class="wc-right">
+      <div class="wc-device" data-wc-device data-kind="desktop" data-screen="idle" data-view="people">
+        <div class="wc-bar" aria-hidden="true">
+          <span class="wc-dots"><i></i><i></i><i></i></span>
+          <span class="wc-url" data-wc-host>yourcompany.com</span>
+        </div>
+        <div class="wc-notch" aria-hidden="true"></div>
+        <div class="wc-screen">
+          <!-- idle + loading: a sample page being read, so the frame is never empty -->
+          <div class="wc-sample" aria-hidden="true">
+            <div class="wc-s-nav"><b></b><i></i><i></i><i></i></div>
+            <div class="wc-s-hero"><span style="--lw:72%"></span><span style="--lw:54%"></span><span class="is-sub" style="--lw:80%"></span><span class="is-sub" style="--lw:62%"></span><em></em></div>
+            <div class="wc-s-tiles"><i></i><i></i><i></i></div>
+            <div class="wc-s-scan"></div>
+          </div>
+          <p class="wc-msg" data-wc-msg>Your site loads here</p>
+          <img class="wc-shot" alt="" data-wc-shot hidden />
+          <div class="wc-ai" data-wc-ai>
+            <ul class="wc-bots">
+              {bots.map((b) => (
+                <li data-bot={b.id} data-state="idle">
+                  <img src={b.icon} alt="" width="16" height="16" loading="lazy" decoding="async" />
+                  <span>{b.id}</span>
+                  <em data-wc-bot-state>…</em>
+                </li>
+              ))}
+            </ul>
+            <p class="wc-ai-count"><b data-wc-words>…</b> <span data-wc-words-unit>words in the HTML</span></p>
+            <p class="wc-ai-text" data-wc-text></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="wc-under">
+        <div class="wc-switch" role="group" aria-label="Choose a view">
+          <button type="button" data-view-btn="people" aria-pressed="true">What people see</button>
+          <button type="button" data-view-btn="ai" aria-pressed="false">What AI gets</button>
+        </div>
+        <p class="wc-fine" data-wc-fine>Speed test by Google PageSpeed Insights.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .wc-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 4vw, 72px); align-items: center; }
+  .wc-left .sx-h2 { margin-bottom: 18px; }
+  .wc-deck { margin: 0 0 24px; max-width: 30em; font: 400 15.5px/1.65 var(--fd); color: var(--wd); }
+
+  .wc-form { display: flex; gap: 8px; padding: 6px; border-radius: 14px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); box-shadow: 0 20px 40px -26px rgba(0,0,0,.8); }
+  html.light .wc-form { background: #fff; box-shadow: 0 20px 40px -28px rgba(26,23,20,.3); }
+  .wc-field { flex: 1; min-width: 0; display: flex; align-items: center; gap: 2px; padding-left: 12px; }
+  .wc-pre { font: 500 14px var(--fm); color: var(--wm); }
+  .wc-field input { flex: 1; min-width: 0; height: 46px; border: 0; background: transparent; color: var(--w); font: 500 15px var(--fm); outline: 0; }
+  .wc-field input::placeholder { color: var(--wm); }
+  .wc-form:focus-within { border-color: var(--wd); }
+  .wc-form .hb { height: 46px; }
+  .wc-err { margin: 10px 2px 0; font: 500 14px var(--fd); color: var(--red); }
+
+  .wc-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin: 22px 0 0; border-radius: 16px; overflow: hidden; border: 1px solid var(--sx-line); background: var(--sx-line); }
+  .wc-stats div { padding: 14px 16px; background: var(--bg); }
+  .wc-stats dt { font: 500 12.5px/1.3 var(--fd); color: var(--wd); }
+  .wc-stats dd { margin: 6px 0 0; font: 700 clamp(22px, 2vw, 28px)/1 var(--fd); letter-spacing: -.04em; color: var(--w); font-variant-numeric: tabular-nums; }
+  .wc-stats dd small { display: block; margin-top: 4px; font: 500 12px/1.3 var(--fd); letter-spacing: 0; color: var(--red); }
+  .wc-stats dd[data-grade="good"] { color: #22C55E; } .wc-stats dd[data-grade="ok"] { color: #F5A524; } .wc-stats dd[data-grade="poor"] { color: var(--red); }
+  html.light .wc-stats dd[data-grade="good"] { color: #0E7A3E; } html.light .wc-stats dd[data-grade="ok"] { color: #B26A00; }
+
+  .wc-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 18px; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); }
+  .wc-verdict p { flex: 1 1 100%; margin: 0; font: 600 15px/1.5 var(--fd); color: var(--w); }
+  .wc-price { font: 500 14px var(--fd); color: var(--wd); }
+
+  /* The device: a browser on desktop, a phone on small screens. Dark in both themes, like real hardware. */
+  .wc-right { display: grid; justify-items: center; gap: 16px; }
+  .wc-device { --scr: #0B0C0E; position: relative; width: 100%; border-radius: 16px; overflow: hidden; background: #17181B; border: 1px solid rgba(255,255,255,.1);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 4px rgba(0,0,0,.3), 0 60px 110px -50px rgba(0,0,0,.95); }
+  html.light .wc-device { box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 50px 90px -46px rgba(26,23,20,.55); }
+  .wc-bar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .wc-dots { display: inline-flex; gap: 6px; } .wc-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.16); }
+  .wc-url { flex: 0 1 320px; height: 26px; display: flex; align-items: center; padding: 0 12px; border-radius: 13px; background: rgba(255,255,255,.07); font: 500 12.5px var(--fm); color: #A8A49C; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .wc-notch { display: none; }
+  .wc-screen { position: relative; aspect-ratio: 16 / 10; max-height: 62vh; width: 100%; background: var(--scr); overflow: hidden; }
+
+  .wc-device[data-kind="phone"] { width: min(300px, 78vw); padding: 12px; border-radius: 44px; background: #1A1B1E; }
+  .wc-device[data-kind="phone"] .wc-bar { display: none; }
+  .wc-device[data-kind="phone"] .wc-notch { display: block; position: absolute; z-index: 3; top: 22px; left: 50%; width: 92px; height: 26px; border-radius: 13px; background: #000; transform: translateX(-50%); }
+  .wc-device[data-kind="phone"] .wc-screen { aspect-ratio: 9 / 19.5; max-height: none; border-radius: 33px; }
+
+  /* sample page: what sits in the frame before and during a check */
+  .wc-sample { position: absolute; inset: 0; padding: 6% 7%; display: grid; align-content: start; gap: 6%; background: #FBFAF6; transition: opacity .4s ease; }
+  .wc-s-nav { display: flex; align-items: center; gap: 8px; } .wc-s-nav b { width: 22%; height: 10px; border-radius: 5px; background: #1A1F1C; margin-right: auto; }
+  .wc-s-nav i { width: 9%; height: 7px; border-radius: 4px; background: #D8D5CC; }
+  .wc-s-hero { display: grid; gap: 8px; } .wc-s-hero span { height: 16px; width: var(--lw); border-radius: 6px; background: #1A1F1C; }
+  .wc-s-hero span.is-sub { height: 8px; background: #DAD7CF; } .wc-s-hero em { width: 24%; height: 22px; border-radius: 7px; background: #2D5BD8; margin-top: 4px; }
+  .wc-s-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4%; } .wc-s-tiles i { aspect-ratio: 4 / 3; border-radius: 8px; background: #ECEAE3; border: 1px solid #E0DDD5; }
+  .wc-device[data-kind="phone"] .wc-sample { padding: 22% 8% 8%; gap: 5%; } .wc-device[data-kind="phone"] .wc-s-tiles { grid-template-columns: 1fr; } .wc-device[data-kind="phone"] .wc-s-tiles i { aspect-ratio: 16 / 7; }
+  .wc-s-scan { position: absolute; left: 0; right: 0; top: 0; height: 30%; pointer-events: none; background: linear-gradient(to bottom, transparent, color-mix(in srgb, var(--ac) 16%, transparent) 80%, color-mix(in srgb, var(--ac) 80%, transparent) 100%); animation: wcScan 3.4s cubic-bezier(.45,0,.55,1) infinite; }
+  @keyframes wcScan { from { transform: translateY(-100%); } to { transform: translateY(340%); } }
+  .wc-device[data-screen="loading"] .wc-s-scan { animation-duration: 1.6s; }
+  .wc-device[data-screen="ready"] .wc-sample, .wc-device[data-screen="error"] .wc-sample { opacity: 0; }
+
+  .wc-msg { position: absolute; z-index: 2; left: 50%; bottom: 7%; margin: 0; max-width: 84%; padding: 9px 14px; border-radius: 12px; transform: translateX(-50%); text-align: center;
+    background: rgba(12,13,15,.86); color: #F5F2EC; font: 600 13px/1.4 var(--fd); box-shadow: 0 14px 30px -12px rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+  .wc-msg:empty { display: none; }
+  .wc-shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  .wc-ai { position: absolute; inset: 0; z-index: 4; padding: 7% 7%; overflow: auto; background: #0D0E11; color: #F5F2EC; opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility .35s; }
+  .wc-device[data-view="ai"] .wc-ai { opacity: 1; visibility: visible; }
+  .wc-device[data-kind="phone"] .wc-ai { padding: 22% 8% 8%; }
+  .wc-bots { list-style: none; margin: 0 0 16px; padding: 0; display: grid; gap: 8px; }
+  .wc-bots li { display: grid; grid-template-columns: 16px 1fr auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; background: rgba(255,255,255,.05); font: 600 13px var(--fu); }
+  .wc-bots em { font-style: normal; font-size: 12px; color: #A8A49C; }
+  .wc-bots li[data-state="allowed"] em { color: #22C55E; } .wc-bots li[data-state="blocked"] em { color: #EF4444; }
+  .wc-ai-count { margin: 0 0 8px; font: 500 13px var(--fd); color: #A8A49C; } .wc-ai-count b { font: 700 24px var(--fd); letter-spacing: -.03em; color: #F5F2EC; }
+  .wc-ai-text { margin: 0; font: 400 12.5px/1.6 var(--fm); color: #C9C5BD; }
+  .wc-caret { display: inline-block; width: 7px; height: 1em; margin-left: 2px; vertical-align: -2px; background: #8FB6FF; animation: wcCaret 1s steps(1) infinite; }
+  @keyframes wcCaret { 50% { opacity: 0; } }
+
+  .wc-under { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; width: 100%; }
+  .wc-device[data-kind="phone"] + .wc-under { justify-content: center; }
+  .wc-switch { display: inline-flex; padding: 4px; border-radius: 12px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); }
+  .wc-switch button { height: 36px; padding: 0 14px; border: 0; border-radius: 9px; background: transparent; color: var(--wd); font: 600 13.5px var(--fu); cursor: pointer; transition: background-color .2s, color .2s; }
+  .wc-switch button[aria-pressed="true"] { background: var(--w); color: var(--bg); }
+  .wc-switch button:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .wc-fine { margin: 0; font: 400 12.5px var(--fd); color: var(--wm); }
+
+  @media (max-width: 1023px) {
+    .wc-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .wc-form { flex-wrap: wrap; } .wc-form .hb { width: 100%; }
+    .wc-pre { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wc-s-scan, .wc-caret { animation: none; } .wc-s-scan { display: none; }
+    .wc-ai, .wc-sample { transition: none; }
+  }
+</style>
+
+<script>
+  type Bot = { bot: string; state: string };
+  type Basic = { ok: boolean; error?: string; host?: string; bots?: Bot[]; words?: number; sample?: string; shell?: boolean };
+  type Frame = { t: number; src: string | null };
+  type Speed = { ok: boolean; error?: string; score?: number; lcp?: { display: string } | null; frames?: Frame[]; final?: string | null };
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function countTo(el: HTMLElement, to: number, ms = 900) {
+    if (reduce) { el.textContent = to.toLocaleString('en-US'); return; }
+    const t0 = performance.now();
+    const step = (t: number) => {
+      const k = Math.min(1, (t - t0) / ms);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  function init(root: HTMLElement) {
+    const own = root.dataset.own || 'seoshivam.pro';
+    const $ = <T extends Element = HTMLElement>(sel: string) => root.querySelector<T>(sel)!;
+    const form = $<HTMLFormElement>('[data-wc-form]');
+    const input = $<HTMLInputElement>('[data-wc-input]');
+    const go = $<HTMLButtonElement>('[data-wc-go]');
+    const err = $('[data-wc-err]');
+    const device = $('[data-wc-device]');
+    const msg = $('[data-wc-msg]');
+    const shot = $<HTMLImageElement>('[data-wc-shot]');
+    const text = $('[data-wc-text]');
+    const verdict = $('[data-wc-verdict]');
+    const verdictText = $('[data-wc-verdict-text]');
+    const fine = $('[data-wc-fine]');
+    const desktop = matchMedia('(min-width: 1024px)');
+    let kind: 'desktop' | 'phone' = desktop.matches ? 'desktop' : 'phone';
+    let basic: Basic | null = null, speed: Speed | null = null;
+    let run = 0, raf = 0;
+
+    const setKind = () => {
+      kind = desktop.matches ? 'desktop' : 'phone';
+      device.dataset.kind = kind;
+      fine.textContent = kind === 'desktop' ? 'Speed test by Google PageSpeed Insights, desktop.' : 'Speed test by Google PageSpeed Insights, on a slow mobile connection.';
+    };
+    setKind();
+    desktop.addEventListener('change', setKind);
+
+    const api = (url: string, part: 'basic' | 'speed'): Promise<any> =>
+      fetch(`/api/site-check?part=${part}&strategy=${kind === 'desktop' ? 'desktop' : 'mobile'}&url=${encodeURIComponent(url)}`)
+        .then((r) => r.json())
+        .catch(() => ({ ok: false, error: 'Couldn’t reach the checker. Check your connection and try again.' }));
+
+    /* view switch */
+    const setView = (view: 'people' | 'ai') => {
+      device.dataset.view = view;
+      root.querySelectorAll<HTMLButtonElement>('[data-view-btn]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.viewBtn === view)));
+      if (view === 'ai' && basic?.ok && !basic.shell && (basic.words || 0) >= 60) typeOut(basic.sample || '');
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-view-btn]').forEach((b) => b.addEventListener('click', () => setView(b.dataset.viewBtn as 'people' | 'ai')));
+
+    function typeOut(sample: string) {
+      const words = sample.split(' ');
+      text.textContent = '';
+      if (reduce) { text.textContent = sample + ' …'; return; }
+      const node = document.createTextNode('');
+      const caret = document.createElement('span');
+      caret.className = 'wc-caret';
+      text.append(node, caret);
+      let i = 0;
+      const tick = () => {
+        if (!text.contains(node)) return;
+        if (i >= words.length) { node.data += ' …'; return; }
+        node.data += (i ? ' ' : '') + words[i++];
+        window.setTimeout(tick, 26);
+      };
+      tick();
+    }
+
+    function setBasic(b: Basic | 'loading') {
+      const bots = root.querySelectorAll<HTMLElement>('.wc-bots li');
+      const wordsStat = $('[data-wc-words-stat]');
+      const botsStat = $('[data-wc-bots-stat]');
+      if (b === 'loading') {
+        bots.forEach((li) => { li.dataset.state = 'idle'; li.querySelector('[data-wc-bot-state]')!.textContent = '…'; });
+        $('[data-wc-words]').textContent = '…'; wordsStat.textContent = '…'; botsStat.textContent = '…'; text.textContent = '';
+        return;
+      }
+      if (!b.ok) {
+        bots.forEach((li) => { li.dataset.state = 'idle'; li.querySelector('[data-wc-bot-state]')!.textContent = '–'; });
+        $('[data-wc-words]').textContent = '–'; wordsStat.textContent = '–'; botsStat.textContent = '–';
+        text.textContent = b.error || 'Couldn’t check this site.';
+        return;
+      }
+      (b.bots || []).forEach((r) => {
+        const li = root.querySelector<HTMLElement>(`.wc-bots li[data-bot="${r.bot}"]`);
+        if (!li) return;
+        li.dataset.state = r.state;
+        li.querySelector('[data-wc-bot-state]')!.textContent = r.state === 'allowed' ? 'Let in' : r.state === 'blocked' ? 'Blocked' : 'Unknown';
+      });
+      const allowed = (b.bots || []).filter((r) => r.state === 'allowed').length;
+      const blocked = (b.bots || []).filter((r) => r.state === 'blocked').map((r) => r.bot);
+      botsStat.innerHTML = '';
+      botsStat.append(`${allowed} of 3`);
+      if (blocked.length) { const sm = document.createElement('small'); sm.textContent = `${blocked.join(', ')} blocked`; botsStat.append(sm); }
+      const n = b.words || 0;
+      countTo($('[data-wc-words]'), n);
+      $('[data-wc-words-unit]').textContent = n === 1 ? 'word in the HTML' : 'words in the HTML';
+      countTo(wordsStat, n);
+      const thin = n < 60 || !!b.shell;
+      if (thin) {
+        text.textContent = b.shell
+          ? (n === 0 ? 'Nothing. This page’s text is added by JavaScript, so AI crawlers get an empty page.'
+                     : `Almost nothing: “${b.sample}”. The rest is added by JavaScript, which AI crawlers skip.`)
+          : (n === 0 ? 'No text at all in this page’s HTML.' : `Only this: “${b.sample}”. That’s very little for an AI tool to describe a business from.`);
+      } else if (device.dataset.view === 'ai') typeOut(b.sample || '');
+      else text.textContent = (b.sample || '') + ' …';
+    }
+
+    function setSpeed(sp: Speed | 'loading') {
+      const score = $('[data-wc-score]');
+      delete score.dataset.grade;
+      if (sp === 'loading') {
+        device.dataset.screen = 'loading';
+        setKind();
+        score.textContent = '…'; $('[data-wc-lcp]').textContent = '…';
+        msg.textContent = 'Google is loading your page. It takes 10 to 40 seconds.';
+        shot.hidden = true;
+        return;
+      }
+      if (!sp.ok || typeof sp.score !== 'number') {
+        device.dataset.screen = 'error';
+        score.textContent = '–'; $('[data-wc-lcp]').textContent = '–';
+        msg.textContent = sp.error || 'Google’s speed test didn’t answer.';
+        fine.textContent = msg.textContent;
+        setView('ai');
+        return;
+      }
+      device.dataset.screen = 'ready';
+      score.dataset.grade = sp.score >= 90 ? 'good' : sp.score >= 50 ? 'ok' : 'poor';
+      countTo(score, sp.score, 1100);
+      $('[data-wc-lcp]').textContent = sp.lcp?.display ? sp.lcp.display.replace(/ /g, ' ') : '–';
+      msg.textContent = '';
+      play(sp);
+    }
+
+    /* play Google's own load frames on their real timings, end on the final screenshot */
+    function play(sp: Speed) {
+      cancelAnimationFrame(raf);
+      const frames: Frame[] = sp.frames?.length ? [{ t: 0, src: null }, ...sp.frames] : [{ t: 0, src: sp.final || null }];
+      const final = sp.final || frames[frames.length - 1].src;
+      const show = (src: string | null) => { if (!src) { shot.hidden = true; return; } if (shot.src !== src) shot.src = src; shot.hidden = false; };
+      if (reduce) { show(final); return; }
+      const end = frames[frames.length - 1].t + 400;
+      const t0 = performance.now();
+      const tick = (now: number) => {
+        const t = now - t0;
+        let f = frames[0];
+        for (const fr of frames) if (fr.t <= t) f = fr;
+        show(t >= end ? final : f.src);
+        if (t < end) raf = requestAnimationFrame(tick);
+      };
+      raf = requestAnimationFrame(tick);
+    }
+
+    function writeVerdict() {
+      if (!basic || !speed) return;
+      const lines: string[] = [];
+      if (speed.ok && typeof speed.score === 'number') {
+        lines.push(speed.score >= 90 ? `Your site scores ${speed.score} on Google’s test. That’s fast.` : `Your site scores ${speed.score} on Google’s test. 90 and up is good.`);
+      }
+      if (basic.ok) {
+        const blocked = (basic.bots || []).filter((b) => b.state === 'blocked').map((b) => b.bot);
+        if (blocked.length) lines.push(`${blocked.join(' and ')} ${blocked.length > 1 ? 'are' : 'is'} blocked from your site.`);
+        if ((basic.words || 0) < 60 || basic.shell) lines.push('AI crawlers get almost no text from your homepage.');
+      }
+      if (!lines.length) return;
+      verdictText.textContent = lines.join(' ');
+      verdict.hidden = false;
+    }
+
+    const finish = (id: number) => { if (id === run && basic && speed) { go.disabled = false; go.textContent = 'Check another site'; } };
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const raw = input.value.trim().replace(/^https?:\/\//i, '');
+      err.hidden = true;
+      if (!/^[^\s/]+\.[^\s/]{2,}/.test(raw)) { err.textContent = 'Enter a website address, like yourcompany.com.'; err.hidden = false; input.focus(); return; }
+      if (raw.replace(/^www\./, '').startsWith(own)) { err.textContent = 'That’s this site. Try your own address.'; err.hidden = false; return; }
+      const id = ++run;
+      basic = null; speed = null;
+      verdict.hidden = true;
+      cancelAnimationFrame(raf);
+      setView('people');
+      $('[data-wc-host]').textContent = raw.split('/')[0];
+      go.disabled = true; go.textContent = 'Checking…';
+      setBasic('loading'); setSpeed('loading');
+      api(raw, 'basic').then((b: Basic) => {
+        if (id !== run) return;
+        basic = b; setBasic(b);
+        if (b.ok && b.host) $('[data-wc-host]').textContent = b.host;
+        writeVerdict(); finish(id);
+      });
+      api(raw, 'speed').then((sp: Speed) => {
+        if (id !== run) return;
+        speed = sp; setSpeed(sp); writeVerdict(); finish(id);
+      });
+      (window as any).gtag?.('event', 'site_check');
+    });
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-wc]').forEach(init);
+</script>

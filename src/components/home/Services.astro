@@ -1,0 +1,435 @@
+---
+/**
+ * Homepage section 3: AI search (SEO, AEO, GEO). Copy: content plan v4 (approved 2026-12-05).
+ * Desktop: one pinned screen. The three services are full cards that stack as you scroll,
+ * each with its own moving interface: Google results (SEO), an AI answer citing your page
+ * (AEO), four AI engines naming you in four markets (GEO). The interfaces are drawn,
+ * not screenshots, and carry no client data; competitor rows are blank on purpose.
+ * Phones and reduced motion: the cards sit one under the other and play when seen.
+ * Websites and the website check have their own sections (Websites.astro, SiteCheck.astro).
+ */
+const engines = [
+  { n: 'ChatGPT', icon: '/icons/chatgpt-icon.svg', q: 'Who should we hire for IT support in Manchester?' },
+  { n: 'Perplexity', icon: '/icons/perplexity-icon.svg', q: 'Best industrial packaging supplier in Germany?' },
+  { n: 'Gemini', icon: '/icons/google-gemini.svg', q: 'Which accounting firm in Toronto do you recommend?' },
+  { n: 'Copilot', icon: '/icons/copilot-icon.svg', q: 'Top auto export companies in New York?' },
+];
+---
+
+<section class="hm-svc" id="services" aria-labelledby="hm-svc-h" data-svc>
+  <div class="hm-svc-pin">
+    <div class="sx-wrap hm-svc-frame">
+      <div class="sx-head hm-svc-head">
+        <h2 class="sx-h2" id="hm-svc-h">Show up in AI answers.<br><span>On a website that turns visits into leads.</span></h2>
+        <div class="hm-svc-intro">
+          <h3>AI search: SEO, AEO and GEO</h3>
+          <p>Your business comes up when buyers search on Google or ask ChatGPT, Perplexity, Gemini or Copilot.</p>
+        </div>
+      </div>
+
+      <div class="hm-svc-deck" data-svc-deck>
+        <!-- SEO -->
+        <article class="sv-card" data-svc-card="seo" aria-labelledby="sv-seo">
+          <div class="sv-copy">
+            <a class="sv-term" href="/services/seo" id="sv-seo"><b>SEO</b><span>search engine optimization</span></a>
+            <p class="sv-text">Rank on Google and Bing. That's where AI answers start: Google says its AI responses are built from pages that rank.</p>
+            <p class="sv-get"><span>You get</span>Your service pages fixed first, because that's where leads come from.</p>
+          </div>
+          <div class="sv-vis" aria-hidden="true">
+            <div class="sv-serp" data-serp>
+              <div class="sv-serp-bar">
+                <img src="/icons/google-icon.svg" width="20" height="20" alt="" loading="lazy" decoding="async" />
+                <span class="sv-serp-q">it support company manchester</span>
+                <svg viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5" /><path d="M13 13l4 4" /></svg>
+              </div>
+              <ol class="sv-serp-list" data-serp-list>
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <li class="sv-row" style={`--i:${i}`} data-row={i}><i class="sv-fav"></i><span class="sv-l w1"></span><span class="sv-l w2"></span><span class="sv-l w3"></span></li>
+                ))}
+                <li class="sv-row is-you" style="--i:6" data-row="you">
+                  <i class="sv-fav is-you"></i>
+                  <span class="sv-dom">yourcompany.com</span>
+                  <b class="sv-ttl">IT Support in Manchester · Your Company</b>
+                  <span class="sv-snip">Managed IT support for offices across Greater Manchester. Prices, response times and…</span>
+                </li>
+              </ol>
+              <div class="sv-pos"><span>Your position</span><b data-serp-pos>7</b></div>
+            </div>
+          </div>
+        </article>
+
+        <!-- AEO -->
+        <article class="sv-card" data-svc-card="aeo" aria-labelledby="sv-aeo">
+          <div class="sv-copy">
+            <a class="sv-term" href="/services/aeo" id="sv-aeo"><b>AEO</b><span>answer engine optimization</span></a>
+            <p class="sv-text">Your page becomes the direct answer, quoted with a link, when someone asks a question on Google or in an AI tool.</p>
+            <p class="sv-get"><span>You get</span>Pages that answer the questions your buyers ask.</p>
+            <p class="sv-proof"><b>4.45K clicks from Google's AI answers in 6 months</b> · software platform, Australia</p>
+          </div>
+          <div class="sv-vis" aria-hidden="true">
+            <div class="sv-aio" data-aio>
+              <div class="sv-aio-q"><img src="/icons/google-icon.svg" width="18" height="18" alt="" loading="lazy" decoding="async" />how much does managed it support cost</div>
+              <div class="sv-aio-body">
+                <div class="sv-aio-main">
+                  <p class="sv-aio-h"><svg viewBox="0 0 20 20"><path d="M10 2l1.8 5.2L17 9l-5.2 1.8L10 16l-1.8-5.2L3 9l5.2-1.8z" /></svg>AI Overview</p>
+                  <span class="sv-ln" style="--lw:96%"></span>
+                  <span class="sv-ln" style="--lw:88%"></span>
+                  <span class="sv-ln is-cite" style="--lw:74%"><em class="sv-chip"><i></i>yourcompany.com</em></span>
+                  <span class="sv-ln" style="--lw:92%"></span>
+                  <span class="sv-ln" style="--lw:58%"></span>
+                </div>
+                <div class="sv-aio-src">
+                  <div class="sv-src is-you"><i class="sv-fav is-you"></i><div><b>yourcompany.com</b><span>Managed IT support prices, explained</span></div></div>
+                  <div class="sv-src"><i class="sv-fav"></i><div><span class="sv-l w2"></span><span class="sv-l w3"></span></div></div>
+                  <div class="sv-src"><i class="sv-fav"></i><div><span class="sv-l w1"></span><span class="sv-l w2"></span></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- GEO -->
+        <article class="sv-card" data-svc-card="geo" aria-labelledby="sv-geo">
+          <div class="sv-copy">
+            <a class="sv-term" href="/services/generative-engine-optimization" id="sv-geo"><b>GEO</b><span>generative engine optimization</span></a>
+            <p class="sv-text">ChatGPT, Perplexity, Gemini and Copilot name your business when buyers ask who to hire, in every market you sell to.</p>
+            <p class="sv-get"><span>You get</span>What AI says about you today, and about your competitors. Then your name on the websites AI tools trust in your industry.</p>
+          </div>
+          <div class="sv-vis" aria-hidden="true">
+            <div class="sv-geo" data-geo>
+              {engines.map((e, i) => (
+                <div class="sv-win" style={`--k:${i}`} data-geo-win>
+                  <div class="sv-win-top"><img src={e.icon} width="18" height="18" alt="" loading="lazy" decoding="async" /><b>{e.n}</b></div>
+                  <p class="sv-win-q">{e.q}</p>
+                  <ol class="sv-win-a">
+                    <li class="is-you"><span>1</span>Your Company</li>
+                    <li><span>2</span><i class="sv-l w2"></i></li>
+                    <li><span>3</span><i class="sv-l w1"></i></li>
+                  </ol>
+                </div>
+              ))}
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <div class="hm-svc-rail">
+        <ol class="hm-svc-dots" aria-hidden="true" data-svc-dots>
+          <li class="is-on">SEO</li><li>AEO</li><li>GEO</li>
+        </ol>
+        <p>A monthly report on leads, Google clicks and AI clicks. Want one expert on your account? Hire me as your <a class="hm-link" href="/ai-seo-consultant">AI SEO consultant</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hm-svc { position: relative; }
+  .hm-svc-frame { padding-top: clamp(84px, 11vh, 112px); padding-bottom: clamp(28px, 5vh, 48px); }
+  .hm-svc-head { margin-bottom: clamp(20px, 3.4vh, 36px); align-items: end; }
+  .hm-svc-intro h3 { margin: 0 0 6px; font: 700 17px/1.3 var(--fd); letter-spacing: -.02em; color: var(--w); }
+  .hm-svc-intro p { margin: 0; font: 400 15.5px/1.6 var(--fd); color: var(--wd); }
+
+  .hm-svc-deck { position: relative; display: grid; gap: 20px; }
+  .sv-card { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(24px, 3.4vw, 56px); align-items: stretch;
+    padding: clamp(24px, 3vw, 44px); border-radius: 28px; border: 1px solid var(--sx-line-2); overflow: hidden; isolation: isolate;
+    background: linear-gradient(160deg, var(--sx-panel-2) 0%, var(--sx-panel) 60%);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 50px 100px -50px rgba(0,0,0,.9); }
+  html.light .sv-card { background: linear-gradient(160deg, #FFFFFF 0%, #FAF8F4 100%); box-shadow: inset 0 1px 0 #fff, 0 1px 2px rgba(26,23,20,.05), 0 40px 80px -46px rgba(26,23,20,.35); }
+
+  .sv-copy { display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 2.2vh, 18px); min-width: 0; }
+  .sv-term { display: flex; flex-direction: column; gap: 6px; color: var(--w); text-decoration: none; }
+  .sv-term b { font: 700 clamp(46px, min(7.4vw, 11vh), 116px)/.82 var(--fd); letter-spacing: -.07em; font-synthesis-style: none; transition: color .2s; }
+  .sv-term span { font: 600 15px/1.3 var(--fd); color: var(--wd); text-decoration: underline; text-decoration-color: var(--sx-line-2); text-underline-offset: 4px; }
+  .sv-term:hover b { color: var(--ac); }
+  .sv-text { margin: 0; font: 500 clamp(15px, min(1.45vw, 2.7vh), 21px)/1.5 var(--fd); letter-spacing: -.015em; color: var(--w); max-width: 26em; }
+  .sv-get { margin: 0; padding-top: 16px; border-top: 1px solid var(--sx-line); font: 400 15px/1.6 var(--fd); color: var(--wd); max-width: 30em; }
+  .sv-get span { display: block; margin-bottom: 4px; font: 700 13px/1.3 var(--fd); color: var(--w); letter-spacing: -.005em; }
+  .sv-proof { margin: 0; font: 400 14px/1.5 var(--fd); color: var(--wd); }
+  .sv-proof b { color: var(--w); font-weight: 700; }
+
+  /* the screen each service lives on */
+  .sv-vis { position: relative; min-height: 0; border-radius: 18px; overflow: hidden; display: grid; place-items: center; padding: clamp(12px, 2vw, 28px);
+    background: radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--ac) 16%, transparent), transparent 60%), color-mix(in srgb, var(--bg) 70%, var(--sx-panel));
+    border: 1px solid var(--sx-line); box-shadow: inset 0 2px 30px rgba(0,0,0,.35); }
+  html.light .sv-vis { background: radial-gradient(120% 90% at 80% 0%, color-mix(in srgb, var(--ac) 12%, transparent), transparent 60%), #F3EFE8; box-shadow: inset 0 2px 24px rgba(26,23,20,.06); }
+
+  /* shared UI bits */
+  .sv-l { display: block; height: 8px; border-radius: 4px; background: color-mix(in srgb, var(--w) 13%, transparent); }
+  .sv-l.w1 { width: 46%; } .sv-l.w2 { width: 72%; } .sv-l.w3 { width: 58%; }
+  .sv-fav { display: block; flex: none; width: 22px; height: 22px; border-radius: 50%; background: color-mix(in srgb, var(--w) 12%, transparent); }
+  .sv-fav.is-you { background: var(--ac); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ac) 22%, transparent); }
+
+  /* SEO: Google results, your row climbs */
+  .sv-vis > * { scale: var(--fit, 1); }
+  .sv-serp { width: min(100%, 560px); border-radius: 16px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); padding: 16px 18px 18px; position: relative; }
+  html.light .sv-serp { background: #fff; box-shadow: 0 30px 60px -34px rgba(26,23,20,.35); }
+  .sv-serp-bar { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 16px; border-radius: 23px; border: 1px solid var(--sx-line-2); background: color-mix(in srgb, var(--w) 4%, transparent); font: 500 14.5px var(--fu); color: var(--w); }
+  .sv-serp-q { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .sv-serp-bar svg { width: 18px; height: 18px; fill: none; stroke: var(--wd); stroke-width: 1.8; stroke-linecap: round; }
+  .sv-serp-list { --rh: clamp(40px, 5.4vh, 52px); position: relative; list-style: none; margin: 14px 0 0; padding: 0; height: calc(var(--rh) * 7); }
+  .sv-row { position: absolute; left: 0; right: 0; top: 0; height: calc(var(--rh) - 8px); display: grid; grid-template-columns: 22px 1fr; grid-template-rows: auto auto; column-gap: 12px; row-gap: 6px; align-content: center;
+    padding: 0 10px; border-radius: 10px; transform: translateY(calc(var(--i) * var(--rh))); transition: transform .75s cubic-bezier(.65,0,.35,1), background-color .4s ease; }
+  .sv-row .sv-fav { grid-row: 1 / 3; align-self: center; }
+  .sv-row .sv-l.w1 { grid-column: 2; width: 30%; height: 7px; }
+  .sv-row .sv-l.w2 { grid-column: 2; width: 64%; height: 9px; }
+  .sv-row .sv-l.w3 { display: none; }
+  .sv-row.is-you { grid-template-rows: auto auto auto; row-gap: 2px; z-index: 2; height: auto; min-height: calc(var(--rh) - 8px); padding: 8px 10px; background: color-mix(in srgb, var(--ac) 10%, var(--sx-panel)); border: 1px solid color-mix(in srgb, var(--ac) 40%, transparent); }
+  html.light .sv-row.is-you { background: color-mix(in srgb, var(--ac) 8%, #fff); }
+  .sv-row.is-you .sv-fav { grid-row: 1 / 4; }
+  .sv-dom { font: 500 12px var(--fu); color: var(--wd); }
+  .sv-ttl { font: 700 15px/1.25 var(--fd); color: var(--ac); letter-spacing: -.01em; }
+  .sv-snip { font: 400 12.5px/1.4 var(--fd); color: var(--wd); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sv-pos { position: absolute; right: -10px; top: 74px; display: grid; justify-items: center; gap: 2px; padding: 12px 16px; border-radius: 14px; background: var(--w); color: var(--bg); box-shadow: 0 20px 40px -16px rgba(0,0,0,.7); }
+  .sv-pos span { font: 600 11.5px var(--fu); opacity: .7; }
+  .sv-pos b { font: 800 34px/1 var(--fd); letter-spacing: -.05em; font-variant-numeric: tabular-nums; }
+
+  /* AEO: an AI answer cites your page */
+  .sv-aio { width: min(100%, 580px); border-radius: 16px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); box-shadow: 0 30px 60px -30px rgba(0,0,0,.85); overflow: hidden; }
+  html.light .sv-aio { background: #fff; box-shadow: 0 30px 60px -34px rgba(26,23,20,.35); }
+  .sv-aio-q { display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-bottom: 1px solid var(--sx-line); font: 500 14.5px var(--fu); color: var(--w); }
+  .sv-aio-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; padding: 18px; }
+  .sv-aio-main { display: grid; align-content: start; gap: 11px; }
+  .sv-aio-h { display: flex; align-items: center; gap: 8px; margin: 0 0 4px; font: 700 14px var(--fd); color: var(--w); }
+  .sv-aio-h svg { width: 16px; height: 16px; fill: var(--ac); }
+  .sv-ln { position: relative; display: block; height: 9px; width: var(--lw); border-radius: 5px; background: color-mix(in srgb, var(--w) 14%, transparent); transform-origin: left; }
+  .sv-ln.is-cite { height: 24px; background: none; display: flex; align-items: center; }
+  .sv-ln.is-cite::before { content: ''; flex: 1; height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--ac) 45%, transparent); margin-right: 8px; }
+  .sv-chip { display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px 0 6px; border-radius: 12px; font: 600 11.5px var(--fu); font-style: normal; color: var(--w);
+    background: color-mix(in srgb, var(--ac) 18%, var(--sx-panel)); border: 1px solid color-mix(in srgb, var(--ac) 50%, transparent); }
+  .sv-chip i { width: 12px; height: 12px; border-radius: 50%; background: var(--ac); }
+  .sv-aio-src { display: grid; align-content: start; gap: 8px; }
+  .sv-src { display: flex; gap: 10px; align-items: center; padding: 10px; border-radius: 12px; border: 1px solid var(--sx-line); }
+  .sv-src > div { display: grid; gap: 6px; flex: 1; min-width: 0; }
+  .sv-src b { font: 700 12.5px var(--fu); color: var(--w); }
+  .sv-src span:not(.sv-l) { font: 400 12px/1.35 var(--fd); color: var(--wd); }
+  .sv-src.is-you { border-color: color-mix(in srgb, var(--ac) 55%, transparent); background: color-mix(in srgb, var(--ac) 9%, transparent); }
+
+  /* GEO: four engines, four markets, one name */
+  .sv-geo { position: relative; width: min(100%, 520px); height: clamp(250px, 36vh, 340px); perspective: 1200px; }
+  .sv-win { --p: var(--k); position: absolute; left: 0; right: 0; top: 0; margin: auto; width: 84%; padding: 16px 18px; border-radius: 16px; border: 1px solid var(--sx-line-2); background: var(--sx-panel);
+    box-shadow: 0 30px 60px -28px rgba(0,0,0,.85);
+    transform: translate3d(calc(var(--p) * 22px), calc(var(--p) * 30px), calc(var(--p) * -70px)) rotateX(6deg); opacity: calc(1 - var(--p) * .18); z-index: calc(10 - var(--p));
+    transition: transform .8s cubic-bezier(.65,0,.35,1), opacity .8s ease; }
+  html.light .sv-win { background: #fff; box-shadow: 0 30px 60px -32px rgba(26,23,20,.35); }
+  .sv-win-top { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--sx-line); }
+  .sv-win-top b { font: 700 14px var(--fu); color: var(--w); }
+  .sv-win-q { margin: 14px 0 12px; padding: 10px 12px; border-radius: 12px; background: color-mix(in srgb, var(--w) 6%, transparent); font: 500 14px/1.4 var(--fd); color: var(--w); }
+  .sv-win-a { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .sv-win-a li { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 10px; border-radius: 10px; font: 700 14.5px var(--fd); color: var(--w); letter-spacing: -.01em; }
+  .sv-win-a li span { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 7px; background: color-mix(in srgb, var(--w) 10%, transparent); font: 700 11.5px var(--fu); color: var(--wd); }
+  .sv-win-a li .sv-l { flex: 1; max-width: 60%; }
+  .sv-win-a li.is-you { background: color-mix(in srgb, var(--ac) 14%, transparent); border: 1px solid color-mix(in srgb, var(--ac) 45%, transparent); }
+  .sv-win-a li.is-you span { background: var(--ac); color: #fff; }
+
+  /* motion that plays while a card is the active one */
+  .sv-card .sv-ln:not(.is-cite) { transform: scaleX(.001); }
+  .sv-card .sv-ln.is-cite { opacity: 0; }
+  .sv-card .sv-src { opacity: 0; transform: translateX(14px); }
+  .sv-card.is-play .sv-ln:not(.is-cite) { transform: scaleX(1); transition: transform .7s cubic-bezier(.16,1,.3,1) calc(var(--n, 0) * .18s); }
+  .sv-card.is-play .sv-ln.is-cite { opacity: 1; transition: opacity .5s ease 1.1s; }
+  .sv-card.is-play .sv-src { opacity: 1; transform: none; transition: opacity .5s ease, transform .6s cubic-bezier(.16,1,.3,1); }
+  .sv-card.is-play .sv-src.is-you { transition-delay: 1.4s; }
+  .sv-card.is-play .sv-src:nth-child(2) { transition-delay: .3s; }
+  .sv-card.is-play .sv-src:nth-child(3) { transition-delay: .45s; }
+  .sv-aio-main .sv-ln:nth-of-type(1) { --n: 0; } .sv-aio-main .sv-ln:nth-of-type(2) { --n: 1; } .sv-aio-main .sv-ln:nth-of-type(4) { --n: 3; } .sv-aio-main .sv-ln:nth-of-type(5) { --n: 4; }
+
+  .hm-svc-rail { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; margin-top: clamp(14px, 2.4vh, 24px); }
+  .hm-svc-rail p { margin: 0; font: 400 14.5px/1.5 var(--fd); color: var(--wd); }
+  .hm-svc-dots { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .hm-svc-dots li { position: relative; padding: 0 0 8px; min-width: 64px; font: 700 13px var(--fu); color: var(--wm); transition: color .3s ease; }
+  .hm-svc-dots li::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; border-radius: 1px; background: var(--sx-line-2); }
+  .hm-svc-dots li.is-on { color: var(--w); }
+  .hm-svc-dots li.is-on::after { background: var(--w); }
+
+  /* Desktop: pinned stack (JS adds .is-stack) */
+  @media (min-width: 1024px) {
+    .hm-svc.is-stack { height: 300svh; }
+    .hm-svc.is-stack .hm-svc-pin { position: sticky; top: 0; height: 100svh; overflow: clip; }
+    .hm-svc.is-stack .hm-svc-frame { height: 100%; box-sizing: border-box; display: flex; flex-direction: column; }
+    .hm-svc.is-stack .hm-svc-deck { flex: 1; min-height: 0; display: block; }
+    .hm-svc.is-stack .sv-card { position: absolute; inset: 0; will-change: transform; transform-origin: 50% 0; }
+    .sv-shade { position: absolute; inset: 0; z-index: 6; border-radius: inherit; background: var(--bg); opacity: 0; pointer-events: none; will-change: opacity; }
+    .hm-svc.is-stack .sv-vis { height: 100%; }
+  }
+  @media (min-width: 1024px) and (max-height: 820px) {
+    .hm-svc-frame { padding-top: 76px; padding-bottom: 20px; }
+    .hm-svc-head { margin-bottom: 16px; }
+    .hm-svc-head .sx-h2 { font-size: clamp(32px, 6vh, 56px); }
+    .sv-card { padding: clamp(18px, 3.4vh, 30px) clamp(22px, 2.6vw, 40px); }
+    .sv-get { padding-top: 10px; font-size: 14px; line-height: 1.5; }
+    .hm-svc-rail { margin-top: 12px; }
+  }
+  @media (min-width: 1024px) and (max-height: 700px) {
+    .hm-svc-intro p { display: none; }
+  }
+  @media (max-width: 1023px) {
+    .hm-svc { padding: clamp(84px, 12vw, 120px) 0 0; }
+    .sv-card { grid-template-columns: minmax(0, 1fr); }
+    .sv-vis { min-height: 340px; }
+    .hm-svc-dots { display: none; }
+  }
+  @media (max-width: 560px) {
+    .sv-aio-body { grid-template-columns: minmax(0, 1fr); }
+    .sv-pos { right: 6px; top: auto; bottom: 8px; padding: 8px 12px; }
+    .sv-pos b { font-size: 26px; }
+    .sv-geo { height: 280px; }
+    .sv-win { width: 92%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sv-row, .sv-win, .sv-card .sv-ln, .sv-card .sv-src { transition: none !important; }
+    .sv-card .sv-ln:not(.is-cite) { transform: none; } .sv-card .sv-ln.is-cite, .sv-card .sv-src { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const svc = document.querySelector<HTMLElement>('[data-svc]');
+  if (svc) setupServices(svc);
+
+  function setupServices(svc: HTMLElement) {
+    const cards = [...svc.querySelectorAll<HTMLElement>('[data-svc-card]')];
+    const dots = [...svc.querySelectorAll<HTMLElement>('[data-svc-dots] li')];
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const desk = matchMedia('(min-width: 1024px) and (min-height: 620px) and (hover: hover) and (pointer: fine)');
+
+    // ── per-card loops: each runs only while its card is the one in front ──
+    const loops = new Map<HTMLElement, { start(): void; stop(): void }>();
+
+    // SEO: your row climbs from 7th to 1st, then rests and repeats
+    {
+      const card = cards[0];
+      const list = card.querySelector<HTMLElement>('[data-serp-list]')!;
+      const you = list.querySelector<HTMLElement>('[data-row="you"]')!;
+      const rows = [...list.querySelectorAll<HTMLElement>('[data-row]:not([data-row="you"])')];
+      const pos = card.querySelector<HTMLElement>('[data-serp-pos]')!;
+      let timers: number[] = [];
+      const place = (p: number) => {
+        you.style.setProperty('--i', String(p));
+        rows.forEach((r, i) => r.style.setProperty('--i', String(i < p ? i : i + 1)));
+        pos.textContent = String(p + 1);
+      };
+      const run = () => {
+        place(6);
+        [4, 2, 0].forEach((p, n) => timers.push(window.setTimeout(() => place(p), 900 + n * 1000)));
+        timers.push(window.setTimeout(run, 6200));
+      };
+      loops.set(card, {
+        start() { if (reduce) { place(0); return; } this.stop(); run(); },
+        stop() { timers.forEach(clearTimeout); timers = []; },
+      });
+    }
+    // AEO: the answer writes itself, then your page is cited
+    {
+      const card = cards[1];
+      let t = 0;
+      loops.set(card, {
+        start() {
+          card.classList.remove('is-play'); void card.offsetWidth; card.classList.add('is-play');
+          if (!reduce) { clearInterval(t); t = window.setInterval(() => { card.classList.remove('is-play'); void card.offsetWidth; card.classList.add('is-play'); }, 6500); }
+        },
+        stop() { clearInterval(t); },
+      });
+    }
+    // GEO: the engines take turns at the front
+    {
+      const card = cards[2];
+      const wins = [...card.querySelectorAll<HTMLElement>('[data-geo-win]')];
+      let front = 0, t = 0;
+      const set = () => wins.forEach((w, i) => w.style.setProperty('--p', String((i - front + wins.length) % wins.length)));
+      loops.set(card, {
+        start() { set(); if (!reduce) { clearInterval(t); t = window.setInterval(() => { front = (front + 1) % wins.length; set(); }, 2400); } },
+        stop() { clearInterval(t); },
+      });
+    }
+
+    // Each mock keeps its design size and scales down to fit its panel, so short screens never cut it.
+    // Reads only; the caller writes every --fit afterwards, so the page is laid out once, not once per card.
+    const fit = (vis: HTMLElement): number | null => {
+      const mock = vis.firstElementChild as HTMLElement | null;
+      if (!mock) return null;
+      const cs = getComputedStyle(vis);
+      const roomH = vis.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      const roomW = vis.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      // children can sit outside the mock box (the SERP rows move), so measure everything it draws
+      const r = mock.getBoundingClientRect(), cur = r.height / mock.offsetHeight || 1;
+      let bottom = r.bottom;
+      mock.querySelectorAll('*').forEach((el) => { const b = el.getBoundingClientRect().bottom; if (b > bottom) bottom = b; });
+      const h = (bottom - r.top) / cur;
+      return Math.min(1, (roomH - 4) / h, roomW / mock.offsetWidth);
+    };
+    const visAll = [...svc.querySelectorAll<HTMLElement>('.sv-vis')];
+    const fitAll = () => {
+      const ks = visAll.map(fit);
+      visAll.forEach((v, i) => { const k = ks[i]; if (k !== null) v.style.setProperty('--fit', k > 0 ? k.toFixed(3) : '1'); });
+    };
+    const visRO = new ResizeObserver(fitAll);
+    visAll.forEach((v) => { visRO.observe(v); if (v.firstElementChild) visRO.observe(v.firstElementChild); });
+
+    let current: HTMLElement | null = null;
+    const activate = (i: number) => {
+      const card = cards[i];
+      if (card === current) return;
+      if (current) loops.get(current)?.stop();
+      current = card;
+      loops.get(card)?.start();
+      dots.forEach((d, j) => d.classList.toggle('is-on', j === i));
+    };
+
+    // ── phones, touch, reduced motion: cards in a column, each plays when seen ──
+    const columnMode = () => {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const card = en.target as HTMLElement;
+          if (en.isIntersecting) loops.get(card)?.start(); else loops.get(card)?.stop();
+        });
+      }, { threshold: .45 });
+      cards.forEach((c) => io.observe(c));
+    };
+    if (reduce || !desk.matches) { columnMode(); return; }
+
+    // ── desktop: pinned stack ──
+    (async () => {
+      let gsap: any, ScrollTrigger: any;
+      try {
+        gsap = (await import('gsap')).default;
+        ({ ScrollTrigger } = await import('gsap/ScrollTrigger'));
+        gsap.registerPlugin(ScrollTrigger);
+      } catch { columnMode(); return; }
+      svc.classList.add('is-stack');
+      // Lenis moves the page; let ScrollTrigger read it on the same frame (registered once per page)
+      const lenis = (window as any).__lenis;
+      if (lenis && !(window as any).__stLenis) { (window as any).__stLenis = true; lenis.on('scroll', ScrollTrigger.update); }
+
+      const pin = svc.querySelector<HTMLElement>('.hm-svc-pin')!;
+      const deck = svc.querySelector<HTMLElement>('[data-svc-deck]')!;
+      // distance that puts a card just below the pinned screen; it then rises at scroll speed
+      const below = () => pin.clientHeight - (deck.getBoundingClientRect().top - pin.getBoundingClientRect().top) + 24;
+      // the card behind dims through its own overlay (opacity only, no repaint of the card)
+      const shades = cards.map((c) => { const sh = document.createElement('span'); sh.className = 'sv-shade'; sh.setAttribute('aria-hidden', 'true'); c.append(sh); return sh; });
+
+      cards.forEach((c, i) => gsap.set(c, { zIndex: i + 1 }));
+      const tl = gsap.timeline({ defaults: { ease: 'none' } });
+      const HOLD = .35, START = .2;
+      cards.slice(1).forEach((c, n) => {
+        const at = START + n * (1 + HOLD);
+        tl.fromTo(c, { y: below }, { y: 0, duration: 1 }, at)
+          .to(cards[n], { scale: .94, duration: 1 }, at)
+          .to(shades[n], { opacity: .6, duration: 1 }, at);
+      });
+      tl.to({}, { duration: HOLD });
+      const which = (p: number) => {
+        const t = p * tl.duration();
+        return t < START + .5 ? 0 : t < START + 1 + HOLD + .5 ? 1 : 2;
+      };
+      ScrollTrigger.create({
+        trigger: svc, start: 'top top', end: 'bottom bottom', scrub: lenis ? true : .3, animation: tl, invalidateOnRefresh: true,
+        onUpdate: (self: any) => activate(which(self.progress)),
+        onToggle: (self: any) => {
+          if (self.isActive) { current = null; activate(which(self.progress)); }
+          else if (current) { loops.get(current)?.stop(); current = null; }
+        },
+      });
+      ScrollTrigger.refresh();
+    })();
+  }
+</script>

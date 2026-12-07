@@ -1,0 +1,243 @@
+---
+/**
+ * Homepage: the Shivam guide. A corner dock with Shivam's podcast-mic photo (public/images/shivam-attri-guide-*).
+ * As the visitor moves through the page, a short line from him appears beside it, tied to the
+ * section in the middle of the screen: each line once, at most four a visit, never while the
+ * contact form or the footer is on screen. Tapping the face (or a line) opens three quick options:
+ * check my website (#site-check), am I in ChatGPT (#ai-test), get a price (the brief modal).
+ * The small × on a line stops the lines for the rest of the visit (sessionStorage).
+ * Lines are decorative (aria-hidden); the dock button and its panel carry the meaning.
+ * Sits inside main.sx so it can use the --sx-* colours. Shown only once its script runs.
+ */
+const lines = [
+  { at: 'top', idle: true, text: 'Try the card: type your business name and see it come up first.' },
+  { at: 'ai-test', text: 'Try it with your own business. It opens the real AI tool.' },
+  { at: 'websites', text: 'Old website? A redesign goes live in 10 working days.' },
+  { at: 'results', text: 'Want numbers like these? Tell me what you sell.' },
+  { at: 'faq', text: 'Question not here? Ask me. I reply within one working day.' },
+];
+const options = [
+  { href: '#site-check', focus: '[data-wc-input]', title: 'Check my website', sub: 'See what Google and AI crawlers get', icon: 'M3 4.5h18v12H3zM8 20.5h8M12 16.5v4' },
+  { href: '#ai-test', focus: '[data-ait-what]', title: 'Am I in ChatGPT?', sub: 'Ask four AI tools about your business', icon: 'M20.5 11.5a8 8 0 01-11.7 7.1L4 19.8l1.2-4.4A8 8 0 1120.5 11.5zM9 11.5h.01M12.5 11.5h.01M16 11.5h.01' },
+  { href: '#contact', brief: '', title: 'Get a price', sub: "Tell me what you need. I'll send a price.", icon: 'M20.6 13.4l-7.2 7.2a2 2 0 01-2.8 0L3 13V3h10l7.6 7.6a2 2 0 010 2.8zM7.5 7.5h.01' },
+];
+const avatar = '/images/shivam-attri-guide-96.webp';
+const avatarSet = '/images/shivam-attri-guide-96.webp 1x, /images/shivam-attri-guide-192.webp 2x';
+---
+
+<div class="gd" data-gd data-lines={JSON.stringify(lines)} hidden>
+  <div class="gd-panel" id="gd-panel" role="dialog" aria-modal="false" aria-labelledby="gd-h" data-gd-panel hidden>
+    <div class="gd-head">
+      <img src={avatar} srcset={avatarSet} width="40" height="40" alt="" loading="lazy" decoding="async" />
+      <div>
+        <p class="gd-h" id="gd-h">Shivam Attri</p>
+        <p class="gd-sub">I reply within one working day.</p>
+      </div>
+      <button type="button" class="gd-x" aria-label="Close" data-gd-close>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+    </div>
+    <p class="gd-hi">What would help right now?</p>
+    <ul class="gd-opts">
+      {options.map((o) => (
+        <li>
+          <a class="gd-opt" href={o.href} data-gd-focus={o.focus} data-open-brief={o.brief}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={o.icon} /></svg>
+            <span><b>{o.title}</b><small>{o.sub}</small></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+
+  <span class="gd-typing" aria-hidden="true" data-gd-typing><i></i><i></i><i></i></span>
+  <div class="gd-say" aria-hidden="true" data-gd-say>
+    <p data-gd-say-t></p>
+    <button type="button" class="gd-hush" tabindex="-1" data-gd-hush><svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" /></svg></button>
+  </div>
+
+  <button type="button" class="gd-me" aria-expanded="false" aria-controls="gd-panel" aria-label="Quick help from Shivam" data-gd-me>
+    <img src={avatar} srcset={avatarSet} width="56" height="56" alt="" decoding="async" />
+  </button>
+</div>
+
+<style is:global>
+  .gd { position: fixed; right: max(18px, env(safe-area-inset-right)); bottom: max(18px, env(safe-area-inset-bottom)); z-index: 450;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 10px; pointer-events: none; }
+  .gd[hidden] { display: none; }
+  .gd > * { pointer-events: auto; }
+
+  /* the face */
+  .gd-me { all: unset; pointer-events: auto; box-sizing: border-box; position: relative; width: 60px; height: 60px; padding: 3px; border-radius: 50%; cursor: pointer;
+    background: conic-gradient(from 200deg, var(--ac), #9CC3FF, #1A3A8F, var(--ac));
+    box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 18px 36px -12px rgba(0,0,0,.8);
+    opacity: 0; transform: translateY(16px) scale(.9); transition: opacity .5s ease, transform .7s cubic-bezier(.16,1,.3,1), translate .3s ease; }
+  html.light .gd-me { background: conic-gradient(from 200deg, var(--ac), #F2C4AE, #A9472A, var(--ac)); box-shadow: 0 2px 4px rgba(26,23,20,.1), 0 18px 34px -14px rgba(26,23,20,.45); }
+  .gd-me img { display: block; width: 100%; height: 100%; border-radius: 50%; background: linear-gradient(172deg, #1C3F94 0%, #081230 100%); }
+  html.light .gd-me img { background: linear-gradient(172deg, #F0B597 0%, #C25F3A 100%); }
+  .gd-me:hover { translate: 0 -2px; }
+  .gd-me:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+  .gd.is-in .gd-me { opacity: 1; transform: none; }
+  .gd.is-away { opacity: 0; visibility: hidden; transition: opacity .3s ease, visibility 0s .3s; }
+  .gd { transition: opacity .3s ease; }
+
+  /* his lines */
+  .gd-say, .gd-typing { position: relative; margin-right: 8px; border-radius: 16px 16px 4px 16px; background: var(--sx-panel, var(--s1)); border: 1px solid var(--sx-line-2, var(--bd));
+    box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 24px 48px -20px rgba(0,0,0,.85);
+    opacity: 0; visibility: hidden; transform: translateY(8px) scale(.96); transform-origin: 100% 100%;
+    transition: opacity .25s ease, transform .45s cubic-bezier(.16,1,.3,1), visibility 0s .45s; }
+  html.light .gd-say, html.light .gd-typing { box-shadow: 0 2px 4px rgba(26,23,20,.06), 0 22px 44px -22px rgba(26,23,20,.4); }
+  .gd-say.is-on, .gd-typing.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .gd-typing { position: absolute; right: 0; bottom: 70px; display: flex; gap: 5px; padding: 13px 15px; }
+  .gd-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--wd); }
+  .gd-typing.is-on i { animation: gdDot 1s ease-in-out infinite; }
+  .gd-typing.is-on i:nth-child(2) { animation-delay: .15s; }
+  .gd-typing.is-on i:nth-child(3) { animation-delay: .3s; }
+  @keyframes gdDot { 0%, 100% { opacity: .3; transform: none; } 50% { opacity: 1; transform: translateY(-3px); } }
+  .gd-say { max-width: min(270px, calc(100vw - 48px)); padding: 12px 36px 12px 15px; cursor: pointer; }
+  .gd-say p { margin: 0; font: 500 14.5px/1.45 var(--fd); color: var(--w); }
+  .gd-say:not(.is-on) { position: absolute; right: 0; bottom: 70px; }
+  .gd-hush { all: unset; position: absolute; top: 7px; right: 7px; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; cursor: pointer; color: var(--wm); }
+  .gd-hush:hover { color: var(--w); background: color-mix(in srgb, var(--w) 8%, transparent); }
+  .gd-hush svg, .gd-x svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
+  /* the panel */
+  .gd-panel { width: min(340px, calc(100vw - 36px)); box-sizing: border-box; padding: 14px; border-radius: 20px; background: var(--sx-panel, var(--s1)); border: 1px solid var(--sx-line-2, var(--bd));
+    box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 40px 80px -30px rgba(0,0,0,.9); transform-origin: 100% 100%; animation: gdPop .4s cubic-bezier(.16,1,.3,1); }
+  html.light .gd-panel { box-shadow: 0 2px 4px rgba(26,23,20,.06), 0 36px 70px -34px rgba(26,23,20,.45); }
+  .gd-panel[hidden] { display: none; }
+  @keyframes gdPop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+  .gd-head { display: grid; grid-template-columns: 40px minmax(0, 1fr) 32px; align-items: center; gap: 12px; padding: 2px 2px 14px; border-bottom: 1px solid var(--sx-line, var(--bd)); }
+  .gd-head img { width: 40px; height: 40px; border-radius: 50%; background: linear-gradient(172deg, #1C3F94 0%, #081230 100%); }
+  html.light .gd-head img { background: linear-gradient(172deg, #F0B597 0%, #C25F3A 100%); }
+  .gd-h { margin: 0; font: 700 16px/1.2 var(--fd); letter-spacing: -.02em; color: var(--w); }
+  .gd-sub { margin: 2px 0 0; font: 400 13px/1.3 var(--fd); color: var(--wd); }
+  .gd-x { all: unset; box-sizing: border-box; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; cursor: pointer; color: var(--wd); }
+  .gd-x:hover { color: var(--w); background: color-mix(in srgb, var(--w) 7%, transparent); }
+  .gd-x:focus-visible { outline: 2px solid var(--ac); outline-offset: 1px; }
+  .gd-hi { margin: 14px 4px 10px; font: 600 15px/1.4 var(--fd); color: var(--w); }
+  .gd-opts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .gd-opt { display: grid; grid-template-columns: 38px minmax(0, 1fr); align-items: center; gap: 12px; padding: 10px; border-radius: 13px; border: 1px solid var(--sx-line, var(--bd));
+    color: var(--w); text-decoration: none; transition: border-color .2s ease, background-color .2s ease; }
+  .gd-opt:hover { border-color: var(--sx-line-2, var(--bd)); background: color-mix(in srgb, var(--w) 4%, transparent); }
+  .gd-opt:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .gd-opt svg { box-sizing: border-box; width: 38px; height: 38px; padding: 9px; border-radius: 11px; background: color-mix(in srgb, var(--ac) 14%, transparent);
+    fill: none; stroke: var(--ac); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .gd-opt b { display: block; font: 700 15px/1.25 var(--fd); letter-spacing: -.015em; }
+  .gd-opt small { display: block; margin-top: 2px; font: 400 12.5px/1.35 var(--fd); color: var(--wd); }
+
+  @media (max-width: 640px) {
+    .gd { right: max(14px, env(safe-area-inset-right)); bottom: max(14px, env(safe-area-inset-bottom)); }
+    .gd-me { width: 54px; height: 54px; }
+    .gd-typing, .gd-say:not(.is-on) { bottom: 64px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .gd-me, .gd-say, .gd-typing { transition: opacity .2s ease, visibility 0s; transform: none; }
+    .gd-panel { animation: none; }
+    .gd-typing.is-on i { animation: none; }
+  }
+</style>
+
+<script>
+  type Line = { at: string; text: string; idle?: boolean };
+  const root = document.querySelector<HTMLElement>('[data-gd]');
+  if (root) setupGuide(root);
+
+  function setupGuide(root: HTMLElement) {
+    const KEY = 'seoshivam.guide.hush';
+    const MAX = 4;
+    const lines: Line[] = JSON.parse(root.dataset.lines || '[]');
+    const me = root.querySelector<HTMLButtonElement>('[data-gd-me]')!;
+    const panel = root.querySelector<HTMLElement>('[data-gd-panel]')!;
+    const typing = root.querySelector<HTMLElement>('[data-gd-typing]')!;
+    const say = root.querySelector<HTMLElement>('[data-gd-say]')!;
+    const sayT = root.querySelector<HTMLElement>('[data-gd-say-t]')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const store = (() => { try { return window.sessionStorage; } catch { return null; } })();
+
+    let hushed = store?.getItem(KEY) === '1';
+    let away = false, count = 0;
+    const done = new Set<string>();
+    let timers: number[] = [];
+    const later = (ms: number, fn: () => void) => { timers.push(window.setTimeout(fn, ms)); };
+    const quiet = () => { timers.forEach(clearTimeout); timers = []; typing.classList.remove('is-on'); say.classList.remove('is-on'); };
+
+    root.hidden = false;
+    window.setTimeout(() => root.classList.add('is-in'), 1400);
+
+    // ── the panel ──
+    const open = (on: boolean, focus = true) => {
+      panel.hidden = !on;
+      me.setAttribute('aria-expanded', String(on));
+      if (on) { quiet(); if (focus) panel.querySelector<HTMLElement>('.gd-opt')?.focus(); }
+    };
+    me.addEventListener('click', () => open(panel.hidden));
+    root.querySelector('[data-gd-close]')!.addEventListener('click', () => { open(false); me.focus(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !panel.hidden) { open(false); me.focus(); } });
+    document.addEventListener('pointerdown', (e) => { if (!panel.hidden && !root.contains(e.target as Node)) open(false, false); });
+
+    // Options that go to a section: close, then put the cursor in its first field once the scroll lands.
+    // ("Get a price" is caught by BriefModal's capture-phase listener before it reaches here.)
+    root.querySelectorAll<HTMLAnchorElement>('[data-gd-focus]').forEach((a) => a.addEventListener('click', () => {
+      open(false, false);
+      const sel = a.dataset.gdFocus;
+      if (sel) window.setTimeout(() => document.querySelector<HTMLElement>(sel)?.focus({ preventScroll: true }), 1100);
+    }));
+
+    // ── his lines ──
+    const speak = (line: Line) => {
+      if (hushed || away || !panel.hidden || count >= MAX || done.has(line.at)) return;
+      done.add(line.at);
+      count++;
+      quiet();
+      sayT.textContent = line.text;
+      if (reduce) { say.classList.add('is-on'); }
+      else {
+        typing.classList.add('is-on');
+        later(1000, () => { typing.classList.remove('is-on'); say.classList.add('is-on'); });
+      }
+      later(reduce ? 8000 : 9000, () => say.classList.remove('is-on'));
+    };
+    say.addEventListener('click', (e) => {
+      if ((e.target as Element).closest('[data-gd-hush]')) {
+        hushed = true;
+        store?.setItem(KEY, '1');
+        quiet();
+        return;
+      }
+      open(true, false);
+    });
+
+    // a section's line comes when that section sits in the middle of the screen and the visitor stays there
+    const targets = lines
+      .map((l) => ({ line: l, el: document.getElementById(l.at) }))
+      .filter((t): t is { line: Line; el: HTMLElement } => !!t.el);
+    const current = new Set<Element>();
+    const band = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (en.isIntersecting) current.add(en.target); else current.delete(en.target);
+        const t = targets.find((x) => x.el === en.target);
+        if (!t || t.line.idle || !en.isIntersecting) return;
+        window.setTimeout(() => { if (current.has(t.el)) speak(t.line); }, 1200);
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    targets.forEach((t) => band.observe(t.el));
+
+    // the hero's line: only if the visitor is still at the top after a while
+    const idle = targets.find((t) => t.line.idle);
+    if (idle) window.setTimeout(() => {
+      if (window.scrollY < 200 && !(document.activeElement instanceof HTMLInputElement)) speak(idle.line);
+    }, 9000);
+
+    // out of the way of the contact form and the footer
+    const blocks = [document.getElementById('contact'), document.querySelector('footer')].filter((x): x is HTMLElement => !!x);
+    const seen = new Set<Element>();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
+      away = seen.size > 0;
+      root.classList.toggle('is-away', away);
+      if (away) { quiet(); open(false, false); }
+    }, { threshold: .12 });
+    blocks.forEach((b) => io.observe(b));
+  }
+</script>

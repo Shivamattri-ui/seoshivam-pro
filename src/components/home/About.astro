@@ -1,0 +1,106 @@
+---
+/**
+ * Homepage: about, one screen. First person, approved v4. SEO since 2020 (Covid);
+ * "7+ years" counts from 2018, when Shivam started in digital. Both stay as written.
+ * Photo: the poppy-field portrait (public/images/shivam-attri-ai-seo-consultant-*w.webp, 4:5), same file and alt as /services/website-redesign.
+ * It settles from a slight zoom as the section scrolls in (scroll-driven, CSS only).
+ */
+const stats = [
+  { n: 7, s: '+', k: 'years' },
+  { n: 150, s: '+', k: 'websites' },
+  { n: 50, s: '+', k: 'landing pages' },
+  { n: 40, s: '+', k: 'international clients' },
+];
+---
+
+<section class="sx-sec hm-screen hm-about" id="about" aria-labelledby="hm-about-h">
+  <div class="sx-wrap hm-about-grid">
+    <figure class="hm-about-photo">
+      <img
+        src="/images/shivam-attri-ai-seo-consultant-720w.webp"
+        srcset="/images/shivam-attri-ai-seo-consultant-480w.webp 480w, /images/shivam-attri-ai-seo-consultant-720w.webp 720w, /images/shivam-attri-ai-seo-consultant-1120w.webp 1120w"
+        sizes="(max-width: 1023px) min(420px, calc(100vw - 40px)), 520px"
+        width="1120" height="1396"
+        alt="Shivam Attri, AI SEO consultant and web designer, in a poppy field with three more versions of himself, one holding a laptop"
+        loading="lazy" decoding="async" />
+    </figure>
+
+    <div class="hm-about-main">
+      <h2 class="sx-h2" id="hm-about-h">Hi, I'm Shivam.<br><span>Sales, code, then search.</span></h2>
+      <div class="hm-about-story">
+        <p>I grew up selling. I worked the counter at my dad's shop and found ways to bring in more customers. At seventeen I was cold-calling for a telecom company.</p>
+        <p>The tech came next. A computer applications degree, a lot of self-teaching, and years building websites as a designer and developer.</p>
+        <p>SEO came by accident. During Covid, a friend's marketing agency lost its SEO person and asked me to take a look. One blog post in, it clicked. Most of what SEO needed, I was already doing when I built sites. I ranked his agency, and soon after I landed my first international client, in Australia.</p>
+        <p>Today I run SEO, AEO and GEO together, and I build the websites they run on. You work with me directly. No account manager in between.</p>
+      </div>
+
+      <dl class="hm-about-stats" data-count>
+        {stats.map((s) => (
+          <div>
+            <dt>{s.k}</dt>
+            <dd><span data-to={s.n}>{s.n}</span>{s.s}</dd>
+          </div>
+        ))}
+      </dl>
+
+      <p class="hm-about-foot"><span>I work remotely with teams in the US, UK, Europe and Australia.</span> <a class="hm-link" href="/about">More about me</a></p>
+    </div>
+  </div>
+</section>
+
+<style is:global>
+  .hm-about-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: center; }
+  .hm-about-photo { position: relative; justify-self: center; margin: 0; aspect-ratio: 4 / 5; width: 100%; max-width: calc((100svh - 190px) * .8); border-radius: 22px; overflow: hidden; background: #8FA3C4;
+    box-shadow: 0 2px 4px rgba(0,0,0,.25), 0 60px 110px -56px rgba(0,0,0,.95); }
+  html.light .hm-about-photo { box-shadow: 0 2px 4px rgba(26,23,20,.08), 0 50px 90px -50px rgba(26,23,20,.5); }
+  .hm-about-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .hm-about-photo img { animation: abSettle linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
+      @keyframes abSettle { from { transform: scale(1.1); } to { transform: scale(1); } }
+    }
+  }
+
+  .hm-about-main .sx-h2 { margin: 0 0 clamp(18px, 3vh, 28px); }
+  .hm-about-story p { margin: 0 0 12px; max-width: 37em; font: 400 clamp(15.5px, 1.15vw, 17.5px)/1.6 var(--fd); color: var(--wd); }
+  .hm-about-story p:first-child { color: var(--w); font-weight: 500; }
+
+  .hm-about-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: clamp(18px, 3vh, 30px) 0 0; border-top: 1px solid var(--sx-line); border-bottom: 1px solid var(--sx-line); }
+  .hm-about-stats > div { display: flex; flex-direction: column-reverse; gap: 4px; padding: clamp(12px, 2vh, 18px) 16px; }
+  .hm-about-stats > div:first-child { padding-left: 0; }
+  .hm-about-stats > div + div { border-left: 1px solid var(--sx-line); }
+  .hm-about-stats dt { font: 500 13.5px/1.3 var(--fd); color: var(--wd); }
+  .hm-about-stats dd { margin: 0; font: 700 clamp(32px, 3vw, 46px)/1 var(--fd); letter-spacing: -.05em; color: var(--w); font-variant-numeric: tabular-nums; font-synthesis-style: none; }
+
+  .hm-about-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 16px 0 0; font: 500 14.5px/1.5 var(--fd); color: var(--wd); }
+  .hm-about-foot span { color: var(--w); }
+
+  @media (max-width: 1023px) {
+    .hm-about-grid { grid-template-columns: minmax(0, 1fr); }
+    .hm-about-photo { max-width: 420px; justify-self: start; }
+    .hm-about-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hm-about-stats > div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .hm-about-stats > div:nth-child(n+3) { border-top: 1px solid var(--sx-line); }
+  }
+</style>
+
+<script>
+  // Count up once, when the numbers first come into view. Final values are in the HTML.
+  const box = document.querySelector<HTMLElement>('.hm-about [data-count]');
+  if (box && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const nums = [...box.querySelectorAll<HTMLElement>('[data-to]')];
+    const io = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      io.disconnect();
+      const t0 = performance.now(), dur = 1100;
+      const tick = (t: number) => {
+        const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+        nums.forEach((n) => { n.textContent = String(Math.round(Number(n.dataset.to) * e)); });
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      nums.forEach((n) => { n.textContent = '0'; });
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
+    io.observe(box);
+  }
+</script>

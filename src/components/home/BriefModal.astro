@@ -1,0 +1,86 @@
+---
+/**
+ * One modal for every "Tell me about your business" button on the homepage.
+ * Any element with data-open-brief opens it; the attribute's value presets
+ * "I need" (leads | new-website | redesign | ai-managed | not-sure, or empty).
+ * Buttons are real links to #contact, so without JS they scroll to the inline form.
+ */
+import BriefForm from './BriefForm.astro';
+---
+
+<dialog class="bm" id="brief-modal" aria-labelledby="bm-h" data-bm>
+  <div class="bm-box">
+    <div class="bm-top">
+      <h2 class="bm-h" id="bm-h">Tell me about your business</h2>
+      <button type="button" class="bm-x" data-bm-close aria-label="Close">
+        <svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" /></svg>
+      </button>
+    </div>
+    <BriefForm id="bm-form" source="homepage-modal" />
+  </div>
+</dialog>
+
+<style is:global>
+  .bm { width: min(820px, calc(100% - 28px)); max-height: calc(100dvh - 28px); margin: auto; padding: 0; border: 1px solid var(--sx-line-2, var(--bd)); border-radius: 20px;
+    background: var(--s1); color: var(--w); box-shadow: 0 40px 120px -30px rgba(0,0,0,.85); overflow: auto; overscroll-behavior: contain; }
+  html.light .bm { background: #fff; box-shadow: 0 40px 100px -30px rgba(26,23,20,.4); }
+  .bm::backdrop { background: rgba(4,4,4,.72); }
+  html.light .bm::backdrop { background: rgba(26,23,20,.42); }
+  .bm[open] { animation: bmIn .32s cubic-bezier(.16,1,.3,1); }
+  .bm[open]::backdrop { animation: bmFade .25s ease; }
+  @keyframes bmIn { from { opacity: 0; transform: translateY(14px) scale(.985); } }
+  @keyframes bmFade { from { opacity: 0; } }
+  .bm-box { padding: clamp(24px, 4vw, 48px); }
+  .bm-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+  .bm-h { margin: 0; font-family: var(--fd); font-synthesis-style: none; font-weight: 700; font-size: clamp(24px, 2.6vw, 34px); line-height: 1.05; letter-spacing: -.04em; color: var(--w); }
+  .bm-x { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--bd); background: transparent; color: var(--wd); cursor: pointer; transition: color .18s, border-color .18s; }
+  .bm-x:hover { color: var(--w); border-color: var(--wd); }
+  .bm-x:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+  .bm-x svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+  @media (prefers-reduced-motion: reduce) { .bm[open], .bm[open]::backdrop { animation: none; } }
+</style>
+
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-bm]');
+  if (dlg && typeof dlg.showModal === 'function') {
+    const form = dlg.querySelector<HTMLFormElement>('form[data-bf]')!;
+    let opener: HTMLElement | null = null;
+    const lenis = () => (window as any).__lenis;
+
+    const open = (need: string, from: HTMLElement) => {
+      opener = from;
+      form.dispatchEvent(new CustomEvent('bf:preset', { detail: need }));
+      // the hero's "Make this real" passes the business name the visitor typed there
+      const biz = (from.dataset.briefBiz || '').trim();
+      const bizIn = form.querySelector<HTMLInputElement>('input[name="biz"]');
+      if (biz && bizIn && !bizIn.value.trim()) {
+        bizIn.value = biz;
+        bizIn.dispatchEvent(new Event('input', { bubbles: true }));
+      }
+      dlg.showModal();
+      lenis()?.stop?.();
+      const first = form.querySelector<HTMLInputElement>('input[name="name"]');
+      if (first && !first.closest('[hidden]')) first.focus();
+      const gtag = (window as any).gtag;
+      if (typeof gtag === 'function') gtag('event', 'brief_open', { event_category: 'contact', event_label: need || 'none' });
+    };
+
+    // Capture phase: Nav.astro puts a smooth-scroll handler on every a[href^="#"], which would
+    // scroll to #contact first. Catching the click on the way down stops it reaching that handler.
+    document.addEventListener('click', (e) => {
+      const t = (e.target as Element).closest?.<HTMLElement>('[data-open-brief]');
+      if (!t || (e as MouseEvent).metaKey || (e as MouseEvent).ctrlKey || (e as MouseEvent).shiftKey) return;
+      e.preventDefault();
+      e.stopPropagation();
+      open(t.dataset.openBrief || '', t);
+    }, true);
+
+    dlg.addEventListener('close', () => {
+      lenis()?.start?.();
+      opener?.focus({ preventScroll: true });
+    });
+    dlg.querySelector('[data-bm-close]')!.addEventListener('click', () => dlg.close());
+    // a click on the dimmed backdrop closes it; clicks inside the box do not
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
+</script>

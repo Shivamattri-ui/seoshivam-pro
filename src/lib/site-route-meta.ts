@@ -15,9 +15,9 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
 
   // ─── Homepage ────────────────────────────────────────────────────────────────
   '/': {
-    title: 'AI SEO Expert & AEO Consultant for Global Brands | Shivam Attri',
+    title: 'International AEO, GEO & SEO Consultant - Shivam Attri',
     description:
-      'Helping global brands improve AI visibility, rank in search, and earn citations across ChatGPT, Google AI, and answer engines through proven AEO and SEO strategies.',
+      'Get recommended when buyers ask ChatGPT, Google or Perplexity who to hire. AEO, GEO and SEO for brands in the US, UK, EU and Australia. Websites from $799.',
   },
 
   // ─── AI SEO Consultant (hire page) ───────────────────────────────────────────

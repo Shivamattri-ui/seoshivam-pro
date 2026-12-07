@@ -1,0 +1,319 @@
+---
+/**
+ * Homepage tools strip (content plan section 9b).
+ * The 16 tools sit on a ring that turns slowly, faster while the page scrolls,
+ * and can be dragged. The tool at the front lights in its own brand colour and
+ * the line under the ring names it. Hover or focus stops the ring on a tool.
+ * Without JS or with reduced motion it stays a still, evenly spaced row.
+ * Brand hex values come from Simple Icons (checked Dec 2026); the four
+ * black-and-white marks use the theme's text colour instead. Astro's white
+ * mark for dark mode is the official file from astro.build/press.
+ */
+type Tool = { name: string; src: string; srcDark?: string; hex: string; use: string; dark?: boolean; wide?: boolean };
+const si = (slug: string) => `https://cdn.simpleicons.org/${slug}`;
+const tools: Tool[] = [
+  { name: 'Claude',         src: '/icons/claude-icon.svg',           hex: '#D97757', use: 'writing and code' },
+  { name: 'Gemini',         src: '/icons/google-gemini.svg',         hex: '#8E75B2', use: "checking Google's AI answers", wide: true },
+  { name: 'Perplexity',     src: '/icons/perplexity-icon.svg',       hex: '#1FB8CD', use: 'tracking cited sources' },
+  { name: 'Grok',           src: '/icons/grok-icon.svg',             hex: 'var(--w)', use: 'checking answers on X', dark: true },
+  { name: 'Search Console', src: '/icons/google-search-console.svg', hex: '#458CF5', use: 'rankings and indexing' },
+  { name: 'Analytics',      src: si('googleanalytics'),              hex: '#E37400', use: 'traffic and leads' },
+  { name: 'Semrush',        src: si('semrush'),                      hex: '#FF642D', use: 'keyword research' },
+  { name: 'Astro',          src: '/icons/astro-icon.svg', srcDark: '/icons/astro-icon-white.svg', hex: '#BC52EE', use: 'fast static sites' },
+  { name: 'Framer',         src: '/icons/framer.svg',                hex: '#0055FF', use: 'design-first sites', dark: true },
+  { name: 'Webflow',        src: si('webflow'),                      hex: '#146EF5', use: 'sites with a visual CMS' },
+  { name: 'WordPress',      src: '/icons/wordpress-icon-alt.svg',    hex: '#21759B', use: 'sites clients already run', dark: true },
+  { name: 'Notion',         src: '/icons/notion-icon.svg',           hex: 'var(--w)', use: 'content briefs and plans', dark: true },
+  { name: 'n8n',            src: si('n8n'),                          hex: '#EA4B71', use: 'content and lead automations' },
+  { name: 'Make',           src: si('make'),                         hex: '#6D00CC', use: 'client automations' },
+  { name: 'Cursor',         src: si('cursor'),                       hex: 'var(--w)', use: 'coding with AI', dark: true },
+  { name: 'Vercel',         src: '/icons/vercel-icon.svg',           hex: 'var(--w)', use: 'hosting and deploys', dark: true },
+];
+const first = tools[0];
+---
+
+<section class="ts" id="tools" aria-labelledby="ts-h" data-ts>
+  <div class="ts-in">
+    <div class="ts-top">
+      <h2 class="ts-h" id="ts-h">The tools I work with every day</h2>
+      <button type="button" class="ts-pause" data-ts-pause aria-pressed="false" hidden>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path class="ts-ic-pause" d="M4.5 3h2.2v10H4.5zM9.3 3h2.2v10H9.3z" /><path class="ts-ic-play" d="M5 3l8 5-8 5z" /></svg>
+        <span data-ts-pause-label>Pause</span>
+      </button>
+    </div>
+
+    <div class="ts-stage" data-ts-stage>
+      <ul class="ts-ring" data-ts-ring>
+        {tools.map((t, i) => (
+          <li class={`ts-tile${t.dark ? ' is-dark' : ''}${t.wide ? ' is-wide' : ''}${i === 0 ? ' is-front' : ''}`} style={`--hex:${t.hex}`} data-name={t.name} data-use={t.use} tabindex="0">
+            <span class="ts-face">
+              <img class={t.srcDark ? 'ts-logo-l' : undefined} src={t.src} width="56" height="56" alt={t.name} loading="lazy" decoding="async" draggable="false" />
+              {t.srcDark && <img class="ts-logo-d" src={t.srcDark} width="56" height="56" alt="" loading="lazy" decoding="async" draggable="false" />}
+            </span>
+            <span class="ts-sr">{t.use}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="ts-floor" aria-hidden="true"></div>
+    </div>
+
+    <p class="ts-cap" aria-hidden="true" data-ts-cap><b data-ts-name>{first.name}</b> <span data-ts-use>{first.use}</span></p>
+  </div>
+</section>
+
+<style is:global>
+  .ts { padding: clamp(72px, 9vw, 120px) 0; overflow: hidden; }
+  .ts-in { max-width: 1240px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 40px); }
+  .ts-top { display: flex; align-items: end; justify-content: space-between; gap: 16px; }
+  .ts-h { margin: 0; font-family: var(--fd); font-synthesis-style: none; font-weight: 700; font-size: clamp(26px, 3vw, 38px); line-height: 1.05; letter-spacing: -.04em; color: var(--w); }
+
+  .ts-pause { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 9px; border: 1px solid var(--bd); background: transparent; color: var(--wd); font-family: var(--fu); font-weight: 600; font-size: 13px; cursor: pointer; transition: color .18s ease, border-color .18s ease; }
+  .ts-pause[hidden] { display: none; }
+  .ts-pause:hover { color: var(--w); border-color: var(--wm); }
+  .ts-pause:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+  .ts-pause svg { fill: currentColor; }
+  .ts-pause .ts-ic-play, .ts-pause[aria-pressed="true"] .ts-ic-pause { display: none; }
+  .ts-pause[aria-pressed="true"] .ts-ic-play { display: inline; }
+
+  /* Still row: no JS, or reduced motion */
+  .ts { --t: clamp(60px, 6.6vw, 96px); }
+  .ts-stage { position: relative; margin-top: 36px; }
+  .ts-ring { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .ts-tile { position: relative; width: var(--t); height: var(--t); flex: none; outline: none; border-radius: 24%; }
+  .ts-tile:focus-visible { outline: 2px solid var(--ac); outline-offset: 4px; }
+  .ts-floor { display: none; }
+
+  .ts-face {
+    position: relative; display: grid; place-items: center; width: 100%; height: 100%; border-radius: 24%;
+    background: linear-gradient(180deg, var(--s3) 0%, var(--s1) 100%);
+    border: 1px solid rgba(255,255,255,.07);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.09),
+      0 5px 0 -1px #050505,
+      0 5px 0 0 rgba(255,255,255,.05),
+      0 26px 34px -20px rgba(0,0,0,.85);
+    transition: background .35s ease, border-color .35s ease, box-shadow .35s ease;
+  }
+  .ts-face img { width: 46%; height: 46%; object-fit: contain; pointer-events: none; user-select: none; }
+  .ts-tile.is-wide img { width: 76%; height: 40%; }
+  /* logos with a separate mark for dark backgrounds (Astro press kit) */
+  .ts-face .ts-logo-d { display: none; }
+  html:not(.light) .ts-face .ts-logo-l { display: none; }
+  html:not(.light) .ts-face .ts-logo-d { display: block; }
+  html:not(.light) .ts-tile.is-dark img { filter: invert(1); }
+
+  .ts-tile.is-front .ts-face, .ts-tile.is-hot .ts-face {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--hex) 24%, var(--s3)) 0%, color-mix(in srgb, var(--hex) 9%, var(--s1)) 100%);
+    border-color: color-mix(in srgb, var(--hex) 60%, transparent);
+    box-shadow:
+      inset 0 1px 0 color-mix(in srgb, var(--hex) 45%, transparent),
+      0 5px 0 -1px color-mix(in srgb, var(--hex) 50%, #000),
+      0 5px 0 0 color-mix(in srgb, var(--hex) 30%, transparent),
+      0 30px 38px -20px rgba(0,0,0,.9);
+  }
+
+  html.light .ts-face {
+    background: linear-gradient(180deg, var(--s1) 0%, var(--s2) 100%);
+    border-color: var(--bd);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 5px 0 -1px #cfc8bc,
+      0 26px 30px -20px rgba(26,23,20,.4);
+  }
+  html.light .ts-tile.is-front .ts-face, html.light .ts-tile.is-hot .ts-face {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--hex) 14%, var(--s1)) 0%, color-mix(in srgb, var(--hex) 6%, var(--s2)) 100%);
+    border-color: color-mix(in srgb, var(--hex) 55%, transparent);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      0 5px 0 -1px color-mix(in srgb, var(--hex) 55%, #fff),
+      0 28px 32px -20px rgba(26,23,20,.45);
+  }
+
+  .ts-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+  .ts-cap { display: none; margin: 18px 0 0; text-align: center; font-family: var(--fu); font-size: 15px; color: var(--wd); }
+  .ts-cap b { font-family: var(--fd); font-synthesis-style: none; font-weight: 700; font-size: 22px; letter-spacing: -.03em; color: var(--w); margin-right: 6px; }
+  .ts-cap.is-swap { animation: tsCap .32s cubic-bezier(.2,.7,.2,1); }
+  @keyframes tsCap { from { opacity: 0; transform: translateY(5px); } }
+
+  /* Ring: JS adds .is-ring when motion is allowed */
+  .ts.is-ring .ts-stage { height: clamp(260px, 32vw, 430px); touch-action: pan-y; user-select: none; cursor: grab; }
+  .ts.is-ring .ts-stage.is-drag { cursor: grabbing; }
+  .ts.is-ring .ts-ring { display: block; position: absolute; inset: 0; }
+  .ts.is-ring .ts-tile { position: absolute; left: 50%; top: 46%; margin: calc(var(--t) / -2) 0 0 calc(var(--t) / -2); will-change: transform, opacity; }
+  .ts.is-ring .ts-floor { display: block; position: absolute; left: 50%; bottom: 0; width: 46%; height: 44px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,0,0,.55), transparent); pointer-events: none; }
+  html.light .ts.is-ring .ts-floor { background: radial-gradient(closest-side, rgba(26,23,20,.09), transparent); }
+  .ts.is-ring .ts-cap { display: block; }
+
+  @media (max-width: 640px) {
+    .ts { --t: 58px; }
+    .ts.is-ring .ts-stage { height: 250px; margin-top: 20px; }
+    .ts-top { flex-direction: column; align-items: flex-start; }
+    .ts-cap { font-size: 13.5px; }
+    .ts-cap b { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ts-face, .ts-pause { transition: none; }
+    .ts-cap.is-swap { animation: none; }
+  }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-ts]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (root && !reduce.matches) initRing(root);
+
+  function initRing(root: HTMLElement) {
+    const stage = root.querySelector<HTMLElement>('[data-ts-stage]')!;
+    const ring = root.querySelector<HTMLElement>('[data-ts-ring]')!;
+    const tiles = [...root.querySelectorAll<HTMLElement>('.ts-tile')];
+    const cap = root.querySelector<HTMLElement>('[data-ts-cap]')!;
+    const capName = root.querySelector<HTMLElement>('[data-ts-name]')!;
+    const capUse = root.querySelector<HTMLElement>('[data-ts-use]')!;
+    const pauseBtn = root.querySelector<HTMLButtonElement>('[data-ts-pause]')!;
+    const pauseLabel = root.querySelector<HTMLElement>('[data-ts-pause-label]')!;
+    const N = tiles.length;
+    const STEP = 360 / N;
+    const BASE = 360 / 60; // one full turn a minute
+    const RAD = Math.PI / 180;
+
+    root.classList.add('is-ring');
+    pauseBtn.hidden = false;
+
+    let rx = 0, rz = 0, tilt = 0.2;
+    const measure = () => {
+      const w = stage.clientWidth;
+      // on phones the ring is wider than the screen, so the front tools get room
+      rx = w < 640 ? w * 0.6 : Math.min(w * 0.44, 580);
+      rz = rx * 0.7;
+      tilt = w < 640 ? 0.3 : 0.22;
+      // perspective only reaches direct children, so it sits on the list, not the stage
+      ring.style.perspective = `${Math.round(rx * 1.9)}px`;
+    };
+    // the observer's first call comes after the browser lays the page out, so no forced layout at load
+    new ResizeObserver(measure).observe(stage);
+
+    let angle = 0;        // ring offset, degrees
+    let vel = 0;          // extra degrees per frame from scroll or a fling
+    let speed = 1;        // 0..1 share of the slow base turn
+    let paused = false;
+    let hot = -1;         // tile under the pointer or keyboard focus
+    let target: number | null = null; // angle to settle on for a focused tile
+    let shown = 0;
+    let lastY = window.scrollY;
+    let lastT = performance.now();
+    let raf = 0;
+    let visible = false;
+    let dragging = false, lastX = 0, lastDx = 0, pid = -1;
+    const lift = new Float32Array(N);
+
+    const show = (i: number) => {
+      if (i === shown) return;
+      shown = i;
+      capName.textContent = tiles[i].dataset.name || '';
+      capUse.textContent = tiles[i].dataset.use || '';
+      cap.classList.remove('is-swap');
+      void cap.offsetWidth;
+      cap.classList.add('is-swap');
+    };
+
+    const frame = (t: number) => {
+      const dt = Math.min(64, t - lastT) / 1000;
+      lastT = t;
+      const dy = window.scrollY - lastY;
+      lastY = window.scrollY;
+
+      if (!dragging) {
+        if (hot < 0) vel -= dy * 0.012; // scrolling down moves the ring forward
+        vel = Math.max(-6, Math.min(6, vel)) * Math.pow(0.9, dt * 60);
+        const want = paused || hot >= 0 ? 0 : 1;
+        speed += (want - speed) * Math.min(1, dt * 3);
+        if (target !== null) {
+          angle += (target - angle) * Math.min(1, dt * 7);
+          if (Math.abs(target - angle) < 0.05) angle = target;
+        } else {
+          angle += vel - BASE * dt * speed; // falling angle brings the next tool in from the right
+        }
+      }
+      angle = ((angle % 360) + 360) % 360;
+      if (target !== null) target = nearest(target, angle);
+
+      let best = 0, bestC = -2;
+      for (let i = 0; i < N; i++) {
+        const th = (angle + i * STEP) * RAD;
+        const s = Math.sin(th), c = Math.cos(th);
+        lift[i] += ((i === hot ? 1 : 0) - lift[i]) * Math.min(1, dt * 9);
+        const x = rx * s;
+        const z = rz * c + lift[i] * rz * 0.17;
+        const y = rz * c * tilt - lift[i] * rz * 0.03;
+        const face = (c + 1) / 2;
+        const el = tiles[i];
+        el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateY(${(s * 30).toFixed(2)}deg)`;
+        el.style.opacity = (0.22 + 0.78 * Math.pow(face, 1.4)).toFixed(3);
+        el.style.zIndex = String(Math.round(face * 200) + (lift[i] > 0.02 ? 400 : 0));
+        if (c > bestC) { bestC = c; best = i; }
+      }
+      const pick = hot >= 0 ? hot : best;
+      tiles.forEach((el, i) => el.classList.toggle('is-front', i === pick));
+      show(pick);
+
+      raf = visible && !document.hidden ? requestAnimationFrame(frame) : 0;
+    };
+
+    const start = () => {
+      if (raf || !visible || document.hidden) return;
+      lastT = performance.now();
+      lastY = window.scrollY;
+      raf = requestAnimationFrame(frame);
+    };
+
+    // nearest equivalent of `to` (mod 360) from `from`
+    const nearest = (to: number, from: number) => from + ((((to - from) % 360) + 540) % 360) - 180;
+
+    new IntersectionObserver((entries) => {
+      visible = entries[0].isIntersecting;
+      if (visible) start();
+    }, { rootMargin: '120px 0px' }).observe(stage);
+    document.addEventListener('visibilitychange', start);
+
+    tiles.forEach((el, i) => {
+      el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse' && !dragging) hot = i; });
+      el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && hot === i && target === null) hot = -1; });
+      el.addEventListener('focus', () => { hot = i; target = nearest(-i * STEP, angle); });
+      el.addEventListener('blur', () => { if (hot === i) hot = -1; target = null; });
+    });
+
+    pauseBtn.addEventListener('click', () => {
+      paused = !paused;
+      pauseBtn.setAttribute('aria-pressed', String(paused));
+      pauseLabel.textContent = paused ? 'Play' : 'Pause';
+    });
+
+    // Drag to turn. touch-action: pan-y keeps vertical page scroll on phones.
+    // Mouse-down must not focus a tile: focus is for keyboard users and stops the ring.
+    stage.addEventListener('mousedown', (e) => e.preventDefault());
+    stage.addEventListener('pointerdown', (e) => {
+      if (e.button !== 0) return;
+      dragging = true; pid = e.pointerId; lastX = e.clientX; lastDx = 0; vel = 0; target = null;
+      stage.setPointerCapture(pid);
+      stage.classList.add('is-drag');
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== pid) return;
+      const dx = e.clientX - lastX;
+      lastX = e.clientX;
+      lastDx = dx;
+      angle += (dx / Math.max(rx, 1)) / RAD * 0.9;
+      if (!raf) start();
+    });
+    const end = (e: PointerEvent) => {
+      if (!dragging || e.pointerId !== pid) return;
+      dragging = false;
+      vel = Math.max(-6, Math.min(6, (lastDx / Math.max(rx, 1)) / RAD * 0.9));
+      stage.classList.remove('is-drag');
+      if (stage.hasPointerCapture(pid)) stage.releasePointerCapture(pid);
+    };
+    stage.addEventListener('pointerup', end);
+    stage.addEventListener('pointercancel', end);
+  }
+</script>

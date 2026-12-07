@@ -1,0 +1,260 @@
+---
+/**
+ * Homepage: this site is the demo, one screen.
+ * Story: Shivam's own account (Dec 2026): WordPress first, slow and hard to keep secure
+ * however much it was tuned; headless CMS options weighed; rebuilt by him.
+ * Visual: this page's own HTML (fetched from "/" when the section comes near), scrolling
+ * and stopping on lines of visible text, so the "every word is in the HTML" claim is shown
+ * live, not described. Static fallback lines are rendered on the server.
+ * Below: the four checks a visitor can run; each ticks once opened.
+ */
+import { ABOUT_PROMPT } from '../../lib/home-links';
+const SITE = 'https://seoshivam.pro/';
+---
+
+<section class="sx-sec hm-screen hm-demo" id="demo" aria-labelledby="hm-demo-h" data-demo>
+  <div class="sx-wrap">
+    <div class="sx-head">
+      <h2 class="sx-h2" id="hm-demo-h">This website is the demo.<br><span>Test it before you hire me.</span></h2>
+    </div>
+
+    <div class="hm-demo-grid">
+      <div class="hm-demo-story">
+        <p>This site started on WordPress. Custom design, every speed fix I know. It still felt slow.</p>
+        <p>Then came the upkeep: plugin updates, security patches, a setup too old to manage well.</p>
+        <p>I weighed the headless CMS options. Then I rebuilt it myself, on Astro.</p>
+        <p>Now every page ships as plain HTML. Fast for people, clear for Google, easy for AI engines to read. It's the same setup I build for clients.</p>
+        <p class="hm-demo-hire">Hire me for your next <a class="hm-link" href="/services/website-redesign">website redesign</a>.</p>
+      </div>
+
+      <div class="dm-src" aria-hidden="true" data-dm-src>
+        <div class="dm-src-bar">
+          <span class="dm-dots"><i></i><i></i><i></i></span>
+          <span class="dm-url">view-source:seoshivam.pro</span>
+          <span class="dm-state" data-dm-state>In the HTML</span>
+        </div>
+        <div class="dm-src-body">
+          <ol class="dm-code" data-dm-code>
+            <li><span class="t">&lt;body</span> <span class="a">class</span>=<span class="s">"hm"</span><span class="t">&gt;</span></li>
+            <li class="i1"><span class="t">&lt;main&gt;</span></li>
+            <li class="i2"><span class="t">&lt;section</span> <span class="a">id</span>=<span class="s">"top"</span><span class="t">&gt;</span></li>
+            <li class="i3"><span class="t">&lt;h1</span> <span class="a">class</span>=<span class="s">"sx-h1"</span><span class="t">&gt;</span></li>
+            <li class="i4 is-text">When buyers ask AI who to hire, your name should come up.</li>
+            <li class="i3"><span class="t">&lt;/h1&gt;</span></li>
+          </ol>
+          <i class="dm-band" data-dm-band></i>
+        </div>
+      </div>
+    </div>
+
+    <ol class="hm-checks" data-checks>
+      <li>
+        <a class="hm-check" href={`https://pagespeed.web.dev/analysis?url=${encodeURIComponent(SITE)}`} target="_blank" rel="noopener" data-check>
+          <span class="hm-check-box" aria-hidden="true"></span>
+          <span class="hm-check-t">Run it through Google PageSpeed</span>
+          <span class="hm-check-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" /></svg></span>
+        </a>
+      </li>
+      <li>
+        <a class="hm-check" href="/tools/robots-txt-checker" data-check>
+          <span class="hm-check-box" aria-hidden="true"></span>
+          <span class="hm-check-t">See which AI crawlers can visit it with the AI Bot Access Checker</span>
+          <span class="hm-check-go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" /></svg></span>
+        </a>
+      </li>
+      <li>
+        <div class="hm-check is-static">
+          <span class="hm-check-box" aria-hidden="true"></span>
+          <span class="hm-check-t">Right-click, View Page Source. Every word you read here is in the HTML.</span>
+          <span class="hm-keys" aria-label="Keyboard shortcut: Ctrl U, or Option Command U on a Mac"><kbd>Ctrl</kbd><kbd>U</kbd></span>
+        </div>
+      </li>
+      <li>
+        <a class="hm-check" href={`https://chatgpt.com/?hints=search&q=${encodeURIComponent(ABOUT_PROMPT)}`} target="_blank" rel="noopener" data-check>
+          <span class="hm-check-box" aria-hidden="true"></span>
+          <span class="hm-check-t">Ask ChatGPT who I am</span>
+          <span class="hm-check-go" aria-hidden="true"><img src="/icons/chatgpt-icon.svg" width="18" height="18" alt="" loading="lazy" decoding="async" /></span>
+        </a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+  .hm-demo-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: stretch; }
+  .hm-demo-story { align-self: center; }
+  .hm-demo-story p { margin: 0 0 14px; font: 400 clamp(16px, 1.25vw, 19px)/1.6 var(--fd); color: var(--wd); max-width: 31em; }
+  .hm-demo-story p:first-child { color: var(--w); }
+  .hm-demo-story .hm-demo-hire { margin: 22px 0 0; font-weight: 600; color: var(--w); }
+
+  /* this page's own source */
+  .dm-src { --code-bg: #0C0D0F; --code-line: rgba(255,255,255,.07); display: flex; flex-direction: column; min-height: 0; height: clamp(260px, 40vh, 400px);
+    border-radius: 16px; overflow: hidden; background: var(--code-bg); border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 2px 4px rgba(0,0,0,.3), 0 50px 100px -48px rgba(0,0,0,.95); }
+  html.light .dm-src { box-shadow: 0 2px 4px rgba(26,23,20,.08), 0 44px 90px -44px rgba(26,23,20,.5); }
+  .dm-src-bar { display: flex; align-items: center; gap: 14px; height: 40px; padding: 0 14px; border-bottom: 1px solid var(--code-line); flex: none; }
+  .dm-dots { display: inline-flex; gap: 6px; } .dm-dots i { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,.14); }
+  .dm-url { font: 500 12px var(--fm); color: rgba(245,242,236,.55); }
+  .dm-state { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; height: 24px; padding: 0 10px; border-radius: 12px; font: 600 11.5px var(--fu); color: #F5F2EC; background: rgba(255,255,255,.07); opacity: 0; transition: opacity .3s ease; }
+  .dm-state::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #22C55E; }
+  .dm-src.is-hit .dm-state { opacity: 1; }
+  .dm-src-body { position: relative; flex: 1; min-height: 0; overflow: hidden;
+    mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); -webkit-mask-image: linear-gradient(to bottom, transparent, #000 14%, #000 86%, transparent); }
+  .dm-code { --lh: 22px; list-style: none; margin: 0; padding: 0 18px; counter-reset: ln; font: 400 12.5px/var(--lh) var(--fm); color: rgba(245,242,236,.5); white-space: pre; will-change: transform; }
+  .dm-code li { position: relative; height: var(--lh); overflow: hidden; text-overflow: ellipsis; padding-left: calc(44px + var(--ind, 0) * 14px); counter-increment: ln; transition: color .4s ease; }
+  .dm-code li::before { content: counter(ln); position: absolute; left: 0; width: 30px; text-align: right; color: rgba(245,242,236,.2); }
+  .dm-code .i1 { --ind: 1; } .dm-code .i2 { --ind: 2; } .dm-code .i3 { --ind: 3; } .dm-code .i4 { --ind: 4; }
+  .dm-code .t { color: #7FA7E8; } .dm-code .a { color: #C9A26B; } .dm-code .s { color: #9CC48C; }
+  .dm-code .is-text { color: rgba(245,242,236,.82); }
+  .dm-code .is-hit { color: #fff; }
+  .dm-band { position: absolute; left: 0; right: 0; top: 0; height: 22px; pointer-events: none; opacity: 0;
+    background: color-mix(in srgb, var(--ac) 22%, transparent); box-shadow: inset 2px 0 0 var(--ac); transition: opacity .3s ease, transform .9s cubic-bezier(.65,0,.35,1); }
+  .dm-src.is-hit .dm-band { opacity: 1; }
+
+  /* the four checks, one row */
+  .hm-checks { list-style: none; margin: clamp(24px, 4vh, 44px) 0 0; padding: 0; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.2fr) minmax(0, 1.5fr) minmax(0, .8fr); border-top: 1px solid var(--sx-line); border-bottom: 1px solid var(--sx-line); }
+  .hm-checks li + li { border-left: 1px solid var(--sx-line); }
+  .hm-check { height: 100%; box-sizing: border-box; display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; align-items: center; gap: 14px; padding: clamp(14px, 2.2vh, 20px) clamp(14px, 1.6vw, 22px); color: var(--w); text-decoration: none; transition: background-color .2s ease; }
+  .hm-checks li:first-child .hm-check { padding-left: 0; }
+  .hm-checks li:last-child .hm-check { padding-right: 0; }
+  a.hm-check:hover { background: color-mix(in srgb, var(--w) 3%, transparent); }
+  a.hm-check:focus-visible { outline: 2px solid var(--ac); outline-offset: -2px; }
+  .hm-check-t { font: 600 14.5px/1.4 var(--fd); letter-spacing: -.01em; }
+  .hm-check.is-static .hm-check-t { font-weight: 500; color: var(--wd); }
+  .hm-check-box { width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--sx-line-2); background: var(--bg) center/13px no-repeat; transition: background-color .25s ease, border-color .25s ease; }
+  .hm-check.is-done .hm-check-box { background-color: var(--green); border-color: var(--green);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.4l2.9 2.9 6-6.4' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+  .hm-check-go { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px; border: 1px solid var(--sx-line-2); color: var(--wd); transition: color .2s, border-color .2s; }
+  .hm-check-go svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  a.hm-check:hover .hm-check-go { color: var(--w); border-color: var(--wd); }
+  .hm-keys { display: inline-flex; gap: 4px; }
+  .hm-keys kbd { min-width: 28px; height: 28px; padding: 0 7px; display: inline-grid; place-items: center; border-radius: 7px; border: 1px solid var(--sx-line-2); border-bottom-width: 3px; background: var(--bg); font: 600 11.5px var(--fu); color: var(--wd); }
+
+  @media (max-width: 1023px) {
+    .hm-demo-grid { grid-template-columns: minmax(0, 1fr); }
+    .hm-checks { grid-template-columns: minmax(0, 1fr); }
+    .hm-checks li + li { border-left: 0; border-top: 1px solid var(--sx-line); }
+    .hm-check { padding-left: 0 !important; padding-right: 0 !important; }
+  }
+  @media (prefers-reduced-motion: reduce) { .hm-check, .hm-check-box, .dm-band, .dm-code li { transition: none; } }
+</style>
+
+<script>
+  /* ── the four checks tick once opened ── */
+  const KEY = 'hm-checks-done';
+  const list = document.querySelector<HTMLElement>('[data-checks]');
+  if (list) {
+    const rows = [...list.querySelectorAll<HTMLElement>('.hm-check')];
+    let done: number[] = [];
+    try { done = JSON.parse(sessionStorage.getItem(KEY) || '[]'); } catch {}
+    const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(done)); } catch {} };
+    const paint = () => rows.forEach((r, i) => r.classList.toggle('is-done', done.includes(i)));
+    rows.forEach((r, i) => {
+      if (!r.matches('[data-check]')) return;
+      r.addEventListener('click', () => { if (!done.includes(i)) done.push(i); save(); paint(); });
+    });
+    // View Source can't be opened from a link; Ctrl+U / Cmd+Option+U ticks it.
+    const src = rows.findIndex((r) => r.classList.contains('is-static'));
+    document.addEventListener('keydown', (e) => {
+      if ((e.key === 'u' || e.key === 'U') && (e.ctrlKey || (e.metaKey && e.altKey)) && src >= 0 && !done.includes(src)) { done.push(src); save(); paint(); }
+    });
+    if (/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)) {
+      const keys = list.querySelector('.hm-keys');
+      if (keys) keys.innerHTML = '<kbd>⌥</kbd><kbd>⌘</kbd><kbd>U</kbd>';
+    }
+    paint();
+  }
+
+  /* ── this page's own HTML, stopping on the words you can read ── */
+  const box = document.querySelector<HTMLElement>('[data-dm-src]');
+  if (box) setupSource(box);
+
+  function setupSource(box: HTMLElement) {
+    const code = box.querySelector<HTMLOListElement>('[data-dm-code]')!;
+    const band = box.querySelector<HTMLElement>('[data-dm-band]')!;
+    const body = code.parentElement!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const VOID = /^(area|base|br|col|embed|hr|img|input|link|meta|source|track|wbr)$/i;
+    const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    let stops: HTMLElement[] = [], k = 0, timer = 0, loaded = false, visible = false;
+
+    // one tag or one run of text per line, indented by depth, styles/scripts/svgs folded
+    const render = (html: string) => {
+      // the real <body>: the first one after </head> (inline scripts in the head mention it too)
+      const headEnd = html.search(/<\/head>/i);
+      const start = headEnd < 0 ? -1 : html.slice(headEnd).search(/<body[\s>]/i) + headEnd;
+      if (start < headEnd || headEnd < 0) return false;
+      const src = html.slice(start)
+        .replace(/<(style|script)\b[^>]*>[\s\S]*?<\/\1>/gi, (_m, t) => `<x-fold data-t="${t.toLowerCase()}"/>`)
+        .replace(/<svg\b[\s\S]*?<\/svg>/gi, '<x-fold data-t="svg"/>')
+        .replace(/<header\b[\s\S]*?<\/header>/i, '<x-fold data-t="header"/>')
+        .replace(/<!--[\s\S]*?-->/g, '');
+      const tokens = src.split(/(<[^>]+>)/).map((t) => t.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      const out: string[] = [];
+      let depth = 0, inMain = false;
+      for (const tok of tokens) {
+        if (out.length > 900) break;
+        if (tok.startsWith('</')) {
+          depth = Math.max(0, depth - 1);
+          out.push(`<li style="--ind:${Math.min(depth, 9)}"><span class="t">${esc(tok)}</span></li>`);
+        } else if (tok.startsWith('<')) {
+          const name = (tok.match(/^<([a-z0-9-]+)/i) || [])[1] || '';
+          if (name === 'x-fold') {
+            const t = (tok.match(/data-t="([a-z]+)"/) || [])[1] || 'script';
+            out.push(`<li style="--ind:${Math.min(depth, 9)}"><span class="t">&lt;${t}&gt;</span>…<span class="t">&lt;/${t}&gt;</span></li>`);
+            continue;
+          }
+          const pretty = esc(tok.length > 96 ? tok.slice(0, 94) + '…>' : tok)
+            .replace(/ ([a-z-:@]+)="([^"]*?)"/gi, ' <span class="a">$1</span>=<span class="s">"$2"</span>')
+            .replace(/^(&lt;[a-z0-9-]+)/i, '<span class="t">$1</span>')
+            .replace(/(\/?&gt;)$/, '<span class="t">$1</span>');
+          out.push(`<li style="--ind:${Math.min(depth, 9)}">${pretty}</li>`);
+          if (name && !VOID.test(name) && !tok.endsWith('/>')) depth++;
+          if (name === 'main') inMain = true;
+        } else {
+          const words = tok.split(' ').length;
+          const cls = inMain && tok.length >= 28 && words >= 5 ? ' class="is-text"' : '';
+          out.push(`<li style="--ind:${Math.min(depth, 9)}"${cls}>${esc(tok)}</li>`);
+        }
+      }
+      code.innerHTML = out.join('');
+      return true;
+    };
+
+    const lineH = () => parseFloat(getComputedStyle(code).getPropertyValue('--lh')) || 22;
+    const go = () => {
+      if (!stops.length) return;
+      stops.forEach((s) => s.classList.remove('is-hit'));
+      const li = stops[k % stops.length];
+      const lh = lineH();
+      const y = li.offsetTop - body.clientHeight * .42;
+      code.style.transform = `translateY(${-Math.max(0, y)}px)`;
+      code.style.transition = reduce ? 'none' : 'transform 1.1s cubic-bezier(.65,0,.35,1)';
+      band.style.height = lh + 'px';
+      band.style.transform = `translateY(${li.offsetTop - Math.max(0, y)}px)`;
+      box.classList.remove('is-hit');
+      window.setTimeout(() => { li.classList.add('is-hit'); box.classList.add('is-hit'); }, reduce ? 0 : 900);
+      k++;
+    };
+    const play = () => { clearInterval(timer); go(); if (!reduce) timer = window.setInterval(go, 3200); };
+
+    const load = async () => {
+      if (loaded) return;
+      loaded = true;
+      try {
+        const res = await fetch('/', { credentials: 'same-origin' });
+        if (res.ok) render(await res.text());
+      } catch { /* keep the server-rendered lines */ }
+      stops = [...code.querySelectorAll<HTMLElement>('.is-text')].slice(0, 14);
+      if (visible) play();
+    };
+
+    new IntersectionObserver(([en]) => {
+      if (en.isIntersecting && !loaded) load();
+    }, { rootMargin: '600px 0px' }).observe(box);
+    new IntersectionObserver(([en]) => {
+      visible = en.isIntersecting;
+      if (visible && stops.length) play(); else clearInterval(timer);
+    }, { threshold: .3 }).observe(box);
+  }
+</script>

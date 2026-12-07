@@ -16,8 +16,10 @@ interface Props {
   emitSchema?: boolean;
   /** Sans variant: Syne headings and counter, no serif italic or gradient (used on /industries pages). */
   sans?: boolean;
+  /** Reply promise after the "brief below" link. */
+  replyNote?: string;
 }
-const { id, heading, headingEm, faqs, askHref = '#cta', emitSchema = true, sans = false } = Astro.props;
+const { id, heading, headingEm, faqs, askHref = '#cta', emitSchema = true, sans = false, replyNote = 'I reply within 4 hours.' } = Astro.props;
 const hId = `${id}-h`;
 const faqSchema = {
   '@context': 'https://schema.org',
@@ -35,7 +37,7 @@ const faqSchema = {
         <span class="fq-count-box"><span class="fq-count-roll"><span class="fq-count-n">01</span></span></span>
         <span class="fq-count-of">/ {String(faqs.length).padStart(2, '0')}</span>
       </div>
-      <p class="fq-ask">Not on the list? Ask it in the <a class="ilink" href={askHref}>brief below</a>. I reply within 4 hours.</p>
+      <p class="fq-ask">Not on the list? Ask it in the <a class="ilink" href={askHref}>brief below</a>. {replyNote}</p>
     </div>
     <ol class="fq-list">
       {faqs.map((f, i) => (

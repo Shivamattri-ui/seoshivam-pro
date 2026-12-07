@@ -65,7 +65,7 @@ const out = '<svg class="sf-arr" viewBox="0 0 16 16" aria-hidden="true"><path d=
   <div class="sf-panel">
     <div class="sf-top">
       <div class="sf-cell sf-brand">
-        <a href="/" class="sf-logo" aria-label="Shivam Attri, home">Shivam<span>Attri</span></a>
+        <a href="/" class="sf-logo wm" aria-label="Shivam Attri, home"><span class="wm-s">Shivam</span> <span class="wm-e">Attri</span></a>
         <p class="sf-bio">You're not invisible because of SEO. You're invisible because AI doesn't understand you. I fix that, with SEO, AEO and websites AI can read.</p>
         <div class="sf-where">
           <span class="sf-live"><span class="adot"></span>Gurugram, India · Available globally</span>
@@ -149,8 +149,9 @@ html.light .sf-panel{box-shadow:0 1px 0 #fff inset,0 30px 60px -50px rgba(26,23,
 .sf-mid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1px}
 
 /* Brand */
-.sf-logo{display:inline-flex;align-items:baseline;gap:6px;text-decoration:none;font:700 30px/1 var(--fd);letter-spacing:-.05em;color:var(--w);font-synthesis-style:none}
-.sf-logo span{color:var(--ac)}
+/* name wordmark: shared .wm rules in global.css */
+.sf-logo{font-size:34px;border-radius:8px}
+.sf-logo:focus-visible{outline:2px solid var(--ac);outline-offset:6px}
 .sf-bio{margin:16px 0 0;max-width:30em;font:400 14.5px/1.65 var(--fd);color:var(--wd)}
 .sf-where{margin-top:22px;display:flex;flex-direction:column;gap:8px}
 .sf-live{display:inline-flex;align-items:center;gap:9px;font:500 13.5px var(--fd);color:var(--w)}

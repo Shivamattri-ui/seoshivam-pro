@@ -1,0 +1,108 @@
+/* ─────────────────────────────────────────────────────────────
+   Homepage (Dec 2026 rebuild). Sits on top of sx-base.css.
+   Shared pieces only: buttons, section rhythm, tabs.
+   Each section component keeps its own rules with the hm- prefix.
+   ───────────────────────────────────────────────────────────── */
+
+/* Buttons: solid ink. No gradients, no glow, no arrow glyphs. */
+.hb { display: inline-flex; align-items: center; justify-content: center; gap: 10px; height: 52px; padding: 0 24px; border-radius: 10px; border: 1px solid transparent;
+  font-family: var(--fu); font-weight: 700; font-size: 15px; letter-spacing: -.01em; line-height: 1; text-decoration: none; white-space: nowrap; cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease, transform .12s ease; }
+.hb:active { transform: translateY(1px); }
+.hb:focus-visible { outline: 2px solid var(--ac); outline-offset: 3px; }
+.hb[disabled] { cursor: progress; opacity: .7; }
+.hb-ink { background: var(--w); color: var(--bg); }
+.hb-ink:hover { background: color-mix(in srgb, var(--w) 84%, var(--bg)); }
+.hb svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.hb img { width: 18px; height: 18px; }
+
+/* Page rhythm */
+.hm .sx-sec { scroll-margin-top: 0; }
+
+/* One screen per section on laptops and desktops: each section fills the viewport
+   and centres its content, so a scroll lands on a whole section, never half of one. */
+@media (min-width: 1024px) and (min-height: 620px) {
+  .hm .hm-screen { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: clamp(84px, 11vh, 112px) 0 clamp(36px, 6vh, 64px); box-sizing: border-box; }
+  .hm .hm-screen > .sx-wrap { width: 100%; box-sizing: border-box; }
+  .hm .hm-screen .sx-head { margin-bottom: clamp(24px, 4.2vh, 48px); }
+}
+.hm .sx-h2 { font-size: clamp(34px, min(4.3vw, 7.4vh), 64px); }
+
+/* Section headings: off-white first line, the brand gradient on the second (blue in dark, the accent in light). */
+.hm .sx-h2 > span, .hm .fq--sans .fq-h2s span, .hm .hm-grad {
+  display: inline-block; padding: 0 .06em .08em 0; margin-bottom: -.08em;
+  background: linear-gradient(110deg, var(--ac) 0%, #9CC3FF 24%, #3A6FE0 50%, #9CC3FF 76%, var(--ac) 100%);
+  background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  animation: gradShift 9s linear infinite;
+}
+html.light .hm .sx-h2 > span, html.light .hm .fq--sans .fq-h2s span, html.light .hm .hm-grad {
+  background-image: linear-gradient(110deg, var(--ac) 0%, #EFB49A 24%, var(--ac2) 50%, #EFB49A 76%, var(--ac) 100%);
+}
+@media (prefers-reduced-motion: reduce) { .hm .sx-h2 > span, .hm .fq--sans .fq-h2s span, .hm .hm-grad { animation: none; } }
+
+/* Looping animations run only while their section is on screen: the observer in index.astro
+   adds .is-live. Off screen they hold still, so the phone is not repainting what nobody sees. */
+.hm > :not(.is-live) .sx-h2 > span, .hm > :not(.is-live) .fq-h2s span, .hm > :not(.is-live) .hm-grad,
+.hm > :not(.is-live) .hm-names-track, .hm > :not(.is-live) .wc-s-scan, .hm > :not(.is-live) .wc-caret,
+.hm > :not(.is-live) .wb-ask span::after { animation-play-state: paused; }
+
+/* FAQ counter: the page's own ink, not a separate colour */
+.hm .fq-count-n { background: none; -webkit-text-fill-color: currentColor; color: var(--w); }
+.hm .fq-count-of { color: var(--wm); }
+/* a header with no side note: let the H2 run the full width so its second line does not break */
+.hm .sx-head:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.hm .sx-h2 { text-wrap: balance; }
+/* keyboard shortcuts mean nothing on a phone */
+@media (hover: none) { .hm .hm-keys { display: none; } }
+/* FaqIndex keeps its own 1440px frame elsewhere; on the homepage it lines up with every other section */
+.hm .fq { padding-inline: 0; }
+.hm .fq-wrap { max-width: 1240px; padding: 0 clamp(18px, 3vw, 40px); }
+.hm .fq-wrap { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); }
+.hm .fq--sans .fq-h2s { font-family: var(--fd); font-weight: 700; font-size: clamp(34px, 4.3vw, 62px); letter-spacing: -.046em; font-synthesis-style: none; }
+.hm .fq--sans .fq-t, .hm .fq-a p, .hm .fq-ask { font-family: var(--fd); }
+.hm .hm-link { color: var(--w); text-decoration: underline; text-decoration-color: var(--sx-line-2); text-underline-offset: 4px; transition: color .2s, text-decoration-color .2s; }
+.hm .hm-link:hover { color: var(--ac); text-decoration-color: var(--ac); }
+
+/* Tabs (results, process, testimonials) */
+.hm-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; border: 1px solid var(--sx-line-2); background: var(--sx-panel); }
+.hm-tab { height: 40px; padding: 0 16px; border: 0; border-radius: 9px; background: transparent; color: var(--wd); font: 600 14px var(--fu); cursor: pointer; white-space: nowrap; transition: background-color .18s ease, color .18s ease; }
+.hm-tab:hover { color: var(--w); }
+.hm-tab[aria-selected="true"] { background: var(--w); color: var(--bg); }
+.hm-tab:focus-visible { outline: 2px solid var(--ac); outline-offset: 2px; }
+.hm-panel[hidden] { display: none; }
+.hm-panel.is-in { animation: hmPanel .4s var(--sx-ease) both; }
+@keyframes hmPanel { from { opacity: 0; transform: translateY(8px); } }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .hb, .hm-tab { transition: none; }
+  .hm-panel.is-in { animation: none; }
+}
+
+/* FAQ on the homepage: one screen on desktop, same width as the other sections */
+@media (min-width: 1024px) and (min-height: 620px) {
+  .hm .fq { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; box-sizing: border-box; padding: clamp(84px, 11vh, 112px) 0 clamp(36px, 6vh, 64px); }
+  .hm .fq-wrap { width: 100%; max-width: 1240px; box-sizing: border-box; padding: 0 clamp(18px, 3vw, 40px); }
+  .hm .fq-q { padding: clamp(11px, 1.8vh, 17px) 0; }
+  .hm .fq-a p { padding-bottom: clamp(14px, 2.2vh, 22px); }
+  .hm .fq-count-n { font-size: clamp(72px, min(7vw, 12vh), 120px); }
+}
+
+/* Short laptop screens (1366x768 and similar): same sections, tighter vertical rhythm so each still fits one screen */
+@media (min-width: 1024px) and (min-height: 620px) and (max-height: 840px) {
+  .hm .hm-screen, .hm .fq { padding-top: 76px; padding-bottom: 26px; }
+  .hm .hm-screen .sx-head { margin-bottom: 20px; }
+  .hm .wb-list { gap: 4px; }
+  .hm .wb-list li { line-height: 1.4; }
+  .hm .wb-built { margin-top: 12px; }
+  .hm .in-page-ln { display: none; }
+  .hm .in-page-tldr { margin-bottom: 0; }
+  .hm .hm-contact-card .bf-line { font-size: 25px; line-height: 1.68; }
+  .hm .hm-contact-card .bf-send { margin-top: 16px; }
+}
+
+/* global.css pads every <section> 110px top and bottom. The hero and the Services stack pin a
+   sticky screen inside the section, so that padding made the pin stick late and let go early
+   while the scroll animation ran over the full height. Both handle their own spacing. */
+.hm .hm-hero { padding: 0; }
+@media (min-width: 1024px) { .hm .hm-svc { padding: 0; } }

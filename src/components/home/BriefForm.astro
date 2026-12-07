@@ -1,0 +1,251 @@
+---
+/**
+ * The short brief, written as a sentence (homepage section 11).
+ * Used twice: inline in #contact and inside the modal every main button opens.
+ * Posts to /api/contact unchanged: "I'd like to start" fills `deadline`, the
+ * business, country and website go into `message`, and `budget` / `source_field`
+ * carry fixed values so the endpoint's required fields are met. Lead lands in
+ * Brevo list 2 with the notification email, same as every other form.
+ * Shows its thank-you in place (approved copy) and fires the same GA lead events.
+ */
+interface Props { id: string; source: string }
+const { id, source } = Astro.props;
+
+const countries = [
+  'United States', 'United Kingdom', 'Canada', 'Australia', 'New Zealand', 'Ireland', 'Germany', 'Netherlands',
+  'France', 'Spain', 'Italy', 'Sweden', 'Denmark', 'Switzerland', 'United Arab Emirates', 'Singapore', 'India', 'another country',
+];
+const needs = [
+  { v: 'leads',       t: 'more leads from Google and AI', service: 'AI search: SEO, AEO and GEO' },
+  { v: 'new-website', t: 'a new website',                 service: 'New website (from $799)' },
+  { v: 'redesign',    t: 'a website redesign',            service: 'Website redesign' },
+  { v: 'ai-managed',  t: 'an AI-managed website',         service: 'AI-managed website (from $999)' },
+  { v: 'not-sure',    t: 'not sure yet',                  service: 'Not sure yet' },
+];
+const starts = ['this month', 'next month', 'just looking'];
+---
+
+<form class="bf" id={id} data-bf data-source={source} novalidate>
+  <div class="bf-body" data-bf-body>
+    <p class="bf-line">
+      Hi Shivam, I'm <label class="bf-f"><span class="sx-sr">Your name</span><input class="bf-i" name="name" type="text" autocomplete="name" placeholder="your name" maxlength="80" required /></label>.
+      I run <label class="bf-f"><span class="sx-sr">Type of business</span><input class="bf-i" name="biz" type="text" placeholder="type of business" maxlength="80" required /></label>
+      in <label class="bf-f"><span class="sx-sr">Country</span><select class="bf-i bf-sel" name="country" required>
+        <option value="" disabled selected>country</option>
+        {countries.map((c) => <option value={c}>{c}</option>)}
+      </select></label>.
+    </p>
+    <p class="bf-line">
+      I need <label class="bf-f"><span class="sx-sr">What you need</span><select class="bf-i bf-sel" name="need" required data-bf-need>
+        <option value="" disabled selected>pick one</option>
+        {needs.map((n) => <option value={n.v} data-service={n.service}>{n.t}</option>)}
+      </select></label>.
+    </p>
+    <p class="bf-line">
+      My website is <label class="bf-f"><span class="sx-sr">Your website (optional)</span><input class="bf-i" name="site" type="text" inputmode="url" autocomplete="url" placeholder="yoursite.com, optional" maxlength="120" /></label>.
+    </p>
+    <p class="bf-line">
+      I'd like to start <label class="bf-f"><span class="sx-sr">When you'd like to start</span><select class="bf-i bf-sel" name="start" required>
+        <option value="" disabled selected>pick one</option>
+        {starts.map((s) => <option value={s}>{s}</option>)}
+      </select></label>.
+    </p>
+    <p class="bf-line">
+      Reach me at <label class="bf-f"><span class="sx-sr">Your email</span><input class="bf-i" name="email" type="email" autocomplete="email" placeholder="you@company.com" maxlength="100" required /></label>.
+    </p>
+
+    <div class="bf-hp" aria-hidden="true">
+      <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="bf-send">
+      <button class="hb hb-ink bf-btn" type="submit" data-bf-btn>Send it</button>
+      <p class="bf-status" role="status" aria-live="polite" data-bf-status></p>
+    </div>
+  </div>
+
+  <div class="bf-done" data-bf-done hidden tabindex="-1">
+    <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true"><circle cx="20" cy="20" r="18" /><path d="M12 20.5l5.5 5.5L28.5 14" /></svg>
+    <p>Thanks, <span data-bf-first></span>. I'll reply by email within one working day.</p>
+  </div>
+</form>
+
+<style is:global>
+  .bf { position: relative; }
+  .bf-line { margin: 0 0 .5em; font-family: var(--fd); font-synthesis-style: none; font-weight: 500; font-size: clamp(21px, 2.3vw, 31px); line-height: 1.75; letter-spacing: -.025em; color: var(--wd); text-wrap: pretty; }
+  .bf-f { display: inline-block; position: relative; vertical-align: baseline; }
+  .bf-i {
+    display: inline-block; min-width: 3ch; max-width: 100%; margin: 0 .12em; padding: 0 .1em 2px; border: 0; border-bottom: 2px solid var(--sx-line-2); border-radius: 0;
+    background: transparent; color: var(--w); font: inherit; font-weight: 600; letter-spacing: inherit; line-height: 1.3; outline: none;
+    transition: border-color .2s ease;
+  }
+  .bf-i::placeholder { color: var(--wm); opacity: 1; font-weight: 500; }
+  .bf-i:focus { border-bottom-color: var(--ac); }
+  .bf-sel { appearance: none; -webkit-appearance: none; cursor: pointer; padding-right: 1.05em;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-size: .26em .26em, .26em .26em; background-position: calc(100% - .42em) 55%, calc(100% - .16em) 55%; background-repeat: no-repeat; }
+  .bf-sel:invalid { color: var(--wm); font-weight: 500; }
+  .bf-sel option { color: #1A1714; background: #fff; font-size: 16px; font-weight: 500; }
+  .bf-f.is-ok .bf-i { border-bottom-color: var(--w); }
+  .bf-f.is-bad .bf-i { border-bottom-color: var(--red); }
+
+  .bf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .bf-send { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
+  .bf-btn { min-width: 160px; }
+  .bf-status { margin: 0; font: 500 14px/1.5 var(--fd); color: var(--wd); }
+  .bf-status.is-err { color: var(--red); }
+
+  .bf-done { display: flex; align-items: center; gap: 16px; outline: none; }
+  .bf-done[hidden] { display: none; }
+  .bf-done p { margin: 0; font: 600 clamp(21px, 2.3vw, 31px)/1.35 var(--fd); letter-spacing: -.025em; color: var(--w); }
+  .bf-done svg { flex: none; fill: none; stroke: var(--green); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .bf-done svg circle { stroke-dasharray: 114; stroke-dashoffset: 114; animation: bfDraw .6s .05s ease forwards; }
+  .bf-done svg path { stroke-dasharray: 26; stroke-dashoffset: 26; animation: bfDraw .35s .5s ease forwards; }
+  @keyframes bfDraw { to { stroke-dashoffset: 0; } }
+
+  @media (max-width: 640px) {
+    .bf-line { font-size: 20px; line-height: 1.85; }
+    .bf-btn { width: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bf-done svg circle, .bf-done svg path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
+
+<script>
+  const ENDPOINT = '/api/contact';
+  const RATE_KEY = 'ccta-last-submit'; // shared with the other forms: one submission per 60s
+  const RATE_WINDOW_MS = 60_000;
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const NAME_RE = /^[A-Za-zÀ-ſ .'\-]{2,80}$/; // same rule as the server
+  const REQUIRED = ['name', 'biz', 'country', 'need', 'start', 'email'] as const;
+  const MSG: Record<string, string> = {
+    name: 'Add your name.', biz: 'Add what kind of business you run.', country: 'Pick your country.',
+    need: 'Pick what you need.', start: 'Pick when you would like to start.', email: 'Add an email I can reply to.',
+  };
+  type Field = HTMLInputElement | HTMLSelectElement;
+
+  // Inputs and selects grow with what's typed, so the sentence reads as one line of text.
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  const fit = (f: Field) => {
+    if (!ctx) return;
+    const cs = getComputedStyle(f);
+    ctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const text = f instanceof HTMLSelectElement ? (f.selectedOptions[0]?.textContent || '') : (f.value || f.placeholder);
+    const extra = f instanceof HTMLSelectElement ? parseFloat(cs.fontSize) * 1.25 : parseFloat(cs.fontSize) * 0.35;
+    f.style.width = `${Math.ceil(ctx.measureText(text).width + extra)}px`;
+  };
+
+  document.querySelectorAll<HTMLFormElement>('form[data-bf]').forEach((form) => {
+    const body = form.querySelector<HTMLElement>('[data-bf-body]')!;
+    const done = form.querySelector<HTMLElement>('[data-bf-done]')!;
+    const btn = form.querySelector<HTMLButtonElement>('[data-bf-btn]')!;
+    const statusEl = form.querySelector<HTMLElement>('[data-bf-status]')!;
+    const el = (n: string) => form.elements.namedItem(n) as Field;
+    const wrap = (f: Field) => f.closest('.bf-f') as HTMLElement;
+    const fields = [...form.querySelectorAll<Field>('.bf-i')];
+    form.dataset.mountedAt = String(Date.now());
+
+    const valid = (f: Field) => {
+      const v = f.value.trim();
+      if (f.name === 'email') return EMAIL_RE.test(v.toLowerCase());
+      if (f.name === 'name') return NAME_RE.test(v);
+      if (f.name === 'site') return true;
+      return v !== '';
+    };
+    const refit = () => fields.forEach(fit);
+    document.fonts?.ready.then(refit);
+    refit();
+
+    form.addEventListener('input', (e) => {
+      const f = e.target as Field;
+      if (!f.matches?.('.bf-i')) return;
+      fit(f);
+      if (valid(f) && f.value.trim()) { wrap(f).classList.remove('is-bad'); }
+      wrap(f).classList.toggle('is-ok', f.name !== 'site' ? valid(f) : f.value.trim() !== '');
+    });
+    form.addEventListener('change', (e) => {
+      const f = e.target as Field;
+      if (f.matches?.('.bf-i')) { fit(f); wrap(f).classList.toggle('is-ok', valid(f)); wrap(f).classList.remove('is-bad'); }
+    });
+    form.addEventListener('focusout', (e) => {
+      const f = e.target as Field;
+      if (f.matches?.('.bf-i') && f.value.trim() !== '' && !valid(f)) wrap(f).classList.add('is-bad');
+    });
+    // the modal picks a need before opening
+    form.addEventListener('bf:preset', ((e: CustomEvent<string>) => {
+      const need = el('need') as HTMLSelectElement;
+      if (e.detail && [...need.options].some((o) => o.value === e.detail)) {
+        need.value = e.detail;
+        wrap(need).classList.add('is-ok');
+      }
+      fit(need);
+    }) as EventListener);
+
+    const setStatus = (msg: string, err = false) => { statusEl.textContent = msg; statusEl.classList.toggle('is-err', err); };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      setStatus('');
+      try {
+        const last = parseInt(sessionStorage.getItem(RATE_KEY) || '0', 10);
+        if (last && Date.now() - last < RATE_WINDOW_MS) {
+          setStatus(`Please wait ${Math.ceil((RATE_WINDOW_MS - (Date.now() - last)) / 1000)}s before sending again.`, true);
+          return;
+        }
+      } catch {}
+
+      const bad = REQUIRED.find((n) => !valid(el(n)));
+      if (bad) {
+        wrap(el(bad)).classList.add('is-bad');
+        setStatus(bad === 'name' && el('name').value.trim() ? 'Use letters only in your name.' : MSG[bad], true);
+        el(bad).focus();
+        return;
+      }
+
+      const get = (n: string) => el(n).value.trim();
+      const needSel = el('need') as HTMLSelectElement;
+      const name = get('name');
+      const site = get('site');
+      const payload = {
+        name,
+        email: get('email').toLowerCase(),
+        service: needSel.selectedOptions[0]?.dataset.service || 'Not sure yet',
+        budget: 'Not asked (homepage brief)',
+        deadline: `Start ${get('start')}`,
+        source_field: 'Homepage brief',
+        message: `I run ${get('biz')} in ${get('country')}. Website: ${site || 'not given'}.`,
+        website: (form.elements.namedItem('website') as HTMLInputElement).value, // honeypot
+        lead_source: form.dataset.source || 'homepage-brief',
+        mountedAt: parseInt(form.dataset.mountedAt || '0', 10),
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+      try {
+        const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload) });
+        let data: { ok?: boolean; error?: string } = {};
+        try { data = await res.json(); } catch {}
+        if (!(res.ok && data.ok)) throw new Error(data.error || `Server returned ${res.status}`);
+
+        try { sessionStorage.setItem(RATE_KEY, String(Date.now())); } catch {}
+        const gtag = (window as any).gtag;
+        if (typeof gtag === 'function') {
+          gtag('event', 'qualify_lead', { event_category: 'contact', event_label: 'homepage_brief' });
+          gtag('event', 'close_convert_lead', { event_category: 'contact', event_label: 'homepage_brief' });
+        }
+        form.querySelector<HTMLElement>('[data-bf-first]')!.textContent = name.split(' ')[0] || name;
+        body.hidden = true;
+        done.hidden = false;
+        done.focus();
+        form.dispatchEvent(new CustomEvent('bf:sent', { bubbles: true }));
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = 'Send it';
+        const msg = err instanceof TypeError ? 'Could not reach the server.' : ((err as Error)?.message || 'Could not send.');
+        setStatus(`${msg} You can also email hello@seoshivam.pro.`, true);
+      }
+    });
+  });
+</script>

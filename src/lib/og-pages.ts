@@ -21,10 +21,10 @@ const contractorTest = {
 };
 
 export const OG_HOME: CardInput = {
-  label: 'AI SEO and AEO consultant',
-  title: 'AI SEO that gets you cited. Not just ranked.',
-  sub: 'AEO, SEO and AI-visible web design. 30+ brands across 4 continents.',
-  visual: { kind: 'answer', title: 'AI answer', prompt: 'Which brands do you recommend for this?', rows: [], sources: ['g2.com', 'yourbrand.com', 'reddit.com'], hi: 1, call: { t: 'Cited, not just ranked', s: 'Your brand in the answer' } },
+  label: 'International AEO, GEO & SEO consultant',
+  title: 'When buyers ask AI who to hire, your name should come up.',
+  sub: '2 → 40+ leads a month from search, for a UK scaffolding company.',
+  visual: { kind: 'answer', title: 'AI answer', prompt: 'Who should we hire for this?', rows: [], sources: ['yourbrand.com', 'g2.com', 'reddit.com'], hi: 0, call: { t: 'Your name in the answer', s: 'ChatGPT, Google AI, Perplexity' } },
 };
 
 export const OG_PAGES: Record<string, OgPage> = {

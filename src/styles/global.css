@@ -103,20 +103,6 @@ html.light .faq-list .faq-item:has(.faq-btn[aria-expanded="true"]){
 }
 html.light .faq-list .faq-item{background:#FFFFFF}
 
-/* Tools / service cards: tone down the glow on cream so it reads as warmth, not noise */
-html.light .svc-other,
-html.light .mytools-link{
-  box-shadow:
-    0 12px 32px rgba(20,16,12,.06),
-    0 2px 6px rgba(218,119,86,.04);
-}
-html.light .svc-other:hover,
-html.light .mytools-link:hover{
-  box-shadow:
-    0 18px 48px rgba(20,16,12,.10),
-    0 4px 12px rgba(218,119,86,.14);
-}
-
 /* Pills, chips, eyebrows: deeper blue on cream for legibility */
 html.light .label,
 html.light .hair,
@@ -153,12 +139,6 @@ html.light .ray{opacity:.45}
 html.light .adot{box-shadow:0 0 8px rgba(14,122,62,.45)}
 
 /* Light-mode footer + nav refinements */
-html.light .nav-pill{
-  box-shadow:0 1px 0 rgba(20,16,12,.04), 0 8px 28px rgba(20,16,12,.06);
-}
-html.light .nav-wrap.sc .nav-pill{
-  box-shadow:0 1px 0 rgba(20,16,12,.06), 0 12px 36px rgba(20,16,12,.10);
-}
 
 /* ============================================================
    GLOBAL SCROLL + ENTRANCE ANIMATIONS — visible by default
@@ -168,8 +148,11 @@ html.light .nav-wrap.sc .nav-pill{
    IMPORTANT: never put transform/filter/perspective on <body> or any
    ancestor of position:fixed elements (nav, custom cursor, scroll
    progress) — it would break the fixed-to-viewport positioning. */
+/* Starts at .01, not 0: Chrome skips paints of fully transparent content when it records
+   first contentful paint and LCP, so a fade from 0 on a still page left both unrecorded
+   (Lighthouse and PageSpeed then fail with NO_LCP). .01 looks the same. */
 @keyframes pageEnter{
-  from{opacity:0}
+  from{opacity:.01}
   to{opacity:1}
 }
 body{animation:pageEnter .55s ease-out both}
@@ -192,15 +175,6 @@ html.js .rv.in{opacity:1;transform:translateY(0)}
 .rv.d4{transition-delay:.40s}
 .rv.d5{transition-delay:.50s}
 
-/* LCP fix: hero above-fold elements must be visible at paint time.
-   Override the opacity:0 hide so the browser can measure LCP immediately.
-   Transform-only entrance keeps the visual choreography intact. */
-html.js .op-hero .rv{
-  opacity:1;
-  transform:translateY(28px);
-  transition:transform .75s cubic-bezier(.16,1,.3,1);
-}
-html.js .op-hero .rv.in{opacity:1;transform:translateY(0)}
 
 /* Honour reduced motion ONLY for non-essential effects (NOT .rv reveal,
    which would otherwise leave content invisible forever). */
@@ -482,13 +456,20 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
 @media(prefers-reduced-motion:reduce){.grad-anim{animation:none;background-position:0% 50%}}
 html.light .grad-anim{background:linear-gradient(110deg,var(--ac) 0%,#EBA98C 25%,var(--ac2) 50%,#EBA98C 75%,var(--ac) 100%);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
-/* ── THE ONE EXCEPTION ──────────────────────────────────────────
-   Every gradient on the site is now a STATIC colour. Only the hero
-   line ("Not just ranked.") keeps the animated gradient. Declared last
-   so it wins over the .grad-anim rules above. Works in light + dark:
-   it only adds motion, the colour still comes from .grad-anim. */
-.grad-anim-live{animation:gradShift 8s linear infinite}
-@media(prefers-reduced-motion:reduce){.grad-anim-live{animation:none;background-position:0% 50%}}
+/* ── Name wordmark "Shivam Attri" (header + footer, Dec 2026) ──
+   Name only, no symbol. Display cut of Bricolage (opsz 96), heavy and tight, like the H1.
+   "Attri" carries the brand gradient (blue in dark, orange in light), the same recipe as the
+   section headings, with lighter dark stops so small text stays readable. It rests still and
+   sweeps once on hover. Never split .wm-e into spans. */
+.wm{display:inline-flex;align-items:baseline;gap:.2em;text-decoration:none;font-family:var(--fd);font-weight:800;letter-spacing:-.035em;line-height:1;white-space:nowrap;font-synthesis-style:none;font-variation-settings:'opsz' 96;color:var(--w)}
+.wm-s{display:inline-block}
+.wm-e{display:inline-block;padding:.06em .1em .1em 0;margin:-.06em -.1em -.1em 0;
+  background:linear-gradient(110deg,var(--ac) 0%,#8DB9FF 25%,#3F7BEA 50%,#8DB9FF 75%,var(--ac) 100%) 0 50%/300% 100% no-repeat;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:var(--ac);
+  transition:background-position 1.4s cubic-bezier(.16,1,.3,1)}
+html.light .wm-e{background-image:linear-gradient(110deg,var(--ac) 0%,#EC9A73 25%,var(--ac2) 50%,#EC9A73 75%,var(--ac) 100%)}
+.wm:hover .wm-e,.wm:focus-visible .wm-e{background-position:100% 50%}
+@media (prefers-reduced-motion:reduce){.wm-e{transition:none}}
 
 /* ── Classification stamp / file label (monospace operator chrome) ── */
 .stamp{
@@ -513,33 +494,8 @@ html.light .grad-anim{background:linear-gradient(110deg,var(--ac) 0%,#EBA98C 25%
   background:var(--ac);box-shadow:0 0 8px var(--agl);
 }
 
-/* ── Drop cap (editorial first-letter for long-form posts) ── */
-.dropcap::first-letter{
-  font-family:var(--fd);font-size:5.2em;line-height:.85;font-weight:700;
-  float:left;padding:6px 12px 0 0;color:var(--w);
-  background:var(--ag);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;font-synthesis-style:none}
-
-/* ── File-number column display (case 001, etc) ── */
-.filenum{
-  font-family:var(--fd);font-size:clamp(54px,9vw,128px);font-weight:700;
-  line-height:.82;letter-spacing:-.04em;color:var(--bd);user-select:none;
-  transition:color .35s cubic-bezier(.16,1,.3,1);font-synthesis-style:none}
-.filenum.lit{color:transparent;background:var(--ag);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-
 /* ── Magnetic button (subtle attraction on hover) ── */
 .mag{transition:transform .25s cubic-bezier(.16,1,.3,1)}
-
-/* ── Letter-stagger reveal helper (split-text animation hook) ── */
-.split-stag>span{display:inline-block;opacity:0;transform:translateY(.4em);transition:opacity .55s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1)}
-.split-stag.in>span{opacity:1;transform:translateY(0)}
-
-/* ── Editorial blockquote / pull-quote ── */
-.pullq{
-  font-family:var(--fd);font-size:clamp(20px,2.4vw,30px);font-weight:700;line-height:1.25;letter-spacing:-.012em;
-  color:var(--w);
-  border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);
-  padding:24px 0;margin:32px 0;position:relative;font-synthesis-style:none}
-.pullq::before{content:'\201C';position:absolute;left:-8px;top:18px;font-size:54px;color:var(--ac);opacity:.55;line-height:1}
 
 /* ── Subtle hover lift used on cards ── */
 .lift{transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .25s,background .25s}
@@ -607,9 +563,6 @@ html.light .pill{border-color:rgba(43,91,224,.22)}
 .pill svg{transition:transform .35s cubic-bezier(.16,1,.3,1);flex-shrink:0}
 .pill:hover svg{transform:rotate(15deg) scale(1.1)}
 
-/* Sizes */
-.pill.pill-sm{font-size:9px;padding:6px 12px;gap:6px}
-.pill.pill-lg{font-size:11px;padding:11px 22px}
 
 /* ============================================================
    SERVICE-PAGE FAQ ACCORDION
@@ -800,7 +753,7 @@ html.light .site-link-tip{background:var(--s1);border-color:rgba(218,119,86,.22)
 @media(max-width:768px){
   /* Single-animation elements: safe to remove the animation entirely */
   .grad-anim, .sec-h em, .sec-h2 em, .display em,
-  .iccl-2, .ic-cover-title, .spl-w2, .gh-line-em em,
+  .iccl-2, .ic-cover-title, .gh-line-em em,
   .ix-cat.active, .ccta-submit, .cb-expand, .pseo-tile, .pill::before,
   .ic-cover-tag-dot, .abp-avail-dot, .acm-foot-dot,
   .rtc-pill-dot, .rtc-live-dot, .rtg-pill-dot{
