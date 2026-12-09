@@ -1,0 +1,52 @@
+---
+/**
+ * "Follow along" social tiles: real logo, channel name and handle, from src/lib/socials.ts.
+ * Used under the article author bio and in the /insights author block. Global styles, prefix sl-.
+ */
+import { SOCIALS } from '../lib/socials';
+
+interface Props {
+  heading?: string;
+  id?: string;
+}
+const { heading = 'Follow along on socials', id = 'slH' } = Astro.props;
+---
+<div class="sl" role="group" aria-labelledby={id}>
+  <p class="sl-h" id={id}>{heading}</p>
+  <ul class="sl-grid">
+    {SOCIALS.map(s => (
+      <li>
+        <a class="sl-tile" href={s.href} target="_blank" rel="me noopener" style={s.color ? `--sl-c:${s.color}` : undefined}>
+          <span class="sl-ico" aria-hidden="true"><svg viewBox={s.vb}><path d={s.d} /></svg></span>
+          <span class="sl-txt"><b>{s.label}</b><span>{s.handle}</span></span>
+          <span class="sx-sr"> (opens in a new tab)</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style is:global>
+  .sl-h{margin:0 0 12px;font:600 14px var(--fu);letter-spacing:-.01em;color:var(--w)}
+  .sl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .sl-tile{display:flex;align-items:center;gap:11px;min-height:56px;padding:9px 12px;border-radius:12px;
+    border:1px solid var(--sx-line-2,var(--bd));border-bottom-width:2px;background:var(--bg);color:var(--w);text-decoration:none;
+    transition:transform .14s ease,border-color .2s ease}
+  html.light .sl-tile{background:#fff}
+  .sl-ico{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:color-mix(in srgb,var(--sl-c,var(--w)) 12%,transparent);color:var(--sl-c,var(--w));transition:background-color .2s ease}
+  .sl-ico svg{width:16px;height:16px;fill:currentColor}
+  .sl-txt{display:grid;gap:1px;min-width:0}
+  .sl-txt b{font:700 14px/1.2 var(--fd);letter-spacing:-.02em}
+  .sl-txt span{font:500 12.5px/1.3 var(--fu);color:var(--sx-mute,var(--wm));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sl-tile:hover{border-color:var(--w);transform:translateY(-2px)}
+  .sl-tile:hover .sl-ico{background:color-mix(in srgb,var(--sl-c,var(--w)) 20%,transparent)}
+  .sl-tile:active{transform:translateY(1px)}
+  .sl-tile:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+  @media (max-width:560px){
+    .sl-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+    .sl-tile{gap:9px;padding:8px 9px}
+    .sl-ico{width:30px;height:30px;border-radius:8px}
+    .sl-txt span{font-size:12px}
+  }
+  @media (prefers-reduced-motion:reduce){ .sl-tile{transition:none} .sl-tile:hover{transform:none} }
+</style>

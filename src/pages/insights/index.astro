@@ -1,31 +1,42 @@
 ---
+/**
+ * /insights: the blog index, on the homepage system (Dec 2026 rebuild).
+ * sx-base + home.css: gradient second lines, .hm-tabs as topic filters, ink buttons.
+ * Top: H1, deck, topic filters and search. Then the featured post with its cover,
+ * then every guide as ruled rows with a preview (cover + short answer) beside the list
+ * on desktop. Covers are /covers/<slug>.webp and /covers/<slug>-light.webp (src/pages/covers/[slug].webp.ts),
+ * one per theme, loaded only when a row is previewed. Newsletter at the end, plain.
+ */
 import Layout from '../../layouts/Layout.astro';
 import { SITE_ROUTE_META } from '../../lib/site-route-meta';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
+import SocialLinks from '../../components/SocialLinks.astro';
 import { getCollection } from 'astro:content';
+import '../../styles/sx-base.css';
+import '../../styles/home.css';
 
 const allPosts = await getCollection('blog');
 const posts = allPosts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 const featuredPost = posts.find(p => p.data.featured) || posts[0];
-const otherPosts = posts.filter(p => p.id !== featuredPost?.id);
 
-const categories = [
-  {slug:'all', label:'All posts', count: posts.length},
-  {slug:'aeo', label:'AEO', count: posts.filter(p=>p.data.category==='aeo').length},
-  {slug:'seo', label:'SEO', count: posts.filter(p=>p.data.category==='seo').length},
-  {slug:'ai-search', label:'AI Search', count: posts.filter(p=>p.data.category==='ai-search').length},
-  {slug:'web-design', label:'Web Design', count: posts.filter(p=>p.data.category==='web-design').length},
-];
-
-const catLabels: Record<string,string> = {
+const catLabels: Record<string, string> = {
   aeo: 'AEO',
   seo: 'SEO',
   'ai-search': 'AI Search',
   'web-design': 'Web Design',
 };
+const categories = [
+  { slug: 'all', label: 'All', count: posts.length },
+  ...(['aeo', 'seo', 'ai-search', 'web-design'] as const).map(slug => ({
+    slug, label: catLabels[slug], count: posts.filter(p => p.data.category === slug).length,
+  })),
+].filter(c => c.count > 0);
 
-const fmtDate = (d: Date) => d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const lead = (p: typeof posts[number]) => p.data.tldr || p.data.description;
+const cover = (id: string) => `/covers/${id}.webp`;
+const coverLight = (id: string) => `/covers/${id}-light.webp`;
 
 const schema = {
   "@context": "https://schema.org",
@@ -34,7 +45,7 @@ const schema = {
       "@type": "Blog",
       "@id": "https://seoshivam.pro/insights/#blog",
       "name": "Insights by Shivam Attri",
-      "description": "AEO strategy, SEO architecture, and AI search visibility guides for B2B SaaS founders and growing brands.",
+      "description": "AEO strategy, SEO architecture and AI search visibility guides for founders and marketing leads at growing brands.",
       "url": "https://seoshivam.pro/insights",
       "author": {"@type":"Person","@id":"https://seoshivam.pro/#shivam"},
       "blogPost": posts.slice(0, 10).map(p => ({
@@ -64,148 +75,119 @@ const schema = {
   schema={schema}
 >
   <Nav />
-  <div class="grid-bg"></div>
-  <div class="rays-wrap">{[0,1,2,3,4,5,6,7,8,9,10,11].map(i=><div class="ray" style={`--i:${i}`}></div>)}</div>
   <div class="scroll-prog" id="scrollProg"></div>
 
-  <main>
+  <main class="sx hm bx" id="main-content">
 
-    <!-- ─────────── HERO: editorial masthead ─────────── -->
-    <section class="ix-hero">
-      <div class="container">
-        <div class="hair left rv">Insights / AEO &amp; SEO field notes</div>
+    <section class="bx-top">
+      <div class="sx-wrap">
+        <nav class="sx-bc" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><span>Insights</span></nav>
+        <div class="bx-head">
+          <h1 class="sx-h1 bx-h1">The AEO and SEO<br><span class="hm-grad">field notes.</span></h1>
+          <p class="bx-sub">Long-form guides on <a href="/services/aeo" class="hm-link">Answer Engine Optimization</a>, <a href="/services/seo" class="hm-link">SEO architecture</a>, AI search visibility, and <a href="/services/web-design" class="hm-link">web design for machines</a>. Written for founders done playing yesterday's game. See the work behind the writing: <a href="/work" class="hm-link">client results.</a></p>
+        </div>
 
-        <h1 class="ix-h1 rv d1">
-          <span>The AEO and SEO</span>
-          <em class="grad-anim">field notes.</em>
-        </h1>
+        <div class="bx-bar">
+          <div class="hm-tabs bx-filter" role="group" aria-label="Filter guides by topic">
+            {categories.map(c => (
+              <button type="button" class="hm-tab" data-cat={c.slug} aria-pressed={c.slug === 'all' ? 'true' : 'false'}>
+                {c.label}<span class="bx-n">{c.count}</span>
+              </button>
+            ))}
+          </div>
+          <label class="bx-search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+            <input type="search" id="bxSearch" placeholder="Search the guides" aria-label="Search the guides" autocomplete="off">
+          </label>
+        </div>
+      </div>
+    </section>
 
-        <p class="ix-sub rv d2">Long-form guides on <a href="/services/aeo" class="ilink">Answer Engine Optimization</a>, <a href="/services/seo" class="ilink">SEO architecture</a>, AI search visibility, and <a href="/services/web-design" class="ilink">web design for machines</a>. Written for founders done playing yesterday's game. See the work behind the writing: <a href="/work" class="ilink">client results.</a></p>
+    {featuredPost && (
+      <section class="bx-feat" id="bxFeat" aria-label="Featured guide">
+        <div class="sx-wrap">
+          <a class="bx-feat-link" href={`/insights/${featuredPost.id}`}>
+            <div class="bx-feat-copy">
+              <p class="bx-meta">{catLabels[featuredPost.data.category]}<i></i>{fmtDate(featuredPost.data.updatedDate || featuredPost.data.pubDate)}<i></i>{featuredPost.data.readTime} read</p>
+              <h2 class="bx-feat-t">{featuredPost.data.title}</h2>
+              <p class="bx-feat-lead">{lead(featuredPost)}</p>
+              <span class="hb hb-ink">Read the guide</span>
+            </div>
+            <figure class="bx-feat-cover">
+              <img class="bx-cv-d" src={cover(featuredPost.id)} width="1200" height="630" alt="" loading="lazy" decoding="async">
+              <img class="bx-cv-l" src={coverLight(featuredPost.id)} width="1200" height="630" alt="" loading="lazy" decoding="async">
+            </figure>
+          </a>
+        </div>
+      </section>
+    )}
 
-        <div class="ix-cats rv d3" role="tablist" aria-label="Filter by category">
-          {categories.map(c=>(
-            <button class={`ix-cat${c.slug==='all'?' active':''}`} data-cat={c.slug} role="tab" aria-selected={c.slug==='all'?'true':'false'}>
-              <span class="ix-cat-l">{c.label}</span>
-              <span class="ix-cat-c">{c.count}</span>
-            </button>
-          ))}
-          <span class="ix-cat-spacer"></span>
-          <div class="ix-search">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-            <input type="text" id="ixSearch" placeholder="Search guides..." aria-label="Search guides">
+    <section class="sx-sec bx-all" aria-labelledby="bxAllH">
+      <div class="sx-wrap">
+        <div class="sx-head"><h2 class="sx-h2" id="bxAllH">Every guide,<br><span>indexed.</span></h2></div>
+
+        <div class="bx-grid">
+          <ol class="bx-rows" id="bxRows">
+            {posts.map((p, i) => (
+              <li class="bx-row" data-category={p.data.category} data-feat={p.id === featuredPost?.id ? '1' : undefined}
+                data-search={`${p.data.title} ${p.data.description} ${catLabels[p.data.category]} ${(p.data.tags || []).join(' ')}`.toLowerCase()}>
+                <a class="bx-post" href={`/insights/${p.id}`} data-i={i}>
+                  <span class="bx-cat">{catLabels[p.data.category]}</span>
+                  <span class="bx-body">
+                    <span class="bx-title">{p.data.title}</span>
+                    <span class="bx-desc">{p.data.description}</span>
+                  </span>
+                  <span class="bx-when"><span>{fmtDate(p.data.updatedDate || p.data.pubDate)}</span> <span>{p.data.readTime} read</span></span>
+                </a>
+              </li>
+            ))}
+          </ol>
+
+          <aside class="bx-peek" aria-hidden="true">
+            <div class="bx-peek-stack">
+              {posts.map((p, i) => (
+                <div class="bx-page" data-page={i}>
+                  <div class="bx-page-cover"><img data-src={cover(p.id)} data-src-light={coverLight(p.id)} width="1200" height="630" alt=""></div>
+                  <p class="bx-page-h">TL;DR</p>
+                  <p class="bx-page-lead">{lead(p)}</p>
+                </div>
+              ))}
+            </div>
+          </aside>
+        </div>
+
+        <p class="bx-empty" id="bxEmpty" hidden>No guides match. Try another topic or a shorter search.</p>
+      </div>
+    </section>
+
+    <section class="sx-sec bx-me" aria-labelledby="bxMeH">
+      <div class="sx-wrap">
+        <div class="bx-me-in">
+          <figure class="bx-me-photo">
+            <img src="/images/shivam-attri-ai-seo-consultant-720w.webp" srcset="/images/shivam-attri-ai-seo-consultant-480w.webp 480w, /images/shivam-attri-ai-seo-consultant-720w.webp 720w" sizes="(max-width:1023px) 70vw, 400px" width="720" height="898" alt="Shivam Attri, AEO specialist and SEO strategist" loading="lazy" decoding="async">
+          </figure>
+          <div class="bx-me-copy">
+            <h2 class="sx-h2" id="bxMeH">The person behind<br><span>every guide.</span></h2>
+            <p class="bx-me-role"><a href="/about">Shivam Attri</a> · AEO Specialist, SEO Strategist</p>
+            <p class="bx-me-bio">I'm an AEO specialist and SEO strategist with seven years in search, working on AI visibility since 2022. I've shipped 150+ websites and 50+ landing pages, and gotten brands named by ChatGPT, Perplexity, Gemini, and Google AI Overviews across the US, UK, EU, and Australia. My work runs from entity and schema architecture to answer-first content and AI-visible web design, for brands in logistics, health tech, ecommerce, manufacturing, and more.</p>
+            <SocialLinks id="bxSocH" />
+            <div class="sx-actions bx-me-act">
+              <a href="/about" class="hb hb-ink">More about me</a>
+              <a href="/work" class="sx-textlink">See client results</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    {posts.length === 0 ? (
-      <section style="padding:80px 0"><div class="container"><p class="ix-empty">No posts yet. Check back soon.</p></div></section>
-    ) : (
-      <>
-        <!-- ─────────── FEATURED COVER (matches homepage style) ─────────── -->
-        {featuredPost && (
-          <section class="ix-feat-sec" data-filterable data-category={featuredPost.data.category}>
-            <div class="container">
-              <a href={`/insights/${featuredPost.id}`} class="ix-feat-link rv" data-cursor="Read article">
-                <div class="ic-cover ix-cover">
-                  <div class="ic-cover-grid"></div>
-                  <div class="ic-cover-grain"></div>
-
-                  <div class="ic-cover-top">
-                    <span class="ic-cover-logo">
-                      <span class="iccl-1">seo</span><span class="iccl-2">shivam</span><span class="iccl-3">.pro</span>
-                    </span>
-                    <span class="ic-cover-tag">
-                      <span class="ic-cover-tag-dot"></span>
-                      Featured &middot; {catLabels[featuredPost.data.category] || featuredPost.data.category}
-                    </span>
-                  </div>
-
-                  <h2 class="ic-cover-title">{featuredPost.data.title}</h2>
-
-                  <div class="ic-cover-bottom">
-                    <span class="ic-cover-meta">
-                      {fmtDate(featuredPost.data.pubDate)}
-                      <span class="ic-cover-dot"></span>
-                      {featuredPost.data.readTime} read
-                      <span class="ic-cover-dot"></span>
-                      By Shivam Attri
-                    </span>
-                    <span class="ic-cover-cta">
-                      Read the guide
-                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </span>
-                  </div>
-                </div>
-
-                <p class="ix-feat-desc">{featuredPost.data.description}</p>
-              </a>
-            </div>
-          </section>
-        )}
-
-        <!-- ─────────── POST GRID ─────────── -->
-        <section class="ix-grid-sec">
-          <div class="container">
-            <header class="ix-grid-hdr rv">
-              <div class="hair left">ARCHIVE / ALL FIELD NOTES</div>
-              <h2 class="ix-grid-h">Every guide,<br><em class="grad-anim">indexed.</em></h2>
-            </header>
-
-            <div class="ix-grid" id="ixGrid">
-              {otherPosts.map((post, i) => (
-                <article class={`ix-card rv${i < 6 ? ' d' + ((i % 3) + 1) : ''}`} data-category={post.data.category} data-search={`${post.data.title} ${post.data.description} ${post.data.category}`.toLowerCase()}>
-                  <a href={`/insights/${post.id}`} class="ix-card-link" data-cursor="Read article">
-
-                    <!-- Mini cover (matches main featured style) -->
-                    <div class="ic-cover ix-card-cover">
-                      <div class="ic-cover-grid"></div>
-                      <div class="ic-cover-grain"></div>
-                      <div class="ic-cover-top">
-                        <span class="ic-cover-logo">
-                          <span class="iccl-1">seo</span><span class="iccl-2">shivam</span><span class="iccl-3">.pro</span>
-                        </span>
-                        <span class="ix-card-num">{String(i + 2).padStart(2,'0')}</span>
-                      </div>
-                      <h3 class="ix-card-cover-t">{post.data.title}</h3>
-                      <div class="ix-card-cover-foot">
-                        <span class="ix-card-cat">{catLabels[post.data.category] || post.data.category}</span>
-                      </div>
-                    </div>
-
-                    <div class="ix-card-body">
-                      <p class="ix-card-desc">{post.data.description}</p>
-                      <div class="ix-card-meta">
-                        <span>{fmtDate(post.data.pubDate)}</span>
-                        <span class="ix-card-dot"></span>
-                        <span>{post.data.readTime}</span>
-                        <span class="ix-card-spacer"></span>
-                        <svg class="ix-card-arr" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                      </div>
-                    </div>
-                  </a>
-                </article>
-              ))}
-            </div>
-
-            <p class="ix-grid-empty" id="ixEmpty">No guides match. Try a different filter or search term.</p>
-          </div>
-        </section>
-      </>
-    )}
-
-    <!-- ─────────── NEWSLETTER ─────────── -->
-    <section class="ix-nl-sec">
-      <div class="container">
-        <div class="ix-nl-wrap rv">
-          <div class="ix-nl-l">
-            <span class="hair left">FIELD DISPATCH / WEEKLY</span>
-            <h2 class="ix-nl-h">Get the AEO brief<br><em class="grad-anim">in your inbox.</em></h2>
-            <p class="ix-nl-sub">One actionable insight. One data point. One thing worth reading. No filler. Published every week on Substack.</p>
-          </div>
-          <div class="ix-nl-r">
-            <a href="https://substack.com/@seoshivampro" target="_blank" rel="noopener" class="btn-p" data-cursor="Open Substack ↗">Read on Substack ↗</a>
-            <p class="ix-nl-note">Free &middot; Weekly &middot; Unsubscribe any time</p>
+    <section class="sx-sec bx-nl" aria-labelledby="bxNlH">
+      <div class="sx-wrap">
+        <div class="bx-nl-in">
+          <h2 class="sx-h2" id="bxNlH">Get the AEO brief<br><span>in your inbox.</span></h2>
+          <div class="bx-nl-side">
+            <p>One actionable insight. One data point. One thing worth reading. No filler. Published every week on Substack.</p>
+            <a href="https://substack.com/@seoshivampro" target="_blank" rel="noopener" class="hb hb-ink">Read on Substack</a>
+            <p class="bx-nl-note">Free, weekly, unsubscribe any time.</p>
           </div>
         </div>
       </div>
@@ -214,221 +196,180 @@ const schema = {
   </main>
   <Footer />
 
-  <style>
-  /* ───────────────── MASTHEAD ───────────────── */
-  .ix-hero > .container,
-  .ix-feat-sec > .container,
-  .ix-grid-sec > .container,
-  .ix-nl-sec > .container{max-width:1280px}
-  .ix-hero{padding:150px 0 52px;position:relative;z-index:1}
-  .ix-hero .hair{margin-bottom:28px}
+  <style is:global>
+  .bx{padding-bottom:clamp(84px,9vw,136px)}
 
-  .ix-h1{font-family:var(--fd);font-size:clamp(48px,8vw,128px);font-weight:700;line-height:.92;letter-spacing:-.03em;color:var(--w);margin:0 0 32px;display:flex;flex-direction:column;gap:2px;font-synthesis-style:none}
-  .ix-h1 em{font-style:italic}
+  /* top */
+  .bx-top{padding:clamp(108px,9vw,128px) 0 0}
+  .bx-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .bx-h1{font-size:clamp(44px,6.2vw,96px);margin:0}
+  .bx-sub{font:400 16px/1.7 var(--sx-f);color:var(--sx-dim);margin:0;max-width:34em}
+  .bx-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;margin-top:clamp(36px,4vw,56px);padding-top:clamp(20px,2vw,28px);border-top:1px solid var(--sx-line)}
+  .bx-filter .hm-tab{display:inline-flex;align-items:center;gap:8px}
+  .bx-filter .hm-tab[aria-pressed="true"]{background:var(--w);color:var(--bg)}
+  .bx-n{font:500 12px var(--fu);opacity:.55;font-variant-numeric:tabular-nums}
+  .bx-search{display:flex;align-items:center;gap:10px;height:50px;padding:0 16px;min-width:280px;border-radius:12px;border:1px solid var(--sx-line-2);background:var(--sx-panel);color:var(--sx-mute);transition:border-color .2s,color .2s}
+  .bx-search:focus-within{border-color:var(--w);color:var(--w)}
+  .bx-search svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+  .bx-search input{flex:1;min-width:0;height:100%;border:0;outline:0;background:none;font:500 15px var(--fu);color:var(--w)}
+  .bx-search input::placeholder{color:var(--sx-mute)}
+  .bx-search input::-webkit-search-cancel-button{filter:grayscale(1);opacity:.6}
 
-  .ix-sub{font-family:var(--fu);font-size:clamp(15px,1.5vw,17px);color:var(--wd);line-height:1.7;max-width:620px;font-weight:400;margin:0 0 44px;padding-bottom:40px;border-bottom:1px solid var(--bd)}
+  /* featured */
+  .bx-feat{padding:clamp(40px,4.4vw,64px) 0 0}
+  .bx-feat-link{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center;text-decoration:none;color:inherit}
+  .bx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 16px;font:500 13px var(--fu);color:var(--sx-mute)}
+  .bx-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.7}
+  .bx-feat-t{margin:0 0 18px;font:700 clamp(30px,3.2vw,48px)/1.02 var(--fd);letter-spacing:-.045em;color:var(--w);text-wrap:balance;font-synthesis-style:none}
+  .bx-feat-lead{margin:0 0 28px;font:400 16px/1.65 var(--fd);color:var(--sx-dim);max-width:34em;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .bx-feat-cover{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--sx-line-2);background:var(--sx-panel);aspect-ratio:1200/630;
+    box-shadow:0 2px 4px rgba(0,0,0,.25),0 50px 90px -50px rgba(0,0,0,.9);transition:transform .6s var(--sx-ease)}
+  html.light .bx-feat-cover{box-shadow:0 2px 4px rgba(26,23,20,.06),0 44px 80px -44px rgba(26,23,20,.35)}
+  .bx-feat-cover img{display:block;width:100%;height:100%;object-fit:cover}
+  html.light .bx-cv-d,html:not(.light) .bx-cv-l{display:none}
+  .bx-feat-link:hover .bx-feat-cover{transform:translateY(-4px)}
+  .bx-feat-link:hover .hb-ink{background:color-mix(in srgb,var(--w) 84%,var(--bg))}
+  .bx-feat-link:focus-visible{outline:2px solid var(--ac);outline-offset:8px;border-radius:12px}
+  .bx.is-filtering .bx-feat{display:none}
 
-  /* ───────────── CATEGORY TABS + SEARCH ───────────── */
-  .ix-cats{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-  .ix-cat{
-    font-family:var(--fm);font-size:10px;letter-spacing:.14em;text-transform:uppercase;
-    color:var(--wd);background:transparent;border:1px solid var(--bd);
-    border-radius:999px;padding:9px 14px 9px 16px;cursor:pointer;
-    display:inline-flex;align-items:center;gap:8px;
-    transition:color .25s,border-color .25s,background .25s,transform .35s cubic-bezier(.16,1,.3,1);
+  /* every guide: ruled rows + preview */
+  .bx-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:start}
+  .bx-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--sx-line)}
+  .bx-row{border-bottom:1px solid var(--sx-line)}
+  .bx-row[hidden]{display:none}
+  .bx-post{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:22px 0;text-decoration:none;color:var(--sx-dim)}
+  .bx-post::before{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+  .bx-cat{font:600 13px var(--fu);color:var(--sx-mute);transition:color .25s}
+  .bx-body{display:grid;gap:6px;min-width:0}
+  .bx-title{font:700 clamp(18px,1.5vw,22px)/1.22 var(--fd);letter-spacing:-.03em;color:var(--w);font-synthesis-style:none;transition:transform .35s var(--sx-ease)}
+  .bx-desc{font:400 14px/1.55 var(--fu);color:var(--sx-mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .bx-when{display:grid;justify-items:end;font:500 12.5px/1.5 var(--fu);color:var(--sx-mute);white-space:nowrap}
+  .bx-post.is-on::before,.bx-post:hover::before{transform:scaleX(1)}
+  .bx-post.is-on .bx-cat,.bx-post:hover .bx-cat{color:var(--ac)}
+  .bx-post.is-on .bx-title{transform:translateX(6px)}
+  .bx-post:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+
+  .bx-peek{position:sticky;top:104px}
+  .bx-peek-stack{display:grid}
+  .bx-page{grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .5s var(--sx-ease);pointer-events:none}
+  .bx-page.is-on{opacity:1;transform:none}
+  .bx-page-cover{border-radius:14px;overflow:hidden;border:1px solid var(--sx-line-2);background:var(--sx-panel);aspect-ratio:1200/630;
+    box-shadow:0 2px 4px rgba(0,0,0,.25),0 40px 70px -40px rgba(0,0,0,.85)}
+  html.light .bx-page-cover{box-shadow:0 2px 4px rgba(26,23,20,.06),0 36px 60px -36px rgba(26,23,20,.32)}
+  .bx-page-cover img{display:block;width:100%;height:100%;object-fit:cover}
+  .bx-page-h{margin:22px 0 8px;font:600 13px var(--fu);color:var(--ac)}
+  .bx-page-lead{margin:0;font:400 15px/1.62 var(--fd);color:var(--sx-dim);display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+
+  .bx-empty{margin:28px 0 0;font:400 15px var(--fu);color:var(--sx-mute)}
+
+  /* author */
+  .bx-me-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:center;padding-top:clamp(40px,4vw,56px);border-top:1px solid var(--sx-line)}
+  .bx-me-photo{position:relative;margin:0;border-radius:22px;overflow:hidden;aspect-ratio:720/898;max-width:420px;background:var(--sx-panel);
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 50px 90px -56px rgba(0,0,0,.85)}
+  html.light .bx-me-photo{box-shadow:0 44px 80px -50px rgba(60,30,10,.45)}
+  .bx-me-photo img{display:block;width:100%;height:100%;object-fit:cover}
+  .bx-me-role{margin:20px 0 0;font:500 15px var(--fu);color:var(--sx-mute)}
+  .bx-me-role a{font:700 17px var(--fd);letter-spacing:-.02em;color:var(--w);text-decoration:none}
+  .bx-me-role a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sx-line-2)}
+  .bx-me-bio{margin:14px 0 30px;font:400 16.5px/1.7 var(--sx-f);color:var(--sx-dim);max-width:38em}
+  .bx-me-act{margin-top:30px}
+
+  /* newsletter */
+  .bx-nl-in{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:end;padding-top:clamp(40px,4vw,56px);border-top:1px solid var(--sx-line)}
+  .bx-nl-side p{margin:0 0 22px;font:400 16px/1.65 var(--sx-f);color:var(--sx-dim);max-width:30em}
+  .bx-nl-side .bx-nl-note{margin:14px 0 0;font:500 13px var(--fu);color:var(--sx-mute)}
+
+  @media (max-width:1023px){
+    .bx-head,.bx-feat-link,.bx-grid,.bx-nl-in,.bx-me-in{grid-template-columns:minmax(0,1fr)}
+    .bx-me-photo{max-width:360px}
+    .bx-feat-cover{order:-1}
+    .bx-peek{display:none}
   }
-  .ix-cat:hover{color:var(--ac);border-color:rgba(79,142,247,.4);transform:translateY(-2px)}
-  .ix-cat.active{color:#fff;border-color:transparent;background:var(--ag);background-size:200% 100%;animation:catGrad 6s linear infinite}
-  @keyframes catGrad{0%{background-position:0% 50%}100%{background-position:200% 50%}}
-  html.light .ix-cat.active{color:#fff}
-  .ix-cat-c{font-family:var(--fm);font-size:9px;color:inherit;opacity:.55;font-variant-numeric:tabular-nums}
-  .ix-cat.active .ix-cat-c{opacity:.75}
-  .ix-cat-spacer{flex:1 1 auto;min-width:12px}
-
-  .ix-search{
-    display:inline-flex;align-items:center;gap:8px;
-    border:1px solid var(--bd);border-radius:999px;
-    padding:8px 14px;
-    color:var(--wm);
-    background:transparent;
-    transition:border-color .25s,color .25s;
-    min-width:220px;
+  @media (max-width:680px){
+    .bx-bar{flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+    .bx-filter{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+    .bx-filter::-webkit-scrollbar{display:none}
+    .bx-filter .hm-tab{flex:1 0 auto;justify-content:center}
+    .bx-search{min-width:0}
+    .bx-post{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0}
+    .bx-when{text-align:left;order:-1}
+    .bx-when{display:flex;gap:12px}
+    .bx-cat{display:none}
+    .bx-desc{-webkit-line-clamp:2}
+    .bx-post.is-on .bx-title{transform:none}
   }
-  .ix-search:focus-within{border-color:rgba(79,142,247,.55);color:var(--ac)}
-  .ix-search input{
-    background:transparent;border:none;outline:none;
-    font-family:var(--fu);font-size:13px;color:var(--w);
-    width:100%;
-  }
-  .ix-search input::placeholder{color:var(--wm)}
-
-  .ix-empty{font-family:var(--fu);font-size:15px;color:var(--wm);text-align:center;padding:60px 0}
-
-  /* ───────────────── FEATURED ───────────────── */
-  .ix-feat-sec{padding:0 0 72px;overflow-x:clip}
-  .ix-feat-link{display:block;width:100%;min-width:0;text-decoration:none;color:inherit}
-  .ix-cover{transition:transform .55s cubic-bezier(.16,1,.3,1),box-shadow .55s}
-  .ix-feat-link:hover .ix-cover{transform:translateY(-4px)}
-  .ix-feat-desc{
-    font-family:var(--fu);font-size:clamp(15px,1.4vw,17px);color:var(--wd);
-    line-height:1.7;max-width:720px;margin:24px 0 0;
-  }
-
-  /* ───────────────── POST GRID ───────────────── */
-  .ix-grid-sec{padding:24px 0 80px;position:relative}
-  .ix-grid-hdr{margin-bottom:48px;display:flex;flex-direction:column;gap:14px}
-  .ix-grid-h{font-family:var(--fd);font-size:clamp(34px,5vw,64px);font-weight:700;line-height:.95;letter-spacing:-.022em;color:var(--w);margin:0;font-synthesis-style:none}
-  .ix-grid-h em{font-style:italic}
-
-  .ix-grid{
-    display:grid;
-    grid-template-columns:repeat(3, minmax(0, 1fr));
-    gap:32px;
-  }
-  .ix-card{transition:opacity .35s,transform .35s}
-  .ix-card.hidden{display:none}
-  .ix-card-link{display:flex;flex-direction:column;gap:18px;text-decoration:none;color:inherit;height:100%}
-
-  /* Mini editorial cover (matches main cover) */
-  .ix-card-cover{
-    aspect-ratio:5/4;
-    min-height:0;
-    padding:22px 24px;
-    border-radius:14px;
-  }
-  .ix-card-cover-t{
-    font-family:var(--fd);font-size:clamp(20px,2vw,26px);font-weight:700;
-    line-height:1.05;letter-spacing:-.02em;
-    background:linear-gradient(110deg,#4F8EF7 0%,#A8C8FF 25%,#7BAEFF 50%,#A8C8FF 75%,#4F8EF7 100%);
-    background-size:300% 100%;
-    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
-    position:relative;z-index:1;
-    margin:0;font-synthesis-style:none}
-  .ix-card-num{
-    font-family:var(--fd);font-size:34px;font-weight:700;line-height:.85;letter-spacing:-.03em;
-    color:rgba(255,255,255,.18);font-synthesis-style:none}
-  .ix-card-cover-foot{position:relative;z-index:1}
-  .ix-card-cat{
-    display:inline-flex;align-items:center;
-    font-family:var(--fm);font-size:9px;letter-spacing:.16em;text-transform:uppercase;
-    color:rgba(255,255,255,.7);
-    padding:5px 10px;border-radius:4px;
-    border:1px solid rgba(255,255,255,.14);
-    background:rgba(0,0,0,.22);backdrop-filter:blur(6px);
-  }
-  .ix-card-link:hover .ix-card-cover{transform:translateY(-3px);box-shadow:0 28px 60px rgba(79,142,247,.18),inset 0 1px 0 rgba(255,255,255,.06),inset 0 0 0 1px rgba(79,142,247,.28)}
-
-  .ix-card-body{display:flex;flex-direction:column;gap:14px;flex:1}
-  .ix-card-desc{font-family:var(--fu);font-size:14px;color:var(--wd);line-height:1.65;margin:0}
-  .ix-card-link:hover .ix-card-desc{color:var(--w)}
-  .ix-card-meta{display:flex;align-items:center;gap:10px;font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--wm);margin-top:auto}
-  .ix-card-dot{width:3px;height:3px;border-radius:50%;background:var(--bd);display:inline-block;flex-shrink:0}
-  .ix-card-spacer{flex:1 1 auto}
-  .ix-card-arr{color:var(--wm);transition:transform .35s cubic-bezier(.16,1,.3,1),color .35s}
-  .ix-card-link:hover .ix-card-arr{color:var(--ac);transform:translateX(4px)}
-
-  .ix-grid-empty{display:none;font-family:var(--fu);font-size:14px;color:var(--wm);text-align:center;padding:60px 0;font-style:italic}
-  .ix-grid-empty.show{display:block}
-
-  /* ───────────────── NEWSLETTER ───────────────── */
-  .ix-nl-sec{padding:60px 0 120px}
-  .ix-nl-wrap{
-    display:flex;align-items:center;justify-content:space-between;gap:48px;
-    background:var(--s1);
-    border:1px solid var(--bd);
-    border-radius:24px;
-    padding:56px 64px;
-    flex-wrap:wrap;
-    position:relative;overflow:hidden;
-  }
-  .ix-nl-wrap::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(ellipse 60% 80% at 100% 0%, rgba(79,142,247,.12) 0%, transparent 60%),
-      radial-gradient(ellipse 50% 70% at 0% 100%, rgba(26,58,143,.10) 0%, transparent 60%);
-  }
-  .ix-nl-l{position:relative;flex:1;min-width:280px}
-  .ix-nl-h{font-family:var(--fd);font-size:clamp(28px,3.5vw,44px);font-weight:700;color:var(--w);line-height:1.05;letter-spacing:-.02em;margin:14px 0 12px;font-synthesis-style:none}
-  .ix-nl-h em{font-style:italic}
-  .ix-nl-sub{font-family:var(--fu);font-size:14px;color:var(--wd);line-height:1.65;max-width:440px;margin:0}
-  .ix-nl-r{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:12px;flex-shrink:0}
-  .ix-nl-note{font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--wm);margin:0}
-
-  /* ───────────────── RESPONSIVE ───────────────── */
-  @media(max-width:1100px){
-    .ix-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
-  }
-  @media(max-width:680px){
-    .ix-hero{padding:124px 0 36px}
-    .ix-sub{margin-bottom:32px;padding-bottom:28px}
-    .ix-h1{margin-bottom:28px}
-    .ix-grid{grid-template-columns:1fr;gap:28px}
-    .ix-cats{gap:8px}
-    .ix-search{width:100%;min-width:0}
-    .ix-cat-spacer{display:none}
-    .ix-nl-wrap{padding:32px;flex-direction:column;align-items:flex-start;gap:28px}
-    .ix-nl-r{width:100%}
-    .ix-nl-r .btn-p{width:100%;justify-content:center}
-    .hide-mob{display:none}
+  @media (prefers-reduced-motion:reduce){
+    .bx-page,.bx-title,.bx-post::before,.bx-feat-cover{transition:none}
   }
   </style>
 
   <script>
   // Scroll progress
-  const prog=document.getElementById('scrollProg');
-  window.addEventListener('scroll',()=>{if(prog){const s=document.documentElement;prog.style.width=(s.scrollTop/(s.scrollHeight-s.clientHeight)*100)+'%'}},{passive:true});
+  const prog = document.getElementById('scrollProg');
+  window.addEventListener('scroll', () => {
+    if (!prog) return;
+    const s = document.documentElement;
+    prog.style.width = (s.scrollTop / (s.scrollHeight - s.clientHeight) * 100) + '%';
+  }, { passive: true });
 
-  // Reveal on scroll
-  const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:0.08,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+  // Looping heading gradients run only while their section is on screen (home.css).
+  const live = new IntersectionObserver((entries) => {
+    entries.forEach((en) => en.target.classList.toggle('is-live', en.isIntersecting));
+  });
+  document.querySelectorAll('main.hm > section').forEach((s) => live.observe(s));
 
-  // ──── Filter + Search ────
-  const cards = Array.from(document.querySelectorAll('.ix-card')) as HTMLElement[];
-  const featSec = document.querySelector('.ix-feat-sec') as HTMLElement|null;
-  const searchInp = document.getElementById('ixSearch') as HTMLInputElement|null;
-  const empty = document.getElementById('ixEmpty');
-  let activeCat = 'all';
-  let q = '';
+  const main = document.querySelector<HTMLElement>('main.bx');
+  const rows = [...document.querySelectorAll<HTMLElement>('.bx-row')];
+  const links = rows.map((r) => r.querySelector<HTMLAnchorElement>('.bx-post')!);
+  const pages = [...document.querySelectorAll<HTMLElement>('.bx-page')];
+  const empty = document.getElementById('bxEmpty');
+  const input = document.getElementById('bxSearch') as HTMLInputElement | null;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.bx-filter .hm-tab')];
+  let cat = 'all';
 
-  function applyFilter(){
-    const term = q.trim().toLowerCase();
-    let visible = 0;
-    cards.forEach(c => {
-      const cat = c.dataset.category || '';
-      const search = c.dataset.search || '';
-      const matchCat = activeCat === 'all' || cat === activeCat;
-      const matchTerm = !term || search.includes(term);
-      const show = matchCat && matchTerm;
-      c.classList.toggle('hidden', !show);
-      if(show) visible++;
+  // Preview: the cover and short answer of the row under the pointer or focus.
+  const show = (i: number) => {
+    links.forEach((l, j) => l.classList.toggle('is-on', j === i));
+    pages.forEach((p, j) => {
+      const on = j === i;
+      p.classList.toggle('is-on', on);
+      if (on) {
+        const img = p.querySelector<HTMLImageElement>('img[data-src]');
+        const want = img && (document.documentElement.classList.contains('light') ? img.dataset.srcLight : img.dataset.src);
+        if (img && want && img.getAttribute('src') !== want) img.src = want;
+      }
     });
-    if(featSec){
-      const fc = featSec.dataset.category || '';
-      const featTitle = (featSec.querySelector('.ic-cover-title')?.textContent || '').toLowerCase();
-      const featDesc = (featSec.querySelector('.ix-feat-desc')?.textContent || '').toLowerCase();
-      const matchCat = activeCat === 'all' || fc === activeCat;
-      const matchTerm = !term || featTitle.includes(term) || featDesc.includes(term) || fc.includes(term);
-      const show = matchCat && matchTerm;
-      featSec.style.display = show ? 'block' : 'none';
-      if(show) visible++;
-    }
-    if(empty) empty.classList.toggle('show', visible === 0);
-  }
-
-  document.querySelectorAll('.ix-cat').forEach(btn=>{
-    btn.addEventListener('click',()=>{
-      const cat=(btn as HTMLElement).dataset.cat||'all';
-      activeCat = cat;
-      document.querySelectorAll('.ix-cat').forEach(b=>{b.classList.remove('active');b.setAttribute('aria-selected','false')});
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected','true');
-      applyFilter();
-    });
+  };
+  const firstVisible = () => rows.findIndex((r) => !r.hidden);
+  links.forEach((l, i) => {
+    l.addEventListener('pointerenter', () => show(i));
+    l.addEventListener('focus', () => show(i));
   });
 
-  searchInp?.addEventListener('input',(e)=>{
-    q = (e.target as HTMLInputElement).value;
-    applyFilter();
-  });
+  // Filters + search. The featured post has its own block on the idle view,
+  // so its row only shows while a topic or a search is active.
+  const apply = () => {
+    const term = (input?.value || '').trim().toLowerCase();
+    const filtering = cat !== 'all' || term !== '';
+    main?.classList.toggle('is-filtering', filtering);
+    let n = 0;
+    rows.forEach((r) => {
+      const ok = (cat === 'all' || r.dataset.category === cat)
+        && (!term || (r.dataset.search || '').includes(term))
+        && (filtering || r.dataset.feat !== '1');
+      r.hidden = !ok;
+      if (ok) n++;
+    });
+    if (empty) empty.hidden = n > 0;
+    const f = firstVisible();
+    if (f > -1 && window.matchMedia('(min-width: 1024px)').matches) show(f);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    cat = b.dataset.cat || 'all';
+    buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  input?.addEventListener('input', apply);
+  apply();
   </script>
 </Layout>

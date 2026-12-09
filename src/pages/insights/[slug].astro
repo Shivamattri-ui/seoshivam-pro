@@ -1,7 +1,19 @@
 ---
+/**
+ * /insights/<slug>: one article, on the homepage system (Dec 2026 rebuild).
+ * Header: breadcrumb, H1, a slim byline (author, date, read time, share), and one short
+ * answer (the post's tldr, else its description). No cover on the page: the title is the H1.
+ * Body: sticky table of contents + the prose (#artProse, styles in insights-prose.css),
+ * then FAQ, "ask AI to summarise", the author and audit block, the newsletter, related rows.
+ * Covers live in OG shares and on /insights (src/lib/og-cover.ts).
+ */
+import '../../styles/sx-base.css';
+import '../../styles/home.css';
 import '../../styles/insights-prose.css';
 import Layout from '../../layouts/Layout.astro';
 import { blogLayoutTitle } from '../../lib/site-route-meta';
+import { coverAlt } from '../../lib/blog-covers';
+import SocialLinks from '../../components/SocialLinks.astro';
 import Nav from '../../components/Nav.astro';
 import Footer from '../../components/Footer.astro';
 import { getCollection, render } from 'astro:content';
@@ -29,28 +41,30 @@ const catLabels: Record<string,string> = {
   'ai-search': 'AI Search',
   'web-design': 'Web Design',
 };
+const catLabel = catLabels[post.data.category] || post.data.category;
 
-// Build TOC from H2 headings
+// Table of contents from the H2s
 const toc = (headings || []).filter(h => h.depth === 2);
 
-const fmtDate = (d: Date) => d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+const fmtDate = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const fmtShort = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
 
 const articleUrl = `https://seoshivam.pro/insights/${post.id}`;
 // Raster PNG (not SVG): required for Google Discover eligibility and
 // accepted by every social crawler. See src/pages/og/[slug].png.ts.
 const articleOgImage = post.data.ogImage || `/og/${post.id}.png`;
 // Descriptive alt for the OG/Discover cover (frontmatter `ogAlt` overrides).
-const articleOgAlt = post.data.ogAlt || `${post.data.title} · seoshivam.pro Insights cover`;
+const articleOgAlt = post.data.ogAlt || coverAlt(post);
 const aiPromptText = encodeURIComponent(`Summarise this article and explain the key points: ${articleUrl}`);
+const shortAnswer = post.data.tldr || post.data.description;
 
-const nlStackLogos = [
-  { name: 'Webflow', src: '/icons/webflow-icon.svg', dark: false },
-  { name: 'Framer', src: '/icons/framer.svg', dark: true },
-  { name: 'Google', src: '/icons/google-icon.svg', dark: false },
-  { name: 'Claude', src: '/icons/claude-icon.svg', dark: false },
-  { name: 'Notion', src: '/icons/notion-icon.svg', dark: true },
-  { name: 'Google Search Console', src: '/icons/google-search-console.svg', dark: false },
-  { name: 'ChatGPT', src: '/icons/chatgpt-icon.svg', dark: false },
+const engines = [
+  { label: 'ChatGPT', icon: '/icons/chatgpt-icon.svg', href: `https://chatgpt.com/?hints=search&q=${aiPromptText}` },
+  { label: 'Perplexity', icon: '/icons/perplexity-icon.svg', href: `https://www.perplexity.ai/search?q=${aiPromptText}` },
+  { label: 'Google AI Mode', icon: '/icons/google-icon.svg', href: `https://www.google.com/search?udm=50&q=${aiPromptText}` },
+  { label: 'Claude', icon: '/icons/claude-icon.svg', href: `https://claude.ai/new?q=${aiPromptText}` },
+  { label: 'Gemini', icon: '/icons/gemini-spark.svg', href: `https://gemini.google.com/app?q=${aiPromptText}` },
+  { label: 'Grok', icon: '/icons/grok-icon.svg', href: `https://grok.com/?q=${aiPromptText}`, dark: true },
 ];
 
 // ── FAQ defaults per category ──
@@ -115,7 +129,7 @@ const schema = {
       },
       "image": `https://seoshivam.pro${articleOgImage}`,
       "mainEntityOfPage": articleUrl,
-      "articleSection": catLabels[post.data.category] || post.data.category
+      "articleSection": catLabel
     },
     {
       "@type": "BreadcrumbList",
@@ -147,1327 +161,363 @@ const schema = {
   schema={schema}
 >
   <Nav />
-  <div class="grid-bg"></div>
-  <div class="rays-wrap">{[0,1,2,3,4,5,6,7,8,9,10,11].map(i=><div class="ray" style={`--i:${i}`}></div>)}</div>
-
-  <!-- Article reading progress bar -->
   <div class="art-prog" id="artProg" aria-hidden="true"></div>
 
-  <main>
-    <article class="art-wrap">
-      <div class="container">
+  <main class="sx hm ar" id="main-content">
+    <article>
+      <div class="sx-wrap ar-shell">
 
-        <!-- ──────── HEADER ──────── -->
-        <header class="art-hdr">
-
-          <!-- Breadcrumb + meta -->
-          <nav class="art-bc rv" aria-label="Breadcrumb">
-            <a href="/" data-cursor="Home ↗">Home</a>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            <a href="/insights" data-cursor="All insights ↗">Insights</a>
-            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18 6-6-6-6"/></svg>
-            <span class="art-bc-cur">{catLabels[post.data.category] || post.data.category}</span>
+        <header class="ar-hdr">
+          <nav class="sx-bc" aria-label="Breadcrumb">
+            <a href="/">Home</a><span aria-hidden="true">/</span>
+            <a href="/insights">Insights</a><span aria-hidden="true">/</span>
+            <span>{catLabel}</span>
           </nav>
 
-          <div class="art-meta-strip rv d1">
-            <span class="art-cat">{catLabels[post.data.category] || post.data.category}</span>
-            <span class="art-meta-dot"></span>
-            <span class="art-date">{fmtDate(post.data.pubDate)}</span>
-            <span class="art-meta-dot"></span>
-            <span class="art-read">
-              <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
-              {post.data.readTime} read
-            </span>
-            {post.data.updatedDate && (
-              <>
-                <span class="art-meta-dot"></span>
-                <span class="art-updated">Updated {fmtDate(post.data.updatedDate)}</span>
-              </>
-            )}
-          </div>
+          <h1 class="ar-title">{post.data.title}</h1>
 
-          <h1 class="art-title rv d2">{post.data.title}</h1>
-
-          <!-- TL;DR / Direct answer for AI engines (no label, just clean lead text) -->
-          <p class="art-lead rv d3">{post.data.tldr || post.data.description}</p>
-
-          <!-- Author byline -->
-          <div class="art-byline rv d4">
-            <div class="art-by-l">
-              <div class="art-by-av">
-                <img src="/images/shivam-attri-seo-podcast.jpg" width="44" height="44" alt="Shivam Attri" loading="eager" onerror="this.onerror=null;this.src='/shivam-attri-aeo-seo-specialist.jpg';">
-                <div class="art-by-fb">SA</div>
-              </div>
-              <div class="art-by-info">
-                <div class="art-by-name">By <a href="/about" data-cursor="About author">Shivam Attri</a></div>
-                <div class="art-by-role">AEO Specialist &middot; SEO Strategist</div>
-              </div>
-            </div>
-            <div class="art-by-r">
-              <button class="art-share-btn" id="copyLinkBtn" data-cursor="Copy link" aria-label="Copy article link">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <div class="ar-by">
+            <a class="ar-by-who" href="/about">
+              <img src="/images/shivam-attri-guide-96.webp" width="40" height="40" alt="" decoding="async">
+              <span><b>Shivam Attri</b><span>AEO Specialist, SEO Strategist</span></span>
+            </a>
+            <p class="ar-by-when">
+              {post.data.updatedDate
+                ? <>Updated <time datetime={post.data.updatedDate.toISOString()}>{fmtDate(post.data.updatedDate)}</time></>
+                : <time datetime={post.data.pubDate.toISOString()}>{fmtDate(post.data.pubDate)}</time>}
+              <i></i>{post.data.readTime} read
+            </p>
+            <div class="ar-share">
+              <button type="button" class="ar-share-btn" id="copyLinkBtn" aria-label="Copy article link">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
                 <span id="copyLinkTxt">Copy link</span>
               </button>
-              <a href={`https://x.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${articleUrl}`} target="_blank" rel="noopener" class="art-share-btn" data-cursor="Share on X" aria-label="Share on X">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <a href={`https://x.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${articleUrl}`} target="_blank" rel="noopener" class="ar-share-btn is-icon" aria-label="Share on X">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="is-fill"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
               </a>
-              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${articleUrl}`} target="_blank" rel="noopener" class="art-share-btn" data-cursor="Share on LinkedIn" aria-label="Share on LinkedIn">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
+              <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${articleUrl}`} target="_blank" rel="noopener" class="ar-share-btn is-icon" aria-label="Share on LinkedIn">
+                <svg viewBox="0 0 24 24" aria-hidden="true" class="is-fill"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
               </a>
             </div>
           </div>
 
-          <!-- Featured cover image (CSS-rendered, matches homepage style) -->
-          <div class="art-cover-wrap rv d5">
-            <div class="ic-cover art-cover">
-              <div class="ic-cover-grid"></div>
-              <div class="ic-cover-grain"></div>
+          <figure class="ar-cover">
+            <img class="ar-cv-d" src={`/covers/${post.id}.webp`} width="1200" height="630" alt={articleOgAlt} fetchpriority="high" decoding="async">
+            <img class="ar-cv-l" src={`/covers/${post.id}-light.webp`} width="1200" height="630" alt={articleOgAlt} loading="lazy" decoding="async">
+          </figure>
 
-              <div class="ic-cover-top">
-                <span class="ic-cover-logo">
-                  <span class="iccl-1">seo</span><span class="iccl-2">shivam</span><span class="iccl-3">.pro</span>
-                </span>
-                <span class="ic-cover-tag">
-                  <span class="ic-cover-tag-dot"></span>
-                  {catLabels[post.data.category] || post.data.category} &middot; {fmtDate(post.data.pubDate)}
-                </span>
-              </div>
-
-              <h2 class="ic-cover-title art-cover-title">{post.data.title}</h2>
-
-              <div class="ic-cover-bottom">
-                <span class="ic-cover-meta">
-                  By Shivam Attri
-                  <span class="ic-cover-dot"></span>
-                  {post.data.readTime} read
-                </span>
-              </div>
-            </div>
+          <div class="ar-answer">
+            <p class="ar-answer-k">TL;DR</p>
+            <p class="ar-answer-t">{shortAnswer}</p>
           </div>
-
         </header>
 
-        <!-- ──────── QUICK RECAP ──────── -->
-        {post.data.recap && post.data.recap.length > 0 && (
-          <div class="art-recap rv">
-            <div class="art-recap-glow" aria-hidden="true"></div>
-            <div class="art-recap-head">
-              <span class="art-recap-eyebrow">
-                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-                QUICK RECAP
-              </span>
-              <span class="art-recap-sub">3 things you'll take away</span>
-            </div>
-            <ol class="art-recap-list" aria-label="Quick recap">
-              {post.data.recap.map((item: string, i: number) => (
-                <li class="art-recap-item">
-                  <span class="art-recap-num">0{i + 1}</span>
-                  <span class="art-recap-text">{item}</span>
-                </li>
-              ))}
-            </ol>
-          </div>
-        )}
-
-        <!-- ──────── 3-COLUMN LAYOUT ──────── -->
-        <div class="art-layout">
-
-          <!-- LEFT: Sticky TOC -->
-          {toc.length > 0 && (
-            <aside class="art-toc-col">
-              <div class="art-toc">
-                <div class="art-toc-hdr">
-                  <span class="art-toc-icon">
-                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-                  </span>
-                  <span class="art-toc-title">On this page</span>
-                </div>
-                <div class="art-toc-prog"><div class="art-toc-prog-fill" id="artTocProgFill"></div></div>
-                <ul class="art-toc-list" id="artTocList">
-                  {toc.map((h, i) => (
-                    <li>
-                      <a href={`#${h.slug}`} class="art-toc-link" data-toc={h.slug} data-cursor="Jump to section">
-                        <span class="art-toc-num">{String(i+1).padStart(2,'0')}</span>
-                        <span class="art-toc-text">{h.text}</span>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </aside>
-          )}
-
-          <!-- MIDDLE: Content -->
-          <div class="art-content-col">
-            <div class="prose art-prose" id="artProse">
-              <Content />
-            </div>
-
-            <!-- 1) FAQs first — directly after the article body for AI/SEO citation -->
-            {postFaqs.length > 0 && (
-              <section class="art-faq rv" id="faq">
-                <header class="art-faq-hdr">
-                  <span class="hair left">FREQUENTLY ASKED</span>
-                  <h2 class="art-faq-h">
-                    Common questions,<br>
-                    <em class="grad-anim">direct answers.</em>
-                  </h2>
-                </header>
-                <div class="art-faq-list">
-                  {postFaqs.map((f, i) => (
-                    <details class={`art-faq-item${i===0?' is-open':''}`} open={i===0}>
-                      <summary class="art-faq-q">
-                        <span class="art-faq-num">{String(i+1).padStart(2,'0')}</span>
-                        <span>{f.q}</span>
-                        <span class="art-faq-icon" aria-hidden="true">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                        </span>
-                      </summary>
-                      <div class="art-faq-a">
-                        <p>{f.a}</p>
-                      </div>
-                    </details>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            <!-- 2) AI Summarise — engine grid only, no redundant Claude pill -->
-            <aside class="art-ai rv" aria-label="Summarise this article using AI">
-              <div class="art-ai-hdr">
-                <h3 class="art-ai-h">Summarise this article using AI</h3>
-                <p class="art-ai-sub">Pick your engine. Pre-filled prompt opens in a new tab.</p>
-              </div>
-              <div class="art-ai-grid">
-                <a href={`https://chat.openai.com/?q=${aiPromptText}`} target="_blank" rel="noopener" class="art-ai-tile" data-cursor="Open ChatGPT">
-                  <span class="art-ai-tile-ico"><img src="/icons/chatgpt-icon.svg" alt="" width="22" height="22" onerror="this.outerHTML='<span class=art-ai-tile-fb>GPT</span>'"></span>
-                  <span class="art-ai-tile-l">ChatGPT</span>
-                </a>
-                <a href={`https://www.perplexity.ai/?q=${aiPromptText}`} target="_blank" rel="noopener" class="art-ai-tile" data-cursor="Open Perplexity">
-                  <span class="art-ai-tile-ico"><img src="/icons/perplexity-icon.svg" alt="" width="22" height="22"></span>
-                  <span class="art-ai-tile-l">Perplexity</span>
-                </a>
-                <a href={`https://claude.ai/new?q=${aiPromptText}`} target="_blank" rel="noopener" class="art-ai-tile" data-cursor="Open Claude">
-                  <span class="art-ai-tile-ico"><img src="/icons/claude-icon.svg" alt="" width="22" height="22"></span>
-                  <span class="art-ai-tile-l">Claude</span>
-                </a>
-                <a href={`https://gemini.google.com/app?q=${aiPromptText}`} target="_blank" rel="noopener" class="art-ai-tile" data-cursor="Open Gemini">
-                  <span class="art-ai-tile-ico"><img src="/icons/google-gemini.svg" alt="" width="22" height="22"></span>
-                  <span class="art-ai-tile-l">Gemini</span>
-                </a>
-                <a href={`https://grok.com/?q=${aiPromptText}`} target="_blank" rel="noopener" class="art-ai-tile is-dark" data-cursor="Open Grok">
-                  <span class="art-ai-tile-ico"><img src="/icons/grok-icon.svg" alt="" width="22" height="22"></span>
-                  <span class="art-ai-tile-l">Grok</span>
-                </a>
-                <a href={`https://www.google.com/search?q=${aiPromptText}&udm=50`} target="_blank" rel="noopener" class="art-ai-tile" data-cursor="Open Google AI Mode">
-                  <span class="art-ai-tile-ico">
-                    <svg width="22" height="22" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09Z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23Z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62Z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53Z"/></svg>
-                  </span>
-                  <span class="art-ai-tile-l">Google AI</span>
-                </a>
-              </div>
-            </aside>
-
-            <!-- 3) CTA last — bottom-of-funnel, only if reader is still here -->
-            <aside class="art-cta rv">
-              <div class="art-cta-l">
-                <span class="hair left">FREE AUDIT / NO CALL NEEDED</span>
-                <h3 class="art-cta-h">Want this strategy<br><em class="grad-anim">applied to your site?</em></h3>
-                <p class="art-cta-sub">Send your URL. Get a 1-page AI visibility breakdown in 4 hours. Specific gaps, priority fixes, no boilerplate.</p>
-              </div>
-              <div class="art-cta-r">
-                <a href="/contact" class="btn-p" data-cursor="Get free audit">Get the free audit ↗</a>
-                <a href="/work" class="btn-s" data-cursor="See real results">See real results &rarr;</a>
-              </div>
-            </aside>
-
-          </div>
-
-          <!-- RIGHT: Sticky author + lead capture -->
-          <aside class="art-side-col">
-
-            <!-- Author card (matches sidebar newsletter: same border, radius, surface) -->
-            <div class="art-au-card rv">
-              <div class="art-au-hero" aria-hidden="true">
-                <div class="art-au-hero-sweep"></div>
-                <div class="ic-cover-grid"></div>
-                <div class="ic-cover-grain"></div>
-              </div>
-              <div class="art-au-body">
-                <div class="art-au-pic-ring">
-                  <div class="art-au-pic">
-                    <img src="/images/shivam-attri-seo-podcast.jpg" width="80" height="80" alt="Shivam Attri" loading="eager" onerror="this.onerror=null;this.src='/shivam-attri-aeo-seo-specialist.jpg';">
-                    <div class="art-au-pic-fb">SA</div>
-                  </div>
-                </div>
-                <div class="art-au-intro">
-                  <div class="art-au-name">Shivam Attri</div>
-                  <div class="art-au-role">AEO Specialist &middot; SEO Strategist</div>
-                </div>
-                <p class="art-au-bio">I'm an AEO specialist and SEO strategist with seven years in search, working on AI visibility since 2022. I've shipped 150+ websites and 50+ landing pages, and gotten brands named by ChatGPT, Perplexity, Gemini, and Google AI Overviews across the US, UK, EU, and Australia. My work runs from entity and schema architecture to answer-first content and AI-visible web design, for brands in logistics, health tech, ecommerce, manufacturing, and more.</p>
-                <div class="art-au-stats">
-                  <div class="art-au-stat">
-                    <span class="art-au-stat-n grad-anim">7+</span>
-                    <span class="art-au-stat-l">Years</span>
-                  </div>
-                  <div class="art-au-stat">
-                    <span class="art-au-stat-n grad-anim">40+</span>
-                    <span class="art-au-stat-l">Brands</span>
-                  </div>
-                  <div class="art-au-stat">
-                    <span class="art-au-stat-n grad-anim">20x</span>
-                    <span class="art-au-stat-l">Avg. lift</span>
-                  </div>
-                </div>
-                <div class="art-au-socials-shell">
-                  <div class="art-au-socials">
-                    <a href="https://www.linkedin.com/in/seoshivampro/" target="_blank" rel="noopener" data-cursor="LinkedIn ↗" aria-label="LinkedIn">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.063 2.063 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452z"/></svg>
-                    </a>
-                    <a href="https://www.instagram.com/seoshivam.pro/" target="_blank" rel="noopener" data-cursor="Instagram ↗" aria-label="Instagram">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
-                    </a>
-                    <a href="https://www.threads.com/@seoshivam.pro" target="_blank" rel="noopener" data-cursor="Threads ↗" aria-label="Threads">
-                      <img src="/icons/threads-icon.svg" width="16" height="18" class="art-au-soc-threads" alt="" loading="lazy" decoding="async" />
-                    </a>
-                    <a href="https://substack.com/@seoshivampro" target="_blank" rel="noopener" data-cursor="Substack ↗" aria-label="Substack">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812zM22.539 0H1.46v2.836h21.08z"/></svg>
-                    </a>
-                    <a href="https://www.reddit.com/r/aiseovisibility/" target="_blank" rel="noopener" data-cursor="Reddit ↗" aria-label="Reddit">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.6 0 12 0zm5.7 12.7c.1.3.1.6.1.9 0 3-3.5 5.4-7.8 5.4-4.3 0-7.8-2.4-7.8-5.4 0-.3 0-.6.1-.9-.5-.2-.8-.7-.8-1.3 0-.8.6-1.4 1.4-1.4.4 0 .7.1 1 .4 1.3-.9 3-1.5 5-1.6L9 4.7c0-.1.1-.2.2-.3.1 0 .2 0 .3 0L13 5.2c.2-.4.7-.7 1.2-.7.7 0 1.3.6 1.3 1.3 0 .7-.6 1.3-1.3 1.3-.7 0-1.2-.5-1.3-1.1l-3-.6-.7 3c2 .1 3.7.7 5 1.6.3-.2.6-.4 1-.4.8 0 1.4.6 1.4 1.4-.1.6-.5 1.1-.9 1.3z"/></svg>
-                    </a>
-                  </div>
-                </div>
-                <a href="/contact" class="art-au-cta" data-cursor="Work with me">Work with me ↗</a>
-              </div>
-            </div>
-
-            <!-- Newsletter -->
-            <form class="art-nl-card rv d1" id="sidebarForm" data-mounted-at="0">
-              <label class="art-hp" aria-hidden="true">
-                Leave blank<input type="text" name="website" id="sidebarHoney" tabindex="-1" autocomplete="off" />
-              </label>
-              <div class="art-nl-tag"><span class="adot" style="width:5px;height:5px"></span>Field dispatch / weekly</div>
-              <h2 class="art-nl-h">Keep up with<br /><em class="grad-anim">AEO trends.</em></h2>
-              <p class="art-nl-deck">Get the weekly brief with one actionable insight, one data point, and one thing worth reading. No filler.</p>
-              <div class="art-nl-field">
-                <input type="email" id="sidebarEmail" placeholder="Enter your email" required class="art-nl-inp" autocomplete="email">
-                <button type="submit" class="btn-p art-nl-btn" id="sidebarBtn" data-cursor-skip aria-label="Join newsletter for free"><span id="sidebarBtnTxt">Join free</span></button>
-              </div>
-              <p class="art-nl-msg" id="sidebarMsg" role="status"></p>
-              <p class="art-nl-note">Unsubscribe any time. No hard feelings.</p>
-
-              <div class="art-nl-divider" aria-hidden="true"></div>
-
-              <p class="art-nl-stack-l">You will get my personalized workflows, custom templates, and systems built for:</p>
-              <ul class="art-nl-logos" aria-label="Tools and platforms covered in the newsletter">
-                {nlStackLogos.map((logo) => (
-                  <li>
-                    <span class:list={['art-nl-logo', logo.dark && 'is-dark']}>
-                      <img src={logo.src} width="24" height="24" alt="" loading="lazy" decoding="async" />
-                      <span class="sr-only">{logo.name}</span>
-                    </span>
-                  </li>
+        {toc.length > 0 && (
+          <aside class="ar-toc-col">
+            <nav class="ar-toc" aria-label="On this page">
+              <p class="ar-toc-h">On this page</p>
+              <div class="ar-toc-prog" aria-hidden="true"><span id="artTocProgFill"></span></div>
+              <ul class="ar-toc-list" id="artTocList">
+                {toc.map(h => (
+                  <li><a href={`#${h.slug}`} class="art-toc-link" data-toc={h.slug}>{h.text}</a></li>
                 ))}
               </ul>
-
-              <blockquote class="art-nl-quote">
-                <p>My favorite marketing newsletter is <a href="https://www.searchenginejournal.com/" target="_blank" rel="noopener noreferrer">Search Engine Journal (SEJ)</a>. This brief is built in the same spirit: practical, specific, and worth your time.</p>
-              </blockquote>
-            </form>
-
+            </nav>
           </aside>
+        )}
 
-        </div>
+        <div class="ar-body">
+          <div class="prose art-prose" id="artProse">
+            <Content />
+          </div>
 
-        <!-- ──────── RELATED ──────── -->
-        {related.length > 0 && (
-          <section class="art-related rv">
-            <div class="hair left">CONTINUE READING / RELATED IN {catLabels[post.data.category]?.toUpperCase() || ''}</div>
-            <h2 class="art-related-h">Keep going.<br><em class="grad-anim">More on this topic.</em></h2>
-            <div class="art-related-grid">
-              {related.map((p) => (
-                <a href={`/insights/${p.id}`} class="art-related-card" data-cursor="Read article">
-                  <div class="ic-cover art-related-cover">
-                    <div class="ic-cover-grid"></div>
-                    <div class="ic-cover-grain"></div>
-                    <div class="ic-cover-top">
-                      <span class="ic-cover-logo">
-                        <span class="iccl-1">seo</span><span class="iccl-2">shivam</span><span class="iccl-3">.pro</span>
-                      </span>
-                    </div>
-                    <h3 class="ic-cover-title art-related-title">{p.data.title}</h3>
-                    <div class="ic-cover-bottom">
-                      <span class="ic-cover-meta">{fmtDate(p.data.pubDate)} <span class="ic-cover-dot"></span> {p.data.readTime}</span>
-                    </div>
-                  </div>
-                  <p class="art-related-desc">{p.data.description}</p>
+          {postFaqs.length > 0 && (
+            <section class="ar-faq" id="faq" aria-labelledby="arFaqH">
+              <h2 class="sx-h2 ar-h2" id="arFaqH">Common questions,<br><span>direct answers.</span></h2>
+              <div class="ar-faq-list">
+                {postFaqs.map((f, i) => (
+                  <details class="ar-faq-item" open={i === 0}>
+                    <summary>
+                      <span>{f.q}</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+                    </summary>
+                    <p>{f.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+
+          <section class="ar-ai" aria-labelledby="arAiH">
+            <h2 class="ar-ai-h" id="arAiH">Summarise this article using AI</h2>
+            <p class="ar-ai-sub">Pick your engine. It opens in a new tab with the prompt typed in.</p>
+            <div class="ar-ai-grid">
+              {engines.map(e => (
+                <a class={`ar-ai-key${e.dark ? ' is-dark' : ''}`} href={e.href} target="_blank" rel="noopener">
+                  <img src={e.icon} width="20" height="20" alt="" loading="lazy" decoding="async" />
+                  <span>{e.label}<span class="sx-sr"> (opens in a new tab)</span></span>
+                  <svg class="ar-ai-out" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3h7v7M13 3 4 12" /></svg>
                 </a>
               ))}
             </div>
           </section>
-        )}
 
+          <section class="ar-end" aria-labelledby="arEndH">
+            <h2 class="sx-h2 ar-h2" id="arEndH">Want this strategy<br><span>applied to your site?</span></h2>
+            <p class="ar-end-deck">Send your URL. Get a 1-page AI visibility breakdown within one working day. Specific gaps, priority fixes, no boilerplate.</p>
+            <div class="sx-actions">
+              <a href="/contact" class="hb hb-ink">Get the free audit</a>
+              <a href="/work" class="sx-textlink">See real results</a>
+            </div>
+            <div class="ar-author">
+              <img src="/images/shivam-attri-guide-192.webp" width="64" height="64" alt="Shivam Attri" loading="lazy" decoding="async">
+              <div>
+                <p class="ar-author-n"><a href="/about">Shivam Attri</a><span>AEO Specialist, SEO Strategist</span></p>
+                <p class="ar-author-bio">I'm an AEO specialist and SEO strategist with seven years in search, working on AI visibility since 2022. I've shipped 150+ websites and 50+ landing pages, and gotten brands named by ChatGPT, Perplexity, Gemini, and Google AI Overviews across the US, UK, EU, and Australia. My work runs from entity and schema architecture to answer-first content and AI-visible web design, for brands in logistics, health tech, ecommerce, manufacturing, and more.</p>
+              </div>
+            </div>
+            <div class="ar-social"><SocialLinks id="arSocH" /></div>
+          </section>
+
+          <form class="ar-nl" id="sidebarForm" data-mounted-at="0" aria-labelledby="arNlH">
+            <label class="ar-hp" aria-hidden="true">
+              Leave blank<input type="text" name="website" id="sidebarHoney" tabindex="-1" autocomplete="off" />
+            </label>
+            <div class="ar-nl-from">
+              <img src="/images/shivam-attri-guide-96.webp" width="40" height="40" alt="" loading="lazy" decoding="async">
+              <p><b>The AEO brief</b><span>Weekly, from Shivam Attri</span></p>
+            </div>
+            <h2 class="ar-nl-h" id="arNlH">Keep up with<br><span>AEO trends.</span></h2>
+            <p class="ar-nl-deck">Get the weekly brief with one actionable insight, one data point, and one thing worth reading. No filler.</p>
+            <div class="ar-nl-field">
+              <svg class="ar-nl-at" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>
+              <input type="email" id="sidebarEmail" placeholder="you@company.com" required autocomplete="email" aria-label="Email address">
+              <button type="submit" class="hb hb-ink" id="sidebarBtn"><span id="sidebarBtnTxt">Join free</span></button>
+            </div>
+            <p class="art-nl-msg" id="sidebarMsg" role="status"></p>
+            <p class="ar-nl-note">Unsubscribe any time. No hard feelings.</p>
+          </form>
+        </div>
       </div>
+
+      {related.length > 0 && (
+        <section class="sx-sec ar-related" aria-labelledby="arRelH">
+          <div class="sx-wrap">
+            <div class="sx-head"><h2 class="sx-h2" id="arRelH">Keep going.<br><span>More on {catLabel}.</span></h2></div>
+            <ol class="bx-rows">
+              {related.map(p => (
+                <li class="bx-row">
+                  <a class="bx-post" href={`/insights/${p.id}`}>
+                    <span class="bx-cat">{catLabels[p.data.category]}</span>
+                    <span class="bx-body">
+                      <span class="bx-title">{p.data.title}</span>
+                      <span class="bx-desc">{p.data.description}</span>
+                    </span>
+                    <span class="bx-when"><span>{fmtShort(p.data.updatedDate || p.data.pubDate)}</span> <span>{p.data.readTime} read</span></span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      )}
     </article>
   </main>
   <Footer />
 
-  <style>
-  /* ════════════════════════════════════════════════════════════
-     ARTICLE READING PROGRESS BAR
-     ════════════════════════════════════════════════════════════ */
-  .art-prog{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ag);z-index:90;transition:width .12s linear;box-shadow:0 0 12px rgba(79,142,247,.45)}
-
-  /* ════════════════════════════════════════════════════════════
-     QUICK RECAP BLOCK
-     ════════════════════════════════════════════════════════════ */
-  .art-recap{
-    position:relative;
-    max-width:880px;
-    margin:0 auto 52px;
-    padding:36px 40px;
-    border-radius:20px;
-    background:var(--s1);
-    border:1px solid var(--bd);
-    overflow:hidden;
-  }
-  .art-recap::before{
-    content:'';
-    position:absolute;
-    inset:-1px;
-    border-radius:20px;
-    padding:1px;
-    background:linear-gradient(135deg,rgba(79,142,247,.5) 0%,rgba(26,58,143,.25) 50%,transparent 100%);
-    -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-    -webkit-mask-composite:xor;
-    mask-composite:exclude;
-    pointer-events:none;
-  }
-  .art-recap-glow{
-    position:absolute;
-    top:-60px;left:-60px;
-    width:260px;height:260px;
-    background:radial-gradient(ellipse,rgba(79,142,247,.08) 0%,transparent 70%);
-    pointer-events:none;
-  }
-  .art-recap-head{
-    display:flex;align-items:center;gap:16px;
-    margin-bottom:28px;
-    padding-bottom:20px;
-    border-bottom:1px solid var(--bd);
-  }
-  .art-recap-eyebrow{
-    display:inline-flex;align-items:center;gap:7px;
-    font-family:var(--fm);font-size:9px;font-weight:600;
-    letter-spacing:.2em;text-transform:uppercase;
-    color:var(--ac);
-    background:var(--agl);
-    border:1px solid rgba(79,142,247,.24);
-    border-radius:4px;padding:6px 12px;
-    flex-shrink:0;
-  }
-  .art-recap-eyebrow svg{flex-shrink:0}
-  .art-recap-sub{
-    font-family:var(--fm);font-size:10px;
-    letter-spacing:.06em;text-transform:uppercase;
-    color:var(--wm);
-  }
-  .art-recap-list{
-    list-style:none;
-    display:flex;flex-direction:column;gap:0;
-    margin:0;padding:0;
-  }
-  .art-recap-item{
-    display:grid;
-    grid-template-columns:48px 1fr;
-    gap:0 20px;
-    align-items:start;
-    padding:18px 0;
-    border-bottom:1px solid var(--bds);
-    position:relative;
-  }
-  .art-recap-item:last-child{border-bottom:none;padding-bottom:0}
-  .art-recap-item:first-child{padding-top:0}
-  .art-recap-num{
-    font-family:var(--fm);font-size:11px;font-weight:600;
-    letter-spacing:.12em;text-transform:uppercase;
-    color:var(--ac);
-    padding-top:2px;
-  }
-  .art-recap-text{
-    font-family:var(--fu);font-size:15px;font-weight:500;
-    line-height:1.65;letter-spacing:-.005em;
-    color:var(--w);
-  }
-  /* Light mode overrides */
-  html.light .art-recap{background:var(--s2);border-color:var(--bd)}
-  html.light .art-recap::before{background:linear-gradient(135deg,rgba(43,91,224,.4) 0%,rgba(26,58,143,.2) 50%,transparent 100%)}
-  @media(max-width:640px){
-    .art-recap{padding:24px 20px}
-    .art-recap-head{flex-direction:column;align-items:flex-start;gap:10px}
-    .art-recap-item{grid-template-columns:36px 1fr;gap:0 12px}
-  }
-
-  /* ════════════════════════════════════════════════════════════
-     HEADER
-     ════════════════════════════════════════════════════════════ */
-  .art-wrap{padding:130px 0 80px;position:relative;z-index:1}
-  .art-hdr{max-width:880px;margin:0 auto 48px}
-
-  .art-bc{display:flex;align-items:center;gap:8px;font-family:var(--fm);font-size:10px;letter-spacing:.1em;color:var(--wm);margin-bottom:28px;flex-wrap:wrap}
-  .art-bc a{color:var(--wm);text-decoration:none;transition:color .2s;text-transform:uppercase}
-  .art-bc a:hover{color:var(--ac)}
-  .art-bc svg{color:var(--bd);flex-shrink:0}
-  .art-bc-cur{color:var(--ac);text-transform:uppercase;font-weight:500}
-
-  .art-meta-strip{display:flex;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
-  .art-cat{font-family:var(--fm);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);background:var(--agl);border:1px solid rgba(79,142,247,.24);border-radius:4px;padding:5px 10px;font-weight:600}
-  .art-meta-dot{width:3px;height:3px;border-radius:50%;background:var(--bd)}
-  .art-date,.art-read,.art-updated{font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--wm);display:inline-flex;align-items:center;gap:6px}
-
-  .art-title{
-    font-family:var(--fd);
-    font-size:clamp(34px,5.4vw,72px);
-    font-weight:700;line-height:.98;letter-spacing:-.022em;
-    color:var(--w);margin:0 0 24px;font-synthesis-style:none}
-
-  /* TL;DR / direct answer (no label - clean for AI extraction) */
-  .art-lead{
-    font-family:var(--fu);
-    font-size:clamp(17px,1.7vw,21px);
-    font-weight:400;
-    color:var(--wd);
-    line-height:1.55;
-    margin:0 0 36px;
-    max-width:760px;
-    border-left:2px solid var(--ac);
-    padding-left:20px;
-  }
-
-  /* Byline */
-  .art-byline{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:18px 0;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);flex-wrap:wrap;margin-bottom:36px}
-  .art-by-l{display:flex;align-items:center;gap:14px}
-  .art-by-av{width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--s3);flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1px solid var(--bd);position:relative}
-  .art-by-av img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-  .art-by-fb{display:none;font-family:var(--fu);font-size:13px;font-weight:700;color:#fff;align-items:center;justify-content:center;width:100%;height:100%;background:var(--ag)}
-  .art-by-name{font-family:var(--fu);font-size:14px;font-weight:600;color:var(--w)}
-  .art-by-name a{color:var(--w);text-decoration:none;transition:color .2s}
-  .art-by-name a:hover{color:var(--ac)}
-  .art-by-role{font-family:var(--fm);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--wm);margin-top:2px}
-  .art-by-r{display:flex;align-items:center;gap:8px}
-  .art-share-btn{
-    display:inline-flex;align-items:center;gap:6px;
-    font-family:var(--fm);font-size:10px;letter-spacing:.08em;text-transform:uppercase;
-    color:var(--wd);
-    background:transparent;
-    border:1px solid var(--bd);
-    border-radius:999px;
-    padding:7px 12px;
-    cursor:pointer;
-    transition:color .2s,border-color .2s,background .2s;
-    text-decoration:none;
-  }
-  .art-share-btn:hover{color:var(--ac);border-color:rgba(79,142,247,.5);background:var(--agl)}
-  .art-share-btn.copied{color:var(--green);border-color:rgba(34,197,94,.5)}
-
-  /* Featured cover */
-  .art-cover-wrap{margin:0 0 0}
-  .art-cover{aspect-ratio:21/9;min-height:300px;padding:36px 44px;border-radius:18px}
-  .art-cover-title{max-width:680px}
-
-  /* ════════════════════════════════════════════════════════════
-     LAYOUT: 3 COLUMNS (TOC | CONTENT | AUTHOR)
-     ════════════════════════════════════════════════════════════ */
-  .art-wrap > .container{max-width:1280px}
-  .art-layout{
-    display:grid;
-    grid-template-columns:200px minmax(0, 1fr) 300px;
-    gap:48px;
-    margin:64px 0 80px;
-    align-items:start;
-  }
-
-  /* ─── LEFT: TOC ─── */
-  .art-toc-col{position:sticky;top:96px;align-self:start}
-  .art-toc{
-    border-left:1px solid var(--bd);
-    padding-left:20px;
-  }
-  .art-toc-hdr{display:flex;align-items:center;gap:8px;margin-bottom:14px}
-  .art-toc-icon{color:var(--ac);display:inline-flex}
-  .art-toc-title{font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
-  .art-toc-prog{height:1px;background:var(--bd);margin-bottom:18px;position:relative;overflow:hidden}
-  .art-toc-prog-fill{height:100%;width:0;background:var(--ag);transition:width .25s ease}
-  .art-toc-list{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:2px}
-  .art-toc-link{
-    display:flex;align-items:flex-start;gap:10px;
-    padding:8px 0;
-    text-decoration:none;
-    transition:color .2s,padding-left .35s cubic-bezier(.16,1,.3,1);
-    border-left:1px solid transparent;
-    margin-left:-21px;padding-left:21px;
-  }
-  .art-toc-num{font-family:var(--fm);font-size:9px;letter-spacing:.08em;color:var(--wm);font-variant-numeric:tabular-nums;flex-shrink:0;line-height:1.5;padding-top:2px}
-  .art-toc-text{font-family:var(--fu);font-size:13px;color:var(--wd);line-height:1.4;font-weight:500;transition:color .2s}
-  .art-toc-link:hover .art-toc-text{color:var(--w)}
-  .art-toc-link.is-active{border-left-color:var(--ac)}
-  .art-toc-link.is-active .art-toc-text{color:var(--ac)}
-  .art-toc-link.is-active .art-toc-num{color:var(--ac)}
-
-  /* ─── MIDDLE: prose column — markdown styles live in insights-prose.css (#artProse) ─── */
-  .art-content-col{min-width:0}
-
-  /* ════════════════════════════════════════════════════════════
-     INLINE CTA (mid/end of article)
-     ════════════════════════════════════════════════════════════ */
-  .art-cta{
-    margin:64px 0 36px;
-    padding:44px 48px;
-    background:linear-gradient(135deg, var(--s1) 0%, var(--s2) 100%);
-    border:1px solid var(--bd);
-    border-radius:20px;
-    display:grid;
-    grid-template-columns:1fr auto;
-    gap:48px;align-items:center;
-    position:relative;overflow:hidden;
-  }
-  .art-cta::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 50% 80% at 100% 0%, rgba(79,142,247,.14) 0%, transparent 60%);
-  }
-  .art-cta-l{position:relative;min-width:0}
-  .art-cta-h{
-    font-family:var(--fd);
-    font-size:clamp(22px,2.4vw,32px);
-    font-weight:700;color:var(--w);
-    line-height:1.1;letter-spacing:-.018em;
-    margin:14px 0 10px;font-synthesis-style:none}
-  .art-cta-h em{font-style:italic}
-  .art-cta-sub{font-family:var(--fu);font-size:14px;color:var(--wd);line-height:1.65;margin:0;max-width:440px}
-  .art-cta-r{position:relative;display:flex;flex-direction:column;gap:10px;flex-shrink:0}
-
-  /* ════════════════════════════════════════════════════════════
-     AI SUMMARISE BLOCK
-     ════════════════════════════════════════════════════════════ */
-  .art-ai{
-    margin:36px 0;
-    padding:40px 44px;
-    background:var(--s1);
-    border:1px solid var(--bd);
-    border-radius:20px;
-    position:relative;overflow:hidden;
-  }
-  .art-ai::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:
-      radial-gradient(ellipse 60% 80% at 0% 0%, rgba(79,142,247,.10) 0%, transparent 55%),
-      radial-gradient(ellipse 50% 70% at 100% 100%, rgba(26,58,143,.08) 0%, transparent 55%);
-  }
-  .art-ai-hdr{position:relative;margin-bottom:26px}
-  .art-ai-h{font-family:var(--fu);font-size:clamp(20px,2.1vw,24px);font-weight:700;color:var(--w);letter-spacing:-.018em;margin:0 0 8px;line-height:1.25}
-  .art-ai-sub{font-family:var(--fu);font-size:13.5px;color:var(--wm);margin:0;line-height:1.5}
-  .art-ai-grid{
-    position:relative;
-    display:grid;
-    grid-template-columns:repeat(3, minmax(0, 1fr));
-    gap:14px;
-    margin-bottom:24px;
-  }
-  .art-ai-tile{
-    display:flex;align-items:center;gap:14px;
-    padding:16px 18px;
-    background:var(--s2);
-    border:1px solid var(--bd);
-    border-radius:12px;
-    text-decoration:none;
-    transition:border-color .25s,transform .35s cubic-bezier(.16,1,.3,1),background .25s;
-  }
-  .art-ai-tile:hover{border-color:rgba(79,142,247,.55);transform:translateY(-2px);background:var(--agl)}
-  .art-ai-tile-ico{
-    width:38px;height:38px;border-radius:10px;
-    display:flex;align-items:center;justify-content:center;
-    background:var(--s1);
-    border:1px solid var(--bd);
-    flex-shrink:0;
-  }
-  .art-ai-tile-ico img{width:22px;height:22px;display:block}
-  .art-ai-tile-fb{font-family:var(--fm);font-size:9px;font-weight:600;color:var(--ac);letter-spacing:.04em}
-  .art-ai-tile.is-dark .art-ai-tile-ico{background:#0a0a0a;border-color:#222}
-  .art-ai-tile.is-dark img{filter:invert(0)}
-  html:not(.light) .art-ai-tile.is-dark img{filter:invert(1)}
-  .art-ai-tile-l{font-family:var(--fu);font-size:14px;font-weight:600;color:var(--w);line-height:1.25;letter-spacing:-.005em}
-
-  .art-ai-pri{
-    position:relative;
-    display:inline-flex;align-items:center;gap:8px;
-    font-family:var(--fu);font-size:13px;font-weight:600;
-    color:#fff;
-    background:var(--ag);background-size:200% 100%;
-    border-radius:999px;padding:11px 20px;
-    text-decoration:none;
-    animation:artAuCtaShift 6s linear infinite;
-    transition:transform .3s;
-  }
-  .art-ai-pri:hover{transform:translateY(-2px)}
-
-  /* ════════════════════════════════════════════════════════════
-     RIGHT SIDEBAR
-     ════════════════════════════════════════════════════════════ */
-  .art-side-col{position:sticky;top:96px;align-self:start;display:flex;flex-direction:column;gap:18px}
-
-  /* Author card: same shell as .art-nl-card so it reads as one sidebar system */
-  @keyframes artAuCtaShift{
-    0%{background-position:0% 50%}
-    100%{background-position:100% 50%}
-  }
-  @keyframes artAuHeroSweep{
-    0%,100%{opacity:.28;transform:translateX(-8%) skewX(-12deg)}
-    50%{opacity:.42;transform:translateX(18%) skewX(-12deg)}
-  }
-
-  .art-au-card{
-    border-radius:16px;
-    overflow:hidden;
-    position:relative;
-    background:var(--s1);
-    border:1px solid var(--bd);
-    min-width:0;
-  }
-
-  .art-au-hero{
-    height:56px;
-    position:relative;
-    overflow:hidden;
-    border-bottom:1px solid var(--bd);
-    background:var(--s2);
-  }
-  .art-au-hero-sweep{
-    position:absolute;
-    inset:-40% -20%;
-    background:linear-gradient(105deg,transparent 0%,rgba(79,142,247,.12) 45%,rgba(123,174,255,.08) 55%,transparent 100%);
-    animation:artAuHeroSweep 9s ease-in-out infinite;
-    pointer-events:none;
-  }
-
-  .art-au-body{
-    padding:0 clamp(16px,3.5vw,20px) clamp(18px,3.5vw,22px);
-    text-align:center;
-    position:relative;
-  }
-
-  .art-au-pic-ring{
-    width:80px;
-    height:80px;
-    margin:-40px auto 0;
-    padding:2px;
-    border-radius:50%;
-    box-sizing:border-box;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    background:var(--s1);
-    border:1px solid var(--bd);
-    box-shadow:0 0 0 1px rgba(79,142,247,.12);
-  }
-
-  .art-au-pic{
-    width:100%;
-    height:100%;
-    border-radius:50%;
-    overflow:hidden;
-    background:var(--s3);
-    box-sizing:border-box;
-    position:relative;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .art-au-pic img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-  .art-au-pic-fb{display:none;font-family:var(--fu);font-size:20px;font-weight:700;color:#fff;align-items:center;justify-content:center;width:100%;height:100%;background:var(--ag)}
-
-  .art-au-intro{margin-top:12px;margin-bottom:2px}
-  .art-au-name{
-    font-family:var(--fd),serif;
-    font-size:clamp(21px,2.2vw,24px);
-    font-weight:700;
-    color:var(--w);
-    letter-spacing:-.02em;
-    line-height:1.1;font-synthesis-style:none}
-  .art-au-role{
-    font-family:var(--fm),monospace;
-    font-size:9px;
-    font-weight:600;
-    letter-spacing:.16em;
-    text-transform:uppercase;
-    color:var(--ac);
-    margin-top:8px;
-  }
-  .art-au-bio{
-    font-family:var(--fu),sans-serif;
-    font-size:13px;
-    color:var(--wd);
-    line-height:1.65;
-    margin:12px 0 14px;
-    text-align:center;
-    text-wrap:pretty;
-  }
-
-  .art-au-stats{
-    display:grid;
-    grid-template-columns:repeat(3,minmax(0,1fr));
-    gap:6px;
-    margin-bottom:12px;
-  }
-  .art-au-stat{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:4px;
-    padding:8px 4px;
-    border-radius:12px;
-    background:var(--s2);
-    border:1px solid var(--bd);
-    transition:border-color .2s,background .2s;
-  }
-  .art-au-stat:hover{
-    border-color:rgba(79,142,247,.3);
-    background:var(--agl);
-  }
-  html.light .art-au-stat:hover{
-    border-color:rgba(43,91,224,.24);
-  }
-  .art-au-stat-n{
-    font-family:var(--fd),serif;
-    font-size:clamp(17px,2vw,20px);
-    font-weight:700;
-    
-    line-height:1;
-    letter-spacing:-.02em;font-synthesis-style:none}
-  .art-au-stat-l{
-    font-family:var(--fu),sans-serif;
-    font-size:8px;
-    font-weight:600;
-    letter-spacing:.06em;
-    text-transform:uppercase;
-    color:var(--wm);
-  }
-
-  .art-au-socials-shell{
-    padding:6px 4px;
-    border-radius:12px;
-    background:var(--s2);
-    border:1px solid var(--bd);
-    margin-bottom:12px;
-  }
-  .art-au-socials{
-    display:flex;
-    flex-wrap:nowrap;
-    align-items:center;
-    justify-content:stretch;
-    gap:4px;
-    width:100%;
-  }
-  .art-au-socials a{
-    flex:1 1 0;
-    min-width:0;
-    height:36px;
-    border-radius:10px;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    color:var(--wd);
-    background:var(--s1);
-    border:1px solid var(--bd);
-    transition:color .2s,border-color .2s,background .2s;
-    text-decoration:none;
-  }
-  .art-au-socials a:hover{
-    color:var(--ac);
-    border-color:rgba(79,142,247,.4);
-    background:var(--agl);
-  }
-  .art-au-socials a svg{flex-shrink:0}
-  .art-au-soc-threads{
-    width:15px;
-    height:auto;
-    max-height:17px;
-    display:block;
-    object-fit:contain;
-    filter:invert(1) brightness(1.05);
-    opacity:.88;
-  }
-  html.light .art-au-soc-threads{
-    filter:none;
-    opacity:.82;
-  }
-  .art-au-socials a:hover .art-au-soc-threads{
-    filter:invert(1) brightness(1.2);
-    opacity:1;
-  }
-  html.light .art-au-socials a:hover .art-au-soc-threads{
-    filter:none;
-    opacity:1;
-  }
-
-  .art-au-cta{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    width:100%;
-    box-sizing:border-box;
-    font-family:var(--fu),sans-serif;
-    font-size:13px;
-    font-weight:700;
-    padding:12px 16px;
-    border-radius:999px;
-    color:#fff;
-    text-decoration:none;
-    background:var(--ag);
-    background-size:220% 100%;
-    animation:artAuCtaShift 6s linear infinite;
-    transition:filter .25s,box-shadow .25s;
-    box-shadow:0 4px 18px rgba(79,142,247,.2);
-  }
-  .art-au-cta:hover{
-    filter:brightness(1.05);
-    box-shadow:0 6px 22px rgba(79,142,247,.26);
-  }
-  .art-au-cta:focus-visible{
-    outline:2px solid var(--ac);
-    outline-offset:3px;
-  }
-  .art-au-socials a:focus-visible{
-    outline:2px solid var(--ac);
-    outline-offset:2px;
-  }
-
-  @media (prefers-reduced-motion:reduce){
-    .art-au-hero-sweep{animation:none;opacity:.2}
-    .art-au-cta,.art-ai-pri{animation:none;background-size:100% 100%}
-  }
-
-  /* Sidebar newsletter */
-  .art-nl-card{
-    background:var(--s1);
-    border:1px solid var(--bd);
-    border-radius:16px;
-    padding:22px 20px;
-    display:flex;
-    flex-direction:column;
-    gap:12px;
-  }
-  .art-nl-tag{
-    font-family:var(--fm);
-    font-size:9px;
-    letter-spacing:.14em;
-    text-transform:uppercase;
-    color:var(--ac);
-    display:flex;
-    align-items:center;
-    gap:7px;
-    margin:0;
-  }
-  .art-nl-h{
-    font-family:var(--fd);
-    font-size:clamp(22px,2.2vw,28px);
-    font-weight:700;
-    line-height:1.08;
-    letter-spacing:-.02em;
-    color:var(--w);
-    margin:0;font-synthesis-style:none}
-  .art-nl-h em{font-style:italic}
-  .art-nl-deck{
-    font-family:var(--fu);
-    font-size:13px;
-    line-height:1.65;
-    color:var(--wd);
-    margin:0;
-  }
-  .art-nl-field{
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    margin-top:2px;
-  }
-  .art-nl-inp{
-    width:100%;
-    box-sizing:border-box;
-    background:var(--s2);
-    border:1px solid var(--bd);
-    border-radius:10px;
-    padding:12px 14px;
-    font-family:var(--fu);
-    font-size:13px;
-    color:var(--w);
-    outline:none;
-    transition:border-color .2s, background .2s;
-  }
-  .art-nl-inp::placeholder{color:var(--wm)}
-  .art-nl-inp:focus{border-color:var(--ac);background:var(--s3)}
-  .art-nl-btn{
-    width:100%;
-    justify-content:center;
-    font-size:13px;
-    padding:12px 16px;
-  }
-  .art-nl-msg{
-    font-family:var(--fm);
-    font-size:9px;
-    letter-spacing:.06em;
-    color:var(--wm);
-    margin:0;
-    min-height:14px;
-  }
-  .art-nl-msg.ok{color:var(--green)}
-  .art-nl-msg.err{color:#EF4444}
-  .art-nl-note{
-    font-family:var(--fm);
-    font-size:9px;
-    letter-spacing:.1em;
-    text-transform:uppercase;
-    color:var(--wm);
-    margin:0;
-  }
-  .art-nl-divider{
-    height:1px;
-    background:var(--bd);
-    margin:4px 0 2px;
-  }
-  .art-nl-stack-l{
-    font-family:var(--fu);
-    font-size:12px;
-    line-height:1.55;
-    color:var(--wd);
-    margin:0;
-  }
-  .art-nl-logos{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:grid;
-    grid-template-columns:repeat(4, minmax(0, 1fr));
-    gap:8px;
-  }
-  .art-nl-logo{
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    aspect-ratio:1;
-    border-radius:10px;
-    border:1px solid var(--bd);
-    background:var(--s2);
-    padding:10px;
-    transition:border-color .2s, transform .3s cubic-bezier(.16,1,.3,1);
-  }
-  .art-nl-logo:hover{
-    border-color:rgba(79,142,247,.45);
-    transform:translateY(-2px);
-  }
-  .art-nl-logo img{
-    width:24px;
-    height:24px;
-    object-fit:contain;
-    display:block;
-  }
-  .art-nl-logo.is-dark img{
-    filter:brightness(0) invert(1);
-    opacity:.9;
-  }
-  html.light .art-nl-logo.is-dark img{
-    filter:none;
-    opacity:.88;
-  }
-  .art-nl-quote{
-    margin:0;
-    padding:14px 0 0;
-    border-top:1px solid var(--bd);
-  }
-  .art-nl-quote p{
-    font-family:var(--fd);
-    
-    font-size:14px;
-    line-height:1.55;
-    color:var(--wd);
-    margin:0;font-weight:500;font-synthesis-style:none}
-  .art-nl-quote a{
-    color:var(--ac);
-    text-decoration:underline;
-    text-underline-offset:3px;
-    text-decoration-color:rgba(79,142,247,.45);
-  }
-  .art-nl-quote a:hover{color:#B8D4FF}
-  .sr-only{
-    position:absolute;
-    width:1px;
-    height:1px;
-    padding:0;
-    margin:-1px;
-    overflow:hidden;
-    clip:rect(0,0,0,0);
-    white-space:nowrap;
-    border:0;
-  }
-
-  /* ════════════════════════════════════════════════════════════
-     RELATED
-     ════════════════════════════════════════════════════════════ */
-  .art-related{margin-top:80px;padding-top:60px;border-top:1px solid var(--bd)}
-  .art-related-h{font-family:var(--fd);font-size:clamp(28px,3.5vw,46px);font-weight:700;line-height:1;letter-spacing:-.022em;color:var(--w);margin:14px 0 32px;font-synthesis-style:none}
-  .art-related-h em{font-style:italic}
-  .art-related-grid{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:24px}
-  .art-related-card{display:flex;flex-direction:column;gap:14px;text-decoration:none;color:inherit}
-  .art-related-cover{aspect-ratio:5/4;padding:20px 22px;border-radius:14px;transition:transform .55s cubic-bezier(.16,1,.3,1)}
-  .art-related-card:hover .art-related-cover{transform:translateY(-3px)}
-  .art-related-title{font-size:clamp(18px,1.6vw,22px);max-width:none}
-  .art-related-desc{font-family:var(--fu);font-size:13px;color:var(--wd);line-height:1.6;margin:0}
-
-  /* ════════════════════════════════════════════════════════════
-     RESPONSIVE
-     ════════════════════════════════════════════════════════════ */
-  @media(max-width:1200px){
-    .art-layout{grid-template-columns:180px minmax(0, 1fr) 280px;gap:40px}
-  }
-  @media(max-width:1024px){
-    .art-layout{grid-template-columns:minmax(0, 1fr) 280px;gap:48px}
-    .art-toc-col{display:none}
-  }
-  @media(max-width:820px){
-    .art-layout{grid-template-columns:1fr;gap:40px}
-    .art-side-col{position:static;flex-direction:row;flex-wrap:wrap;gap:16px}
-    .art-au-card,.art-nl-card{flex:1 1 280px}
-    .art-cta{grid-template-columns:1fr;padding:32px;gap:28px}
-    .art-cta-r{flex-direction:row;flex-wrap:wrap}
-    .art-ai{padding:32px}
-    .art-ai-grid{grid-template-columns:repeat(2,1fr);gap:12px}
-    .art-related-grid{grid-template-columns:1fr;gap:24px}
-    .art-cover-wrap{overflow-x:clip}
-    .art-cover{
-      width:100%;
-      max-width:100%;
-      min-width:0;
-      box-sizing:border-box;
-      aspect-ratio:4/3;
-      min-height:0;
-      padding:22px 18px;
-    }
-    .art-cover-title{max-width:100%;overflow-wrap:anywhere;word-break:break-word}
-  }
-  @media(max-width:540px){
-    .art-wrap{padding:110px 0 60px}
-    .art-byline{flex-direction:column;align-items:flex-start;gap:14px}
-    .art-by-r{width:100%;justify-content:flex-start}
-    .art-ai{padding:24px}
-    .art-ai-grid{grid-template-columns:1fr}
-    .art-cta{padding:24px}
-    .art-cta-r{flex-direction:column;align-items:stretch}
-    .art-cta-r .btn-p,.art-cta-r .btn-s{width:100%;justify-content:center}
-    .art-side-col{flex-direction:column}
-    /* In a column the tablet rule's flex-basis:280px becomes a fixed HEIGHT and
-       clips the author/newsletter cards (stats, socials, and the Work-with-me
-       button get sliced off). Reset to auto so each card grows to its content. */
-    .art-au-card,.art-nl-card{flex:0 0 auto}
-    .art-cover{aspect-ratio:3/4;padding:18px 14px;border-radius:14px}
-  }
-
-  /* ════════════════════════════════════════════════════════════
-     FAQ ACCORDION (article footer)
-     ════════════════════════════════════════════════════════════ */
-  .art-faq{
-    margin:48px 0 32px;
-    padding:40px 44px;
-    background:linear-gradient(180deg, var(--s1) 0%, rgba(15,15,15,.6) 100%);
-    border:1px solid var(--bd);
-    border-radius:20px;
-    position:relative;overflow:hidden;
-  }
-  .art-faq::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 50% 70% at 100% 0%, rgba(79,142,247,.08) 0%, transparent 60%);
-  }
-  .art-faq-hdr{position:relative;display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
-  .art-faq-h{
-    font-family:var(--fd);
-    font-size:clamp(28px,3.2vw,42px);
-    font-weight:700;line-height:1.05;letter-spacing:-.02em;
-    color:var(--w);margin:0;font-synthesis-style:none}
-  .art-faq-h em{font-style:italic}
-  .art-faq-deck{
-    font-family:var(--fu);font-size:14px;color:var(--wd);
-    line-height:1.7;margin:0;max-width:560px;
-  }
-
-  .art-faq-list{position:relative;display:flex;flex-direction:column;gap:10px}
-  .art-faq-item{
-    background:var(--s2);
-    border:1px solid var(--bd);
-    border-radius:12px;
-    overflow:hidden;
-    transition:border-color .25s, background .25s;
-  }
-  .art-faq-item:hover{border-color:rgba(79,142,247,.35)}
-  .art-faq-item[open]{border-color:rgba(79,142,247,.45);background:var(--agl)}
-
-  .art-faq-q{
-    list-style:none;cursor:pointer;
-    display:grid;
-    grid-template-columns:38px 1fr 24px;
-    gap:16px;align-items:center;
-    padding:18px 22px;
-    font-family:var(--fu);font-size:16px;font-weight:600;
-    color:var(--w);letter-spacing:-.012em;
-    line-height:1.4;
-    user-select:none;
-  }
-  .art-faq-q::-webkit-details-marker{display:none}
-  .art-faq-num{
-    font-family:var(--fd);font-size:22px;font-weight:500;
-    line-height:1;letter-spacing:-.02em;
-    color:var(--ac);
-    background:var(--agl);
-    border:1px solid rgba(79,142,247,.24);
-    border-radius:6px;
-    padding:5px 0;
-    text-align:center;
-    align-self:start;margin-top:1px;
-    transition:background .25s;font-synthesis-style:none}
-  .art-faq-item[open] .art-faq-num{background:rgba(79,142,247,.18);border-color:rgba(79,142,247,.4)}
-  .art-faq-icon{
-    width:28px;height:28px;border-radius:999px;
-    background:var(--s3);
-    border:1px solid var(--bd);
-    display:flex;align-items:center;justify-content:center;
-    color:var(--ac);
-    transition:transform .35s cubic-bezier(.16,1,.3,1), background .25s, border-color .25s;
-    align-self:center;
-  }
-  .art-faq-item[open] .art-faq-icon{
-    transform:rotate(45deg);
-    background:var(--ac);
-    border-color:var(--ac);
-    color:#fff;
-  }
-  .art-faq-a{
-    padding:0 22px 22px 76px;
-    border-top:1px solid var(--bd);
-    margin-top:0;
-  }
-  .art-faq-item[open] .art-faq-a{padding-top:18px}
-  .art-faq-a p{
-    font-family:var(--fu);font-size:14.5px;
-    color:var(--wd);
-    line-height:1.75;
-    margin:0;
-  }
-
-  @media(max-width:640px){
-    .art-faq{padding:28px 22px}
-    .art-faq-q{grid-template-columns:32px 1fr 22px;gap:12px;padding:14px 16px;font-size:14.5px}
-    .art-faq-num{font-size:18px}
-    .art-faq-a{padding:0 16px 18px 60px}
-  }
-
-  /* Honeypot off-screen */
-  .art-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
-  </style>
-
   <style is:global>
-  /* Internal vs external links (#artProse = markdown column) */
-  #artProse a.content-int,
-  #artProse a.art-int{
-    color:#7BAEFF;
-    font-weight:600;
-    text-decoration-thickness:2px;
-    text-underline-offset:4px;
-    text-decoration-color:rgba(123,190,255,.55);
-  }
-  #artProse a.content-int:hover,
-  #artProse a.art-int:hover{
-    color:#B8D4FF;
-    text-decoration-color:rgba(184,212,255,.85);
-  }
-  #artProse a.art-ext{
-    text-decoration-color:rgba(79,142,247,.45);
-  }
-  html.light #artProse a.content-int,
-  html.light #artProse a.art-int{
-    color:var(--ac);
-    text-decoration-color:rgba(37,84,214,.42);
-  }
+  /* reading progress */
+  .art-prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--ac);z-index:90;pointer-events:none}
 
-  /* Inline download CTA (lead-magnet, e.g. the 5-page checklist) */
-  #artProse .dl-cta{
-    display:flex;align-items:center;gap:22px;
-    margin:48px 0;padding:26px 28px;
-    background:var(--s1);border:1px solid var(--bd);border-radius:20px;
-    position:relative;overflow:hidden;
+  .ar{padding-bottom:clamp(84px,9vw,136px)}
+  .ar-shell{display:grid;grid-template-columns:200px minmax(0,720px);column-gap:clamp(40px,6vw,96px);justify-content:center;padding-top:clamp(108px,9vw,128px)}
+  .ar-hdr{grid-column:2;min-width:0}
+  .ar-toc-col{grid-column:1;grid-row:2}
+  .ar-body{grid-column:2;grid-row:2;min-width:0}
+
+  /* header */
+  .ar-title{margin:0 0 28px;font:700 clamp(36px,4.4vw,60px)/1.02 var(--fd);letter-spacing:-.048em;color:var(--w);text-wrap:balance;font-synthesis-style:none}
+  .ar-by{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;padding:16px 0;border-top:1px solid var(--sx-line);border-bottom:1px solid var(--sx-line)}
+  .ar-by-who{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+  .ar-by-who img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--sx-panel)}
+  .ar-by-who > span{display:grid;gap:1px}
+  .ar-by-who b{font:700 15px var(--fd);letter-spacing:-.02em;color:var(--w)}
+  .ar-by-who > span > span{font:500 13px var(--fu);color:var(--sx-mute)}
+  .ar-by-who:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sx-line-2)}
+  .ar-by-when{display:flex;align-items:center;gap:10px;margin:0;font:500 13.5px var(--fu);color:var(--sx-dim)}
+  .ar-by-when i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+  .ar-share{display:flex;gap:6px;margin-left:auto}
+  .ar-share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--sx-line-2);background:none;color:var(--sx-dim);font:600 13px var(--fu);cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s}
+  .ar-share-btn.is-icon{width:36px;padding:0}
+  .ar-share-btn svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .ar-share-btn svg.is-fill{fill:currentColor;stroke:none;width:13px;height:13px}
+  .ar-share-btn:hover,.ar-share-btn.copied{color:var(--w);border-color:var(--w)}
+  .ar-share-btn:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+  .ar-cover{margin:28px 0 0;border-radius:16px;overflow:hidden;aspect-ratio:1200/630;background:var(--sx-panel);box-shadow:0 1px 0 rgba(255,255,255,.06) inset,0 40px 80px -48px rgba(0,0,0,.7)}
+  html.light .ar-cover{box-shadow:0 36px 70px -44px rgba(120,50,20,.45)}
+  .ar-cover img{display:block;width:100%;height:auto}
+  html.light .ar-cv-d, html:not(.light) .ar-cv-l{display:none}
+  .ar-answer{margin:28px 0 0;padding:20px 22px;border-left:2px solid var(--ac);border-radius:0 12px 12px 0;background:color-mix(in srgb,var(--ac) 7%,transparent)}
+  .ar-answer-k{margin:0 0 8px;font:700 13px var(--fu);color:var(--ac)}
+  .ar-answer-t{margin:0;font:400 clamp(17px,1.4vw,19px)/1.6 var(--fd);letter-spacing:-.01em;color:var(--w)}
+
+  /* table of contents */
+  .ar-toc{position:sticky;top:104px;padding-top:56px}
+  .ar-toc-h{margin:0 0 12px;font:600 13px var(--fu);color:var(--sx-mute)}
+  .ar-toc-prog{height:2px;margin-bottom:10px;background:var(--sx-line);border-radius:2px;overflow:hidden}
+  .ar-toc-prog span{display:block;height:100%;width:0;background:var(--w)}
+  .ar-toc-list{list-style:none;margin:0;padding:0;max-height:calc(100vh - 220px);overflow:auto;scrollbar-width:none}
+  .ar-toc-list::-webkit-scrollbar{display:none}
+  .art-toc-link{display:block;padding:7px 0 7px 12px;border-left:1px solid var(--sx-line);font:500 13.5px/1.4 var(--fu);color:var(--sx-mute);text-decoration:none;transition:color .2s,border-color .2s}
+  .art-toc-link:hover{color:var(--w)}
+  .art-toc-link.is-active{color:var(--w);border-left-color:var(--w)}
+  .art-toc-link:focus-visible{outline:2px solid var(--ac);outline-offset:2px;border-radius:4px}
+
+  /* prose sits under the header */
+  .ar-body #artProse{margin-top:56px}
+
+  /* section headings after the prose */
+  .ar .sx-h2.ar-h2{font-size:clamp(30px,3.2vw,44px)}
+
+  /* FAQ */
+  .ar-faq{margin-top:88px;padding-top:40px;border-top:1px solid var(--sx-line)}
+  .ar-faq-list{margin-top:32px;border-top:1px solid var(--sx-line)}
+  .ar-faq-item{border-bottom:1px solid var(--sx-line)}
+  .ar-faq-item summary{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding:20px 0;cursor:pointer;list-style:none;font:700 clamp(17px,1.4vw,19px)/1.35 var(--fd);letter-spacing:-.02em;color:var(--w)}
+  .ar-faq-item summary::-webkit-details-marker{display:none}
+  .ar-faq-item summary svg{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--sx-mute);stroke-width:1.8;stroke-linecap:round;transition:transform .3s var(--sx-ease),stroke .2s}
+  .ar-faq-item[open] summary svg{transform:rotate(45deg);stroke:var(--w)}
+  .ar-faq-item summary:hover svg{stroke:var(--w)}
+  .ar-faq-item summary:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+  .ar-faq-item p{margin:0;padding:0 40px 24px 0;font:400 16px/1.7 var(--fd);color:var(--sx-dim)}
+
+  /* ask AI */
+  .ar-ai{margin-top:72px}
+  .ar-ai-h{margin:0 0 6px;font:700 clamp(20px,1.7vw,24px)/1.2 var(--fd);letter-spacing:-.03em;color:var(--w)}
+  .ar-ai-sub{margin:0 0 20px;font:400 15px/1.6 var(--fu);color:var(--sx-mute)}
+  .ar-ai-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .ar-ai-key{display:flex;align-items:center;gap:9px;min-height:50px;padding:8px 14px 8px 12px;border-radius:12px;white-space:nowrap;
+    border:1px solid var(--sx-line-2);border-bottom-width:2px;background:var(--bg);color:var(--w);text-decoration:none;font:600 13.5px/1.2 var(--fu);letter-spacing:-.01em;
+    transition:transform .14s ease,border-color .2s ease}
+  html.light .ar-ai-key{background:#fff}
+  .ar-ai-key img{flex:none;width:20px;height:20px}
+  .ar-ai-key.is-dark img{filter:invert(1)}
+  html.light .ar-ai-key.is-dark img{filter:none}
+  .ar-ai-out{flex:none;width:12px;height:12px;margin-left:auto;fill:none;stroke:var(--wm);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s ease,transform .2s ease}
+  .ar-ai-key:hover{border-color:var(--w);transform:translateY(-2px)}
+  .ar-ai-key:hover .ar-ai-out{stroke:var(--w);transform:translate(2px,-2px)}
+  .ar-ai-key:active{transform:translateY(1px)}
+  .ar-ai-key:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+  /* audit + author */
+  .ar-end{margin-top:88px;padding-top:40px;border-top:1px solid var(--sx-line)}
+  .ar-end-deck{margin:20px 0 26px;font:400 17px/1.65 var(--fd);color:var(--sx-dim);max-width:32em}
+  .ar-author{display:grid;grid-template-columns:64px minmax(0,1fr);gap:18px;margin-top:44px;padding:24px 0 0;border-top:1px solid var(--sx-line)}
+  .ar-author img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:var(--sx-panel)}
+  .ar-author-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0 0 8px}
+  .ar-author-n a{font:700 17px var(--fd);letter-spacing:-.02em;color:var(--w);text-decoration:none}
+  .ar-author-n a:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--sx-line-2)}
+  .ar-author-n span{font:500 13px var(--fu);color:var(--sx-mute)}
+  .ar-author-bio{margin:0;font:400 15px/1.7 var(--fd);color:var(--sx-dim)}
+
+  .ar-social{margin-top:28px}
+
+  /* newsletter: the homepage hero's studio paper (navy in dark, orange in light), grain on top */
+  .ar-nl{--nl-ink:#F5F2EC;--nl-dim:rgba(245,242,236,.72);--nl-mute:rgba(245,242,236,.56);--nl-acc:#9CC3FF;
+    position:relative;isolation:isolate;overflow:hidden;margin-top:72px;padding:clamp(26px,4vw,44px);border-radius:22px;color:var(--nl-ink);
+    background:
+      radial-gradient(125% 95% at 50% 38%, transparent 50%, rgba(2,6,20,.6) 100%),
+      radial-gradient(110% 80% at 14% 6%, rgba(126,170,255,.38) 0%, rgba(79,142,247,.14) 42%, transparent 78%),
+      linear-gradient(180deg, #18346F 0%, #102558 36%, #0B1B44 68%, #071331 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12), inset 0 0 0 1px rgba(255,255,255,.05), 0 50px 90px -56px rgba(0,0,0,.9);
+    transition:box-shadow .3s}
+  html.light .ar-nl{--nl-ink:#1A1714;--nl-dim:rgba(26,23,20,.78);--nl-mute:rgba(46,24,12,.66);--nl-acc:#7E2A0C;
+    background:
+      radial-gradient(125% 95% at 50% 38%, transparent 48%, rgba(120,42,12,.3) 100%),
+      radial-gradient(110% 80% at 14% 6%, rgba(255,234,216,.85) 0%, rgba(252,196,158,.36) 42%, transparent 78%),
+      linear-gradient(180deg, #F2A77F 0%, #E68C5F 42%, #D5744A 72%, #BC5A35 100%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45), 0 44px 80px -48px rgba(120,50,20,.5)}
+  .ar-nl::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.34;mix-blend-mode:soft-light;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .ar-nl-from{display:flex;align-items:center;gap:12px;margin-bottom:clamp(22px,3vw,32px)}
+  .ar-nl-from img{width:40px;height:40px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 2px color-mix(in srgb,var(--nl-ink) 22%,transparent)}
+  .ar-nl-from p{display:grid;gap:1px;margin:0}
+  .ar-nl-from b{font:700 15px var(--fd);letter-spacing:-.02em}
+  .ar-nl-from span{font:500 13px var(--fu);color:var(--nl-mute)}
+  .ar-nl-h{margin:0 0 14px;font:700 clamp(34px,4.4vw,52px)/.98 var(--fd);letter-spacing:-.045em;font-synthesis-style:none;color:var(--nl-ink)}
+  .ar-nl-h span{color:var(--nl-acc)}
+  .ar-nl-deck{margin:0 0 clamp(24px,3vw,32px);font:400 16.5px/1.6 var(--fd);color:var(--nl-dim);max-width:30em}
+  .ar-nl-field{position:relative;display:flex;align-items:center;gap:8px;padding:6px;border-radius:16px;
+    background:rgba(4,10,28,.42);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:border-color .2s,background-color .2s}
+  html.light .ar-nl-field{background:rgba(255,248,242,.62);border-color:rgba(60,20,5,.16)}
+  .ar-nl-field:focus-within{border-color:color-mix(in srgb,var(--nl-ink) 60%,transparent)}
+  .ar-nl-at{flex:none;width:18px;height:18px;margin-left:12px;fill:none;stroke:var(--nl-mute);stroke-width:1.6;stroke-linejoin:round}
+  .ar-nl-field input{flex:1;min-width:0;height:50px;padding:0 6px;border:0;background:none;color:var(--nl-ink);font:500 16px var(--fu);outline:0}
+  .ar-nl-field input::placeholder{color:var(--nl-mute)}
+  .ar-nl-field .hb{flex:none;height:50px;border-radius:11px;padding:0 22px}
+  .art-nl-msg{margin:12px 0 0;min-height:1em;font:600 14px var(--fu);color:var(--nl-ink)}
+  .art-nl-msg:empty{display:none}
+  .art-nl-msg.ok{color:#86EFAC}
+  .art-nl-msg.err{color:#FCA5A5}
+  html.light .art-nl-msg.ok{color:#14532D}
+  html.light .art-nl-msg.err{color:#7F1D1D}
+  .ar-nl-note{margin:14px 0 0;font:500 13px var(--fu);color:var(--nl-mute)}
+  .ar-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  #sidebarForm.nl-flash{box-shadow:0 0 0 2px var(--nl-acc), 0 50px 90px -56px rgba(0,0,0,.9)}
+
+  /* related: the /insights rows */
+  .ar-related .bx-rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--sx-line)}
+  .ar-related .bx-row{border-bottom:1px solid var(--sx-line)}
+  .ar-related .bx-post{position:relative;display:grid;grid-template-columns:100px minmax(0,1fr) auto;align-items:baseline;gap:20px;padding:22px 0;text-decoration:none;color:var(--sx-dim)}
+  .ar-related .bx-post::before{content:'';position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--w);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.65,0,.35,1)}
+  .ar-related .bx-post:hover::before{transform:scaleX(1)}
+  .ar-related .bx-cat{font:600 13px var(--fu);color:var(--sx-mute);transition:color .25s}
+  .ar-related .bx-post:hover .bx-cat{color:var(--ac)}
+  .ar-related .bx-body{display:grid;gap:6px;min-width:0}
+  .ar-related .bx-title{font:700 clamp(18px,1.5vw,22px)/1.22 var(--fd);letter-spacing:-.03em;color:var(--w);font-synthesis-style:none}
+  .ar-related .bx-desc{font:400 14px/1.55 var(--fu);color:var(--sx-mute);display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .ar-related .bx-when{display:grid;justify-items:end;font:500 12.5px/1.5 var(--fu);color:var(--sx-mute);white-space:nowrap}
+  .ar-related .bx-post:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+
+  @media (max-width:1023px){
+    .ar-shell{grid-template-columns:minmax(0,1fr)}
+    .ar-hdr,.ar-body{grid-column:1}
+    .ar-body{grid-row:auto}
+    .ar-toc-col{display:none}
+    .ar-ai-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   }
-  #artProse .dl-cta::before{
-    content:'';position:absolute;inset:0;pointer-events:none;
-    background:radial-gradient(ellipse 50% 80% at 100% 0%, rgba(79,142,247,.12) 0%, transparent 60%);
+  @media (max-width:680px){
+    .ar-share{margin-left:0}
+    .ar-nl{border-radius:18px}
+    .ar-nl-field{flex-wrap:wrap;padding:6px}
+    .ar-nl-field input{flex-basis:calc(100% - 44px);height:52px}
+    .ar-nl-field .hb{flex:1 1 100%;height:52px}
+    .ar-faq-item p{padding-right:0}
+    .ar-related .bx-post{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 0}
+    .ar-related .bx-when{text-align:left;order:-1}
+    .ar-related .bx-when{display:flex;gap:12px}
+    .ar-related .bx-cat{display:none}
+    .ar-related .bx-desc{-webkit-line-clamp:2}
   }
-  #artProse .dl-cta-ico{
-    flex-shrink:0;width:52px;height:52px;border-radius:13px;
-    display:grid;place-items:center;color:var(--ac);
-    background:var(--agl);border:1px solid rgba(79,142,247,.28);position:relative;
-  }
-  #artProse .dl-cta-body{flex:1;min-width:0;position:relative}
-  #artProse .dl-cta-kicker{
-    display:block;margin:0 0 7px;
-    font-family:var(--fm);font-size:9px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--ac);
-  }
-  #artProse .dl-cta-h{
-    font-family:var(--fd);font-size:clamp(22px,2.4vw,28px);font-weight:700;color:var(--w);
-    margin:0 0 6px;line-height:1.1;letter-spacing:-.01em;font-synthesis-style:none}
-  #artProse .dl-cta-sub{
-    font-family:var(--fu);font-size:14px;color:var(--wd);line-height:1.6;margin:0;max-width:470px;
-  }
-  #artProse .dl-cta-btn{
-    flex-shrink:0;display:inline-flex;align-items:center;gap:9px;
-    font-family:var(--fu);font-size:14px;font-weight:600;color:#fff;text-decoration:none;
-    padding:13px 22px;border-radius:999px;
-    background:var(--ag);background-size:200% 100%;border:none;cursor:pointer;
-    transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s;position:relative;
-  }
-  #artProse .dl-cta-btn:hover{transform:translateY(-2px);box-shadow:0 16px 36px rgba(79,142,247,.28)}
-  html.light #artProse .dl-cta-btn{color:#fff}
-  /* Soft newsletter nudge directly under the download CTA */
-  #artProse .dl-cta:has(+ .dl-soft-nl){margin-bottom:0}
-  #artProse .dl-soft-nl{
-    margin:14px 0 48px;
-    font-family:var(--fu);font-size:13.5px;color:var(--wm);line-height:1.6;text-align:center;
-  }
-  #artProse .dl-soft-nl a{
-    color:var(--ac);font-weight:600;text-decoration:underline;
-    text-decoration-color:rgba(79,142,247,.4);text-underline-offset:3px;
-  }
-  #artProse .dl-soft-nl a:hover{text-decoration-color:rgba(79,142,247,.85)}
-  /* Highlight pulse when the soft nudge focuses the sidebar signup */
-  #sidebarForm.nl-flash{animation:nlFlash 1.5s ease}
-  @keyframes nlFlash{
-    0%,100%{box-shadow:0 0 0 0 rgba(79,142,247,0)}
-    18%{box-shadow:0 0 0 3px rgba(79,142,247,.5)}
-    65%{box-shadow:0 0 0 3px rgba(79,142,247,.16)}
-  }
-  @media(max-width:680px){
-    #artProse .dl-cta{flex-direction:column;align-items:flex-start;gap:18px;padding:24px}
-    #artProse .dl-cta-btn{width:100%;justify-content:center}
-  }
+  @media (max-width:420px){ .ar-ai-grid{grid-template-columns:minmax(0,1fr)} }
+  @media (prefers-reduced-motion:reduce){ .ar-ai-key,.ar-ai-out,.ar-faq-item summary svg,.ar-related .bx-post::before{transition:none} }
   </style>
 
   <script>
-  // ─── Sidebar form mount time (anti-bot, matches /api/subscribe) ───
+  // Looping heading gradients run only while their section is on screen (home.css).
+  const live = new IntersectionObserver((entries) => {
+    entries.forEach((en) => en.target.classList.toggle('is-live', en.isIntersecting));
+  });
+  document.querySelectorAll('main.hm > *').forEach((s) => live.observe(s));
+
+  // ─── Newsletter form mount time (anti-bot, matches /api/subscribe) ───
   const sidebarFormMount = document.getElementById('sidebarForm');
   if(sidebarFormMount) sidebarFormMount.dataset.mountedAt = String(Date.now());
 
   // ─── Soft newsletter nudge (under the download CTA) ───
-  // The link uses href="#sidebarForm" as a no-JS fallback, but that form sits
-  // in a sticky sidebar that is usually already on screen, so a raw anchor jump
-  // just scrolls upward and feels broken. Instead: focus the email field, and
-  // only scroll when the form is genuinely out of view (e.g. stacked on mobile).
+  // The link points at #sidebarForm as a no-JS fallback. The form sits at the end of
+  // the article, so scroll to it, then focus the email field.
   document.querySelectorAll<HTMLAnchorElement>('.dl-soft-nl a[href="#sidebarForm"]').forEach((link) => {
     link.addEventListener('click', (e) => {
       e.preventDefault();
@@ -1482,7 +532,7 @@ const schema = {
       const lenis = (window as any).__lenis;
       if(lenis && typeof lenis.scrollTo === 'function'){
         lenis.scrollTo(form, { offset: -110, duration: 1.0, onComplete: () => { focusInput(); flash(); } });
-        setTimeout(() => { focusInput(); flash(); }, 950);
+        setTimeout(() => { focusInput(); flash(); }, 1100);
       } else {
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
         setTimeout(() => { focusInput(); flash(); }, 500);
@@ -1536,7 +586,7 @@ const schema = {
   window.addEventListener('resize', onArticleScroll, {passive:true});
   onArticleScroll();
 
-  // ─── Smooth scroll for TOC — Lenis when present ───
+  // ─── Smooth scroll for TOC: Lenis when present ───
   tocLinks.forEach(l => {
     l.addEventListener('click', (e) => {
       const slug = l.dataset.toc || '';
@@ -1553,10 +603,6 @@ const schema = {
       history.replaceState(null,'',`#${slug}`);
     });
   });
-
-  // ─── Reveal on scroll ───
-  const ro=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
-  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
 
   // ─── Wrap tables if markdown escaped wrapper (legacy HTML) ───
   document.querySelectorAll('.art-prose table').forEach((table) => {
@@ -1578,7 +624,6 @@ const schema = {
     } catch { /* ignore */ }
   });
 
-
   // ─── Copy link button ───
   const copyBtn = document.getElementById('copyLinkBtn');
   const copyTxt = document.getElementById('copyLinkTxt');
@@ -1594,7 +639,7 @@ const schema = {
     } catch {}
   });
 
-  // ─── Sidebar lead capture ───
+  // ─── Newsletter signup (Brevo list 4 via /api/subscribe) ───
   const sForm=document.getElementById('sidebarForm');
   const sEmail=document.getElementById('sidebarEmail') as HTMLInputElement|null;
   const sMsg=document.getElementById('sidebarMsg');
@@ -1623,7 +668,7 @@ const schema = {
       const data=await res.json().catch(()=>({})) as {ok?:boolean;error?:string};
       if(res.ok&&data.ok){
         if(sMsg){sMsg.textContent='You are in. Check your inbox.';sMsg.className='art-nl-msg ok'}
-        if(sBtnTxt)sBtnTxt.textContent='Joined ✓';
+        if(sBtnTxt)sBtnTxt.textContent='Joined';
         if(sEmail)sEmail.value='';
         if(typeof gtag==='function') gtag('event','sign_up',{event_category:'newsletter',event_label:'blog_sidebar'});
       } else {
@@ -1639,10 +684,9 @@ const schema = {
     }
   });
 
-  // ─── Code block enhancer ───
-  // Wraps every <pre> in IDE-style chrome: traffic-light dots,
-  // a language pill (extracted from the language-* class on <code>),
-  // and a copy-to-clipboard button. Re-usable across every blog post.
+  // ─── Code blocks ───
+  // Wraps every <pre> in a <figure class="cb-wrap"> with a bar (language + Copy)
+  // as a SIBLING of the <pre>: inside it, the bar inherits white-space:pre and stacks.
   (function enhanceCodeBlocks(){
     const pres = document.querySelectorAll<HTMLPreElement>('.art-prose pre');
     if(!pres.length) return;
@@ -1662,23 +706,16 @@ const schema = {
       const code = pre.querySelector('code');
       if(!code) return;
 
-      // Detect language from "language-xxx" class on <code>
       let lang = 'Code';
-      const cls = code.className || '';
-      const m = cls.match(/language-([a-z0-9]+)/i);
-      if(m){
-        const key = m[1].toLowerCase();
+      const key = (pre.dataset.language || ((code.className || '').match(/language-([a-z0-9]+)/i) || [])[1] || '').toLowerCase();
+      if(key && key !== 'plaintext'){
         lang = langMap[key] || key.toUpperCase();
       } else {
-        // Heuristic: starts with "{" or has a lot of ":" and "," → JSON
         const txt = (code.textContent || '').trim();
         if(/^[\[{]/.test(txt) && /["{}\[\]]/.test(txt)) lang = 'JSON';
+        else if(key === 'plaintext') lang = 'Plain text';
       }
 
-      // Wrap the <pre> in a <figure class="cb-wrap"> and put the chrome
-      // bar OUTSIDE the <pre>. Inserting it inside caused the bar to
-      // inherit white-space:pre from <pre> + Shiki's inline styles,
-      // collapsing the flex row into a vertical stack.
       const parent = pre.parentNode;
       if(!parent) return;
 
@@ -1689,11 +726,10 @@ const schema = {
       const bar = document.createElement('div');
       bar.className = 'cb-bar';
       bar.innerHTML = [
-        '<span class="cb-dots"><span></span><span></span><span></span></span>',
         '<span class="cb-lang">' + lang + '</span>',
         '<span class="cb-spacer"></span>',
         '<button type="button" class="cb-copy" aria-label="Copy code">',
-          '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+          '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
           '<span class="cb-copy-txt">Copy</span>',
         '</button>'
       ].join('');
@@ -1719,13 +755,9 @@ const schema = {
         }
       });
 
-      // ── Collapsible: if wrapped block > 480px, collapse the WRAP
-      //    (so the chrome bar stays visible) and add a Show more
-      //    button at the bottom. ──
+      // Long blocks collapse to 380px with a Show more button.
       requestAnimationFrame(() => {
-        const fullHeight = wrap.scrollHeight;
-        if(fullHeight <= 480) return;
-
+        if(wrap.scrollHeight <= 480) return;
         wrap.classList.add('is-collapsible');
         const expand = document.createElement('button');
         expand.type = 'button';

@@ -42,7 +42,7 @@ export const SITE_ROUTE_META: Record<string, RouteMeta> = {
   '/contact': {
     title: 'Start an AEO or SEO Project · Free 1-Page Audit | Shivam Attri',
     description:
-      'Describe your project. I reply within 4 hours with a 1-page AI visibility audit. AEO, SEO, and web design. Working globally: US, UK, EU, AU.',
+      'Describe your project. I reply within one working day with a 1-page AI visibility audit. AEO, SEO, and web design. Working globally: US, UK, EU, AU.',
   },
 
   // ─── Work / Case Studies ─────────────────────────────────────────────────────

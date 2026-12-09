@@ -19,7 +19,7 @@ interface Props {
   /** Reply promise after the "brief below" link. */
   replyNote?: string;
 }
-const { id, heading, headingEm, faqs, askHref = '#cta', emitSchema = true, sans = false, replyNote = 'I reply within 4 hours.' } = Astro.props;
+const { id, heading, headingEm, faqs, askHref = '#cta', emitSchema = true, sans = false, replyNote = 'I reply within one working day.' } = Astro.props;
 const hId = `${id}-h`;
 const faqSchema = {
   '@context': 'https://schema.org',

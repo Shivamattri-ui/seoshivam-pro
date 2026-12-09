@@ -255,7 +255,7 @@ export const POST: APIRoute = async ({ request }) => {
 
   return json({
     ok: true,
-    message: 'Got it. Replying within 4 hours from hello@seoshivam.pro.',
+    message: 'Got it. I will reply within one working day from hello@seoshivam.pro.',
     delivery: { contact: contactOk, email: notifyOk },
     // If the notification sent but the list-save did not, say so plainly instead of
     // hiding it, so a silent gap can never happen again.

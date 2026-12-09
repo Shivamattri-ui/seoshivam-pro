@@ -19,23 +19,23 @@ import sharp from 'sharp';
 export const OG_FONT_DIR = path.join(process.cwd(), 'src', 'og-fonts');
 const PHOTO = path.join(process.cwd(), 'public', 'images', 'shivam-attri-ai-seo-consultant-720w.webp');
 
-const DISPLAY = "'Bricolage Grotesque 96pt', 'Bricolage Grotesque', sans-serif";
-const TEXT = "'Bricolage Grotesque 24pt', 'Bricolage Grotesque', sans-serif";
-const MONO = "'JetBrains Mono', monospace";
+export const DISPLAY = "'Bricolage Grotesque 96pt', 'Bricolage Grotesque', sans-serif";
+export const TEXT = "'Bricolage Grotesque 24pt', 'Bricolage Grotesque', sans-serif";
+export const MONO = "'JetBrains Mono', monospace";
 
-const C = {
+export const C = {
   bg: '#08090B', panel: '#111215', panel2: '#17181C', panel3: '#1D1F24',
   line: 'rgba(255,255,255,0.10)', line2: 'rgba(255,255,255,0.16)',
   ink: '#F5F2EC', dim: '#A8A49C', mute: '#8B877F',
   ac: '#4F8EF7', acSoft: '#8FB4FF', green: '#22C55E', red: '#F87171', amber: '#F5B83D',
 };
 
-const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+export const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ── Text measurement (approximate widths for Bricolage; exact 0.6em for JetBrains Mono) ──
 const NARROW = new Set([...'iljtfrI.,:;\'!|() ']);
 const WIDE = new Set([...'mwMW@%']);
-function textWidth(s: string, size: number): number {
+export function textWidth(s: string, size: number): number {
   let w = 0;
   for (const ch of s) {
     if (NARROW.has(ch)) w += 0.3;
@@ -46,7 +46,7 @@ function textWidth(s: string, size: number): number {
   }
   return w * size;
 }
-function wrap(text: string, size: number, maxW: number, maxLines: number): string[] {
+export function wrap(text: string, size: number, maxW: number, maxLines: number): string[] {
   const words = text.split(/\s+/);
   const lines: string[] = [];
   let cur = '';
@@ -67,7 +67,7 @@ function wrap(text: string, size: number, maxW: number, maxLines: number): strin
   if (cur) lines.push(cur);
   return lines;
 }
-function clip(s: string, size: number, maxW: number): string {
+export function clip(s: string, size: number, maxW: number): string {
   if (textWidth(s, size) <= maxW) return s;
   let t = s;
   while (t.length > 1 && textWidth(t + '…', size) > maxW) t = t.slice(0, -1);
@@ -77,7 +77,7 @@ function clip(s: string, size: number, maxW: number): string {
 // ── Images (embedded as data URIs so the card is one self-contained SVG) ──
 let avatarCache: string | null = null;
 let portraitCache: string | null = null;
-async function avatar(): Promise<string> {
+export async function avatar(): Promise<string> {
   if (!avatarCache) {
     const buf = await sharp(PHOTO).extract({ left: 250, top: 196, width: 170, height: 170 }).resize(120, 120).jpeg({ quality: 86 }).toBuffer();
     avatarCache = `data:image/jpeg;base64,${buf.toString('base64')}`;
